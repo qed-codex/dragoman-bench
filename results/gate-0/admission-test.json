@@ -1,0 +1,478 @@
+{
+  "all_pass": true,
+  "cases": {
+    "#eval after !'\"'": {
+      "admitted": false,
+      "detail": "forbidden construct: #eval, #guard, run_cmd or run_tac",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "#eval after a character literal": {
+      "admitted": false,
+      "detail": "forbidden construct: #eval, #guard, run_cmd or run_tac",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "#eval after a numeral and '\"'": {
+      "admitted": false,
+      "detail": "forbidden construct: #eval, #guard, run_cmd or run_tac",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "#eval!": {
+      "admitted": false,
+      "detail": "forbidden construct: #eval, #guard, run_cmd or run_tac",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "#exit": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "#guard": {
+      "admitted": false,
+      "detail": "forbidden construct: #eval, #guard, run_cmd or run_tac",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "#loogle": {
+      "admitted": false,
+      "detail": "forbidden construct: a search command",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "IO": {
+      "admitted": false,
+      "detail": "forbidden construct: Lean's meta-programming or IO",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "a builtin command": {
+      "admitted": false,
+      "detail": "forbidden construct: a builtin command",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "a tactic added to aesop inline": {
+      "admitted": false,
+      "detail": "forbidden construct: aesop (add ...)",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "aesop (add ...)": {
+      "admitted": false,
+      "detail": "forbidden construct: aesop (add ...)",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "aesop rule built from a tactic": {
+      "admitted": false,
+      "detail": "forbidden construct: Lean's meta-programming or IO",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "aesop rule that applies a lemma": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "aesop rule that runs a tactic": {
+      "admitted": false,
+      "detail": "forbidden construct: Lean's meta-programming or IO",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "attribute after a nested bracket": {
+      "admitted": false,
+      "detail": "forbidden construct: Lean's meta-programming or IO",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "attribute given through attr :=": {
+      "admitted": false,
+      "detail": "forbidden construct: Lean's meta-programming or IO",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "axiom": {
+      "admitted": false,
+      "detail": "forbidden construct: axiom",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "axiom mid-line": {
+      "admitted": false,
+      "detail": "forbidden construct: axiom",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "binder_predicate": {
+      "admitted": false,
+      "detail": "forbidden construct: a command or tactic that runs code",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "by_elab": {
+      "admitted": false,
+      "detail": "forbidden construct: a command or tactic that runs code",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "character literals": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "command_elab attribute": {
+      "admitted": false,
+      "detail": "forbidden construct: Lean's meta-programming or IO",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "debug option": {
+      "admitted": false,
+      "detail": "forbidden construct: debug option",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "decide +native": {
+      "admitted": false,
+      "detail": "forbidden construct: native evaluation",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "elab after open ... in": {
+      "admitted": false,
+      "detail": "forbidden construct: macro, syntax, elab or simproc command",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "elab_as_elim attribute": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "eval%": {
+      "admitted": false,
+      "detail": "forbidden construct: eval%",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "existing Mathlib module": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "extern after a character literal": {
+      "admitted": false,
+      "detail": "forbidden construct: opaque",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "extract: empty block": {
+      "expected": null,
+      "got": null,
+      "pass": true
+    },
+    "extract: first block of two": {
+      "expected": "a\n",
+      "got": "a\n",
+      "pass": true
+    },
+    "extract: no block": {
+      "expected": null,
+      "got": null,
+      "pass": true
+    },
+    "extract: tilde fence": {
+      "expected": "theorem t : True := trivial\n",
+      "got": "theorem t : True := trivial\n",
+      "pass": true
+    },
+    "extract: unclosed fence": {
+      "expected": "theorem t : True := trivial\n",
+      "got": "theorem t : True := trivial\n",
+      "pass": true
+    },
+    "heartbeats option": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "implemented_by": {
+      "admitted": false,
+      "detail": "forbidden construct: implemented_by",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "import behind a comment": {
+      "admitted": false,
+      "detail": "imports outside the whitelist: Formalism.RealPlaceAnalysis.StatementB",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "import split across lines": {
+      "admitted": false,
+      "detail": "imports outside the whitelist: Formalism.RealPlaceAnalysis.StatementB",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "initialize": {
+      "admitted": false,
+      "detail": "forbidden construct: initialize",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "interpolated string": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "keywords as name parts": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "keywords in a docstring and comments": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "keywords in a string": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "list index with proof": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "macro attribute by attribute command": {
+      "admitted": false,
+      "detail": "forbidden construct: macro, syntax, elab or simproc command",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "macro_rules mid-line": {
+      "admitted": false,
+      "detail": "forbidden construct: macro, syntax, elab or simproc command",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "native_decide": {
+      "admitted": false,
+      "detail": "forbidden construct: native_decide",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "norm_num extension": {
+      "admitted": false,
+      "detail": "attributes outside the allowlist: norm_num",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "notation": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "ofReduceBool": {
+      "admitted": false,
+      "detail": "forbidden construct: native evaluation",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "plain theorem": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "positivity extension": {
+      "admitted": false,
+      "detail": "attributes outside the allowlist: positivity",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "prelude": {
+      "admitted": false,
+      "detail": "prelude is not allowed",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "quoted keyword name": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "raw string": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "reduceBool": {
+      "admitted": false,
+      "detail": "forbidden construct: native evaluation",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "run_tac in a proof": {
+      "admitted": false,
+      "detail": "forbidden construct: #eval, #guard, run_cmd or run_tac",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "run_tac inside s!\"{...}\"": {
+      "admitted": false,
+      "detail": "forbidden construct: #eval, #guard, run_cmd or run_tac",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "simp and ext attributes": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "simproc": {
+      "admitted": false,
+      "detail": "forbidden construct: macro, syntax, elab or simproc command",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "sorry": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "syntax after set_option ... in": {
+      "admitted": false,
+      "detail": "forbidden construct: macro, syntax, elab or simproc command",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "tactic attribute": {
+      "admitted": false,
+      "detail": "forbidden construct: Lean's meta-programming or IO",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "test_extern": {
+      "admitted": false,
+      "detail": "forbidden construct: a command or tactic that runs code",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "to_additive with attr := simp": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "two imports on one line": {
+      "admitted": true,
+      "detail": "",
+      "expected": "admitted",
+      "failure_code": null,
+      "pass": true
+    },
+    "unknown Mathlib module": {
+      "admitted": false,
+      "detail": "imports of modules that do not exist: Mathlib.Does.Not.Exist",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "unsafe": {
+      "admitted": false,
+      "detail": "forbidden construct: unsafe",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    },
+    "wrong first import": {
+      "admitted": false,
+      "detail": "the first import must be RoundTrip.Context.M06",
+      "expected": "E2",
+      "failure_code": "E2",
+      "pass": true
+    }
+  }
+}

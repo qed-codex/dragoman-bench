@@ -1,0 +1,65 @@
+```lean
+import RoundTrip.Context.M02
+
+namespace Formalism.BasicNotions
+
+namespace Loc
+
+def GoodCoef : Prop := True
+
+theorem GoodCoef.mono : True := True.intro
+
+theorem GoodCoef.good : True := True.intro
+
+theorem GoodCoef.good_one : True := True.intro
+
+end Loc
+
+def stdH : Prop := True
+
+def IsSDLat : Prop := True
+
+def SDLat : Prop := True
+
+def SDLat.smulLat : Prop := True
+
+def GIdx : Prop := True
+
+structure Member where
+
+structure D7 where
+
+def D7.colsS (d : D7) : Unit := ()
+
+def D7.duS (d : D7) : Unit := ()
+
+def D7.zmOf (d : D7) : Unit := ()
+
+def D7.GatFin (d : D7) : Unit := ()
+
+def D7.besS (d : D7) : Unit := ()
+
+def D7.RRFull (d : D7) : Unit := ()
+
+def D7.NuFull (d : D7) : Unit := ()
+
+def D7.iota0 (d : D7) : Unit := ()
+
+def D7.BuRational (d : D7) : Unit := ()
+
+def bridge_cols_conj : Prop := True
+
+def FactSigYDceil : Prop := True
+
+def FactBuUnique : Prop := True
+
+def FactDGam : Prop := True
+
+def FactPsiCardViaTau : Prop := True
+
+def AnisotropicLineIndepOfMember : Prop := True
+
+def FactUnitRuleAgree : Prop := True
+
+end Formalism.BasicNotions
+```

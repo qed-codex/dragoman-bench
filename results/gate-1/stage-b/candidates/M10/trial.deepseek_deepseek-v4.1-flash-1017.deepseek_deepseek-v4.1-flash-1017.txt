@@ -1,0 +1,232 @@
+```lean
+import RoundTrip.Context.M10
+
+noncomputable section
+namespace UpperTheory.Zero.LLC
+
+open GlobalTheory.LocGL
+open GlobalTheory.WeilDeligne
+open GlobalTheory.LocLanglands
+open GlobalTheory.SmGL
+
+attribute [local instance] GlobalTheory.LocalData.complRel GlobalTheory.LocalData.isLocalField
+
+section Local
+variable {k : Type*} [Field k] [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k]
+
+def GoodCusp (y : GlobalTheory.LocGL.IrrGL k) : Prop :=
+  y.1 = 1 ∨
+    ((∃ (g : ℕ) (_ : Fact (Nat.Prime g)) (i : ℚ_[g] ≃+* k), Continuous i) ∧
+      ∃ (y0 : GlobalTheory.LocGL.IrrGL k) (χ : kˣ →* ℂˣ)
+        (hχ : GlobalTheory.SmGL.IsSmoothChar χ),
+        GlobalTheory.PRep.fixed y0.rep
+            (GlobalTheory.SplitWeil.KOne k (Fin y0.1)) ≠ ⊥ ∧
+          y = y0.tw χ hχ)
+
+def Good (x : GlobalTheory.LocGL.IrrGL k) : Prop :=
+  ∃ s : Multiset (GlobalTheory.LocGL.IrrGL k),
+    GlobalTheory.LocGL.HasSupport x.rep s ∧ ∀ y ∈ s, GoodCusp y
+
+def Toral (x : GlobalTheory.LocGL.IrrGL k) : Prop :=
+  ∃ s : Multiset (GlobalTheory.LocGL.IrrGL k),
+    GlobalTheory.LocGL.HasSupport x.rep s ∧ ∀ y ∈ s, y.1 = 1
+
+end Local
+
+def TypeLaw {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+    [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    (h : Formalism.ConjugateSelfDual.IsPlaceOver A w)
+    (rc : GlobalTheory.LocGL.IrrGL (w.adicCompletion E) → GlobalTheory.WeilDeligne.WD h) : Prop :=
+  ∀ (E' : Type*) [Field E'] [NumberField E'] [Algebra E E'] [Algebra E' Ω]
+    [IsScalarTower E E' Ω] [IsAlgClosure E' Ω],
+  ∀ (g : ℕ) [Fact (Nat.Prime g)],
+  ∀ (w' : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E')),
+  ∀ (h' : Formalism.ConjugateSelfDual.IsPlaceOver A w'),
+  ∀ (i : ℚ_[g] ≃+* w.adicCompletion E), Continuous i →
+  ∀ (n : ℕ), 0 < n →
+  ((g : ℕ) : NumberField.RingOfIntegers E') ∉ w'.asIdeal ^ 2 →
+  Formalism.ConjugateSelfDual.normV w' = g ^ n →
+  ∀ (a' : ↥(GlobalTheory.WeilDeligne.Weil h') →* (w'.adicCompletion E')ˣ),
+  GlobalTheory.LocLanglands.IsLocalArtin h' a' →
+  ∀ (K : Type*) [Field K] [Algebra (ZMod g) K],
+  ∀ (red : NumberField.RingOfIntegers E' →+* K), Function.Surjective red →
+  RingHom.ker red = w'.asIdeal →
+  ∀ (θ : Kˣ →* ℂˣ), GlobalTheory.Published.IsRegularChar g n θ →
+  ∀ (τ : FDRep ℂ (GlobalTheory.GLq.Gn g n)),
+  GlobalTheory.GLq.IsCusp τ.character →
+  (∀ (y : GlobalTheory.GLq.Gn g n),
+      Irreducible (y : GlobalTheory.GLq.Mt g n).charpoly →
+      ∀ (z : Kˣ), aeval (z : K) (y : GlobalTheory.GLq.Mt g n).charpoly = 0 →
+      τ.character y =
+        (-1 : ℂ) ^ (n - 1) *
+          ∑ j ∈ Finset.range n, ((θ (z ^ g ^ j) : ℂˣ) : ℂ)) →
+  ∀ (σ : GlobalTheory.SmGL.IrrRep (GL (Fin n) (w.adicCompletion E))),
+  GlobalTheory.SerSys.TameGen.Inflates
+      (σ.ρ.comp (Matrix.GeneralLinearGroup.map i.toRingHom)) τ →
+  (rc (GlobalTheory.LocLanglands.cls σ)).mono0 ∧
+  ∀ (t : ReciprocityTheory.Gal.Ine (F := E') A)
+    (x : NumberField.RingOfIntegers E') (z : Kˣ),
+    red x = (z : K) →
+    Valued.v ((a' (GlobalTheory.WeilDeligne.ineIncl h' t) : w'.adicCompletion E') -
+        algebraMap E' (w'.adicCompletion E') (x : E')) < 1 →
+    (rc (GlobalTheory.LocLanglands.cls σ)).inePol
+        (AlgEquiv.restrictScalars E (t : Formalism.ConjugateSelfDual.G E' Ω)) =
+      ∏ j ∈ Finset.range n,
+        (Polynomial.X - Polynomial.C ((θ (z ^ g ^ j) : ℂˣ) : ℂ))
+
+structure LawsT {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+    [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+    (a : ↥(GlobalTheory.WeilDeligne.Weil h) →* (w.adicCompletion E)ˣ)
+    (ha : GlobalTheory.LocLanglands.IsLocalArtin h a)
+    (rc : GlobalTheory.LocGL.IrrGL (w.adicCompletion E) → GlobalTheory.WeilDeligne.WD h) : Prop where
+  dim : ∀ x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E),
+    (rc x).lpDim = x.1
+  one : ∀ (χ : (w.adicCompletion E)ˣ →* ℂˣ)
+    (hχ : GlobalTheory.SmGL.IsSmoothChar χ),
+    rc (GlobalTheory.LocGL.IrrGL.ofChar χ hχ) =
+      GlobalTheory.WeilDeligne.WD.lpOfChar h (χ.comp a) (ha.smooth hχ)
+  langlands : ∀ (l : List (GlobalTheory.SmGL.Segment (w.adicCompletion E)))
+    (x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E)),
+    GlobalTheory.LocGL.IsL
+        (l : Multiset (GlobalTheory.SmGL.Segment (w.adicCompletion E))) x.rep →
+      rc x = GlobalTheory.LocLanglands.segSum rc l
+  cusp : ∀ x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E),
+    GlobalTheory.LocGL.IrrGL.IsCusp x → GlobalTheory.LocLanglands.IsIrrWD (rc x)
+  nu : ∀ (x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E)) (s : ℝ),
+    rc (GlobalTheory.LocGL.IrrGL.nu x (s : ℂ)) =
+      GlobalTheory.WeilDeligne.WD.lpTw (rc x) s
+  absCentral : ∀ (x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E))
+    (ω : (w.adicCompletion E)ˣ →* ℂˣ),
+    GlobalTheory.SmGL.HasCentralChar x.rep ω →
+    ∀ σ : ↥(GlobalTheory.WeilDeligne.Weil h),
+      ‖((rc x).eig σ).prod‖ = ‖(ω (a σ) : ℂ)‖
+  twist : ∀ (x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E))
+    (χ : (w.adicCompletion E)ˣ →* ℂˣ)
+    (hχ : GlobalTheory.SmGL.IsSmoothChar χ),
+    Good x →
+    rc (GlobalTheory.LocGL.IrrGL.tw x χ hχ) =
+      GlobalTheory.WeilDeligne.WD.lpChar (rc x)
+        (rc (GlobalTheory.LocGL.IrrGL.ofChar χ hχ))
+  central : ∀ (x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E))
+    (ω : (w.adicCompletion E)ˣ →* ℂˣ),
+    Good x → GlobalTheory.SmGL.HasCentralChar x.rep ω →
+    ∀ σ : ↥(GlobalTheory.WeilDeligne.Weil h),
+      ((rc x).eig σ).prod = (ω (a σ) : ℂ)
+  dual : ∀ (n : ℕ)
+    (π π' : GlobalTheory.SmGL.IrrRep (GL (Fin n) (w.adicCompletion E))),
+    Good (GlobalTheory.LocLanglands.cls π) →
+    Nonempty (π'.ρ.Equiv (GlobalTheory.SmGL.contra π.ρ)) →
+    rc (GlobalTheory.LocLanglands.cls π') =
+      GlobalTheory.WeilDeligne.WD.lpDual (rc (GlobalTheory.LocLanglands.cls π))
+  inj : ∀ (x y : GlobalTheory.LocGL.IrrGL (w.adicCompletion E)),
+    Good y → rc x = rc y → x = y
+  depth : ∀ (x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E)),
+    Good x →
+    GlobalTheory.PRep.fixed x.rep
+        (GlobalTheory.SplitWeil.KOne (w.adicCompletion E) (Fin x.1)) ≠ ⊥ →
+      GlobalTheory.LocLanglands.IsTameWD (rc x)
+  type : TypeLaw h rc
+
+def IsRecT {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+    [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    (h : Formalism.ConjugateSelfDual.IsPlaceOver A w)
+    (rc : GlobalTheory.LocGL.IrrGL (w.adicCompletion E) → GlobalTheory.WeilDeligne.WD h) : Prop :=
+  ∃ (a : ↥(GlobalTheory.WeilDeligne.Weil h) →* (w.adicCompletion E)ˣ)
+    (ha : GlobalTheory.LocLanglands.IsLocalArtin h a),
+    LawsT a ha rc
+
+def RecTExists : Prop :=
+  ∀ (E Ω : Type*) [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+    [IsAlgClosure E Ω] (A : ValuationSubring Ω)
+    (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E))
+    (h : Formalism.ConjugateSelfDual.IsPlaceOver A w),
+    ∃ rc : GlobalTheory.LocGL.IrrGL (w.adicCompletion E) → GlobalTheory.WeilDeligne.WD h,
+      IsRecT h rc
+
+def RecTUnique : Prop :=
+  ∀ (E Ω : Type*) [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+    [IsAlgClosure E Ω] (A : ValuationSubring Ω)
+    (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E))
+    (h : Formalism.ConjugateSelfDual.IsPlaceOver A w)
+    (rc rc' : GlobalTheory.LocGL.IrrGL (w.adicCompletion E) → GlobalTheory.WeilDeligne.WD h),
+    IsRecT h rc → IsRecT h rc' →
+    ∀ x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E),
+      Good x → rc x = rc' x
+
+def AbConverse {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+    [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+    (y : GlobalTheory.WeilDeligne.WD h)
+    (x : GlobalTheory.LocGL.IrrGL (w.adicCompletion E)) : Prop :=
+  ∀ (ξ : Fin x.1 → (↥(GlobalTheory.WeilDeligne.Weil h) →* ℂˣ)),
+    (∀ t : ReciprocityTheory.Gal.Ine (F := E) A,
+      y.charPol (GlobalTheory.WeilDeligne.ineIncl h t) =
+        ∏ j : Fin x.1,
+          (Polynomial.X -
+            Polynomial.C ((ξ j (GlobalTheory.WeilDeligne.ineIncl h t) : ℂˣ) : ℂ))) →
+    Toral x
+
+theorem lawsT_of_laws {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+    [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+    {a : ↥(GlobalTheory.WeilDeligne.Weil h) →* (w.adicCompletion E)ˣ}
+    {ha : GlobalTheory.LocLanglands.IsLocalArtin h a}
+    {ε : GlobalTheory.LocLanglands.EpsFamily A}
+    {rc : GlobalTheory.LocGL.IrrGL (w.adicCompletion E) → GlobalTheory.WeilDeligne.WD h}
+    (H : GlobalTheory.LocLanglands.Laws a ha ε rc)
+    (hT : TypeLaw h rc) :
+    LawsT a ha rc := by
+  refine {
+    dim := H.dim,
+    one := H.one,
+    langlands := H.langlands,
+    cusp := ?_,
+    nu := ?_,
+    absCentral := ?_,
+    twist := ?_,
+    central := ?_,
+    dual := ?_,
+    inj := ?_,
+    depth := ?_,
+    type := hT
+  }
+  · intro x hx
+    exact (H.cusp x).1 hx
+  · intro x s
+    exact GlobalTheory.LocLanglands.Laws.nu_eq H x s
+  · intro x ω hω σ
+    simpa [H.central x ω hω σ]
+  · intro x χ hχ hx
+    exact H.twist x χ hχ
+  · intro x ω hx hω σ
+    exact H.central x ω hω σ
+  · intro n π π' hπ hcontra
+    exact H.dual n π π' hcontra
+  · intro x y hy hxy
+    exact H.bij.1 hxy
+  · intro x hx hfixed
+    exact (H.depth x).1 hfixed
+
+theorem isRecT_of_isRec {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+    [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+    (hD : GlobalTheory.Published.DepthZeroTypeInertia)
+    {rc : GlobalTheory.LocGL.IrrGL (w.adicCompletion E) → GlobalTheory.WeilDeligne.WD h}
+    (H : GlobalTheory.LocLanglands.IsRec h rc) :
+    IsRecT h rc := by
+  have hT : TypeLaw h rc := by
+    intro E' _ _ _ _ _ _ g _ w' h' i hi n hn hg hnorm a' ha' K _ _ red hred hker θ hθ τ hτ hchar σ hσ
+    exact hD E E' Ω g A w h w' h' rc H i hi n hn hg hnorm a' ha' K red hred hker θ hθ τ hτ hchar σ hσ
+  rcases H with ⟨a, ha, ε, hε, H'⟩
+  exact ⟨a, ha, lawsT_of_laws H' hT⟩
+
+end UpperTheory.Zero.LLC
+end
+```

@@ -1,0 +1,134 @@
+{
+  "M02": {
+    "challenge_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 3
+    },
+    "context_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "lean_options": [
+      "--tstack=400000",
+      "-DautoImplicit=false",
+      "-DmaxHeartbeats=4000000",
+      "-DmaxSynthPendingDepth=3",
+      "-Dpp.unicode.fun=true",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "project_imports": 15,
+    "theorem_proofs_replaced": 3
+  },
+  "M03": {
+    "challenge_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 2
+    },
+    "context_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "lean_options": [
+      "--tstack=400000",
+      "-DautoImplicit=false",
+      "-DmaxHeartbeats=4000000",
+      "-DmaxSynthPendingDepth=3",
+      "-Dpp.unicode.fun=true",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "project_imports": 0,
+    "theorem_proofs_replaced": 2
+  },
+  "M06": {
+    "challenge_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "context_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "lean_options": [
+      "--tstack=400000",
+      "-DautoImplicit=false",
+      "-DmaxHeartbeats=4000000",
+      "-DmaxSynthPendingDepth=3",
+      "-Dpp.unicode.fun=true",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "project_imports": 1,
+    "theorem_proofs_replaced": 0
+  },
+  "M07": {
+    "challenge_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 18
+    },
+    "context_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "lean_options": [
+      "--tstack=400000",
+      "-DautoImplicit=false",
+      "-DmaxHeartbeats=4000000",
+      "-DmaxSynthPendingDepth=3",
+      "-Dpp.unicode.fun=true",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "project_imports": 2,
+    "theorem_proofs_replaced": 18
+  },
+  "M09": {
+    "challenge_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 19
+    },
+    "context_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "lean_options": [
+      "--tstack=400000",
+      "-DautoImplicit=false",
+      "-DmaxHeartbeats=4000000",
+      "-DmaxSynthPendingDepth=3",
+      "-Dpp.unicode.fun=true",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "project_imports": 1,
+    "theorem_proofs_replaced": 19
+  },
+  "M10": {
+    "challenge_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 2
+    },
+    "context_file_build": {
+      "errors": [],
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "lean_options": [
+      "--tstack=400000",
+      "-DautoImplicit=false",
+      "-DmaxHeartbeats=4000000",
+      "-DmaxSynthPendingDepth=3",
+      "-Dpp.unicode.fun=true",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "project_imports": 2,
+    "theorem_proofs_replaced": 2
+  }
+}

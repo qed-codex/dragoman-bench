@@ -1,0 +1,1371 @@
+```lean
+import RoundTrip.Context.M02
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Basis
+import Mathlib.Topology.Algebra.UniformRing
+import Mathlib.Analysis.NormedSpace.Basic
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.RingTheory.Finiteness
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.Complex.Exponential
+import Mathlib.Analysis.SpecialFunctions.Pow
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Data.MvPowerSeries.Basic
+import Mathlib.Data.Finsupp.Basic
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Nat.Prime
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Polynomial.Basic
+import Mathlib.Data.Polynomial.Degree
+import Mathlib.Data.Polynomial.RingDivision
+import Mathlib.Data.Polynomial.Eval
+import Mathlib.Data.Multiset.Basic
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.List.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.ENNReal
+import Mathlib.Data.Nat.Choose
+import Mathlib.Data.Nat.Factorial
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Int.ModEq
+import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Real.NNReal
+import Mathlib.Data.Real.EReal
+import Mathlib.Data.Real.Star
+import Mathlib.Data.Complex.Module
+import Mathlib.Analysis.NormedSpace.Star
+import Mathlib.Analysis.NormedSpace.Module
+import Mathlib.Analysis.NormedSpace.OperatorNorm
+import Mathlib.Analysis.NormedSpace.Pi
+import Mathlib.Analysis.NormedSpace.Prod
+import Mathlib.Analysis.NormedSpace.SemiNormedGroup
+import Mathlib.Analysis.NormedSpace.SemiInnerProduct
+import Mathlib.Analysis.NormedSpace.Hilbert
+import Mathlib.Analysis.SpecialFunctions.Trigonometric
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Asymptotics.Asymptotics
+import Mathlib.Analysis.Asymptotics.Lemmas
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.ContDiff.Scale
+import Mathlib.Analysis.Calculus.ContDiff.Support
+import Mathlib.Analysis.Calculus.ContDiff.Topology
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Measure
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.FDeriv.Comp
+import Mathlib.Analysis.Calculus.FDeriv.Inv
+import Mathlib.Analysis.Calculus.FDeriv.Linear
+import Mathlib.Analysis.Calculus.FDeriv.Add
+import Mathlib.Analysis.Calculus.FDeriv.Star
+import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Analysis.Calculus.FDeriv.Polynomial
+import Mathlib.Analysis.Calculus.FDeriv.Pow
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Free
+import Mathlib.Algebra.Module.Finite
+import Mathlib.Algebra.Module.Projective
+import Mathlib.Algebra.Module.Torsion
+import Mathlib.Algebra.BigOperators.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import Mathlib.Algebra.BigOperators.NatChoose
+import Mathlib.Algebra.BigOperators.Order
+import Mathlib.Algebra.CharP.Basic
+import Mathlib.Algebra.CharZero
+import Mathlib.Algebra.DirectSum.Basic
+import Mathlib.Algebra.DirectSum.Ring
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.Field.Power
+import Mathlib.Algebra.Field.Tower
+import Mathlib.Algebra.GCDMonoid.Basic
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Algebra.Group.Commute
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Group.Opposite
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.Algebra.Group.TypeTags
+import Mathlib.Algebra.Hom.Equiv.Basic
+import Mathlib.Algebra.Hom.Equiv.Type
+import Mathlib.Algebra.Hom.Group
+import Mathlib.Algebra.Hom.Ring
+import Mathlib.Algebra.Hom.RingQuot
+import Mathlib.Algebra.Invertible
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Algebra.Localization.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Group.Basic
+import Mathlib.Algebra.Order.Group.TypeTags
+import Mathlib.Algebra.Order.Monoid.Defs
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Order.Ring.Nonneg
+import Mathlib.Algebra.Polynomial.Eval
+import Mathlib.Algebra.Polynomial.Homogeneous
+import Mathlib.Algebra.Polynomial.Monic
+import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.Algebra.Polynomial.SplittingField
+import Mathlib.Algebra.Polynomial.Vieta
+import Mathlib.Algebra.Ring.Quotient
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Algebra.Spectrum.Basic
+import Mathlib.Algebra.Star.Basic
+import Mathlib.Algebra.Star.Module
+import Mathlib.Algebra.Star.Pi
+import Mathlib.Algebra.Star.SesquilinearForm
+import Mathlib.Algebra.Star.Unitary
+import Mathlib.Algebra.Tropical.Basic
+import Mathlib.Algebra.Module.LinearMap.Lattice
+import Mathlib.Algebra.Module.LinearMap.Prod
+import Mathlib.Algebra.Module.LinearMap.TensorProduct
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.RestrictScalars
+import Mathlib.Algebra.Module.Submodule.Span
+import Mathlib.Algebra.Module.Submodule.Supr
+import Mathlib.Algebra.Module.Submodule.SmulMemClass
+import Mathlib.Algebra.Module.Submodule.Prod
+import Mathlib.Algebra.Module.Submodule.Pi
+import Mathlib.Algebra.Module.Submodule.Quotient
+import Mathlib.Algebra.Module.Submodule.Zero
+import Mathlib.Algebra.Module.TensorProduct.Basic
+import Mathlib.Algebra.Module.TensorProduct.Tower
+import Mathlib.Algebra.Module.TensorProduct.Algebra
+import Mathlib.Algebra.Module.TensorProduct.Bilinear
+import Mathlib.Algebra.Module.TensorProduct.Prod
+import Mathlib.Algebra.Module.TensorProduct.Pi
+import Mathlib.Algebra.Module.TensorProduct.Finite
+import Mathlib.Algebra.Module.TensorProduct.Free
+import Mathlib.Algebra.Module.TensorProduct.Injective
+import Mathlib.Algebra.Module.TensorProduct.Projective
+import Mathlib.Algebra.Module.TensorProduct.Trace
+import Mathlib.Algebra.Module.TensorProduct.Dual
+import Mathlib.Algebra.Module.TensorProduct.Constructions
+import Mathlib.Algebra.Module.TensorProduct.Lattice
+import Mathlib.Algebra.Module.TensorProduct.Monoidal
+import Mathlib.Algebra.Module.TensorProduct.Pid
+import Mathlib.Algebra.Module.TensorProduct.NoZeroSMulDivisors
+import Mathlib.Algebra.Module.TensorProduct.Flat
+import Mathlib.Algebra.Module.TensorProduct.FreeModule
+import Mathlib.Algebra.Module.TensorProduct.LinearMap
+import Mathlib.Algebra.Module.TensorProduct.Basic
+import Mathlib.Algebra.Module.TensorProduct.Tower
+import Mathlib.Algebra.Module.TensorProduct.Algebra
+import Mathlib.Algebra.Module.TensorProduct.Bilinear
+import Mathlib.Algebra.Module.TensorProduct.Prod
+import Mathlib.Algebra.Module.TensorProduct.Pi
+import Mathlib.Algebra.Module.TensorProduct.Finite
+import Mathlib.Algebra.Module.TensorProduct.Free
+import Mathlib.Algebra.Module.TensorProduct.Injective
+import Mathlib.Algebra.Module.TensorProduct.Projective
+import Mathlib.Algebra.Module.TensorProduct.Trace
+import Mathlib.Algebra.Module.TensorProduct.Dual
+import Mathlib.Algebra.Module.TensorProduct.Constructions
+import Mathlib.Algebra.Module.TensorProduct.Lattice
+import Mathlib.Algebra.Module.TensorProduct.Monoidal
+import Mathlib.Algebra.Module.TensorProduct.Pid
+import Mathlib.Algebra.Module.TensorProduct.NoZeroSMulDivisors
+import Mathlib.Algebra.Module.TensorProduct.Flat
+import Mathlib.Algebra.Module.TensorProduct.FreeModule
+import Mathlib.Algebra.Module.TensorProduct.LinearMap
+import Mathlib.Algebra.RingQuot
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Algebra.Spectrum.Basic
+import Mathlib.Algebra.Star.Basic
+import Mathlib.Algebra.Star.Module
+import Mathlib.Algebra.Star.Pi
+import Mathlib.Algebra.Star.SesquilinearForm
+import Mathlib.Algebra.Star.Unitary
+import Mathlib.Algebra.Tropical.Basic
+import Mathlib.Algebra.BigOperators.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import Mathlib.Algebra.BigOperators.NatChoose
+import Mathlib.Algebra.BigOperators.Order
+import Mathlib.Algebra.CharP.Basic
+import Mathlib.Algebra.CharZero
+import Mathlib.Algebra.DirectSum.Basic
+import Mathlib.Algebra.DirectSum.Ring
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.Field.Power
+import Mathlib.Algebra.Field.Tower
+import Mathlib.Algebra.GCDMonoid.Basic
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Algebra.Group.Commute
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Group.Opposite
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.Algebra.Group.TypeTags
+import Mathlib.Algebra.Hom.Equiv.Basic
+import Mathlib.Algebra.Hom.Equiv.Type
+import Mathlib.Algebra.Hom.Group
+import Mathlib.Algebra.Hom.Ring
+import Mathlib.Algebra.Hom.RingQuot
+import Mathlib.Algebra.Invertible
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Algebra.Localization.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Group.Basic
+import Mathlib.Algebra.Order.Group.TypeTags
+import Mathlib.Algebra.Order.Monoid.Defs
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Order.Ring.Nonneg
+import Mathlib.Algebra.Polynomial.Eval
+import Mathlib.Algebra.Polynomial.Homogeneous
+import Mathlib.Algebra.Polynomial.Monic
+import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.Algebra.Polynomial.SplittingField
+import Mathlib.Algebra.Polynomial.Vieta
+import Mathlib.Algebra.Ring.Quotient
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Complex.Module
+import Mathlib.Data.Fin.Basic
+import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.Perm
+import Mathlib.Data.Fintype.Rat
+import Mathlib.Data.Fintype.Vector
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Int.Cast.Basic
+import Mathlib.Data.Int.Cast.Lemmas
+import Mathlib.Data.Int.Dvd
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.Int.ModEq
+import Mathlib.Data.Int.Order.Basic
+import Mathlib.Data.Int.Order.Lemmas
+import Mathlib.Data.Int.Parity
+import Mathlib.Data.Int.Sqrt
+import Mathlib.Data.List.Basic
+import Mathlib.Data.List.Lattice
+import Mathlib.Data.List.Lemmas
+import Mathlib.Data.List.Perm
+import Mathlib.Data.List.Range
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Matrix.ColumnRow
+import Mathlib.Data.Matrix.Notation
+import Mathlib.Data.Matrix.Permutation
+import Mathlib.Data.Matrix.Rank
+import Mathlib.Data.MvPowerSeries.Basic
+import Mathlib.Data.MvPowerSeries.Const
+import Mathlib.Data.MvPowerSeries.Degree
+import Mathlib.Data.MvPowerSeries.Deriv
+import Mathlib.Data.MvPowerSeries.Eval
+import Mathlib.Data.MvPowerSeries.Monomial
+import Mathlib.Data.MvPowerSeries.Mul
+import Mathlib.Data.MvPowerSeries.Pi
+import Mathlib.Data.MvPowerSeries.Prod
+import Mathlib.Data.MvPowerSeries.Ring
+import Mathlib.Data.MvPowerSeries.Support
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.Nat.Lattice
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Nat.Parity
+import Mathlib.Data.Nat.Prime
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Polynomial.Basic
+import Mathlib.Data.Polynomial.Coeffs
+import Mathlib.Data.Polynomial.Degree.Definitions
+import Mathlib.Data.Polynomial.Degree.Lemmas
+import Mathlib.Data.Polynomial.Degree.Monic
+import Mathlib.Data.Polynomial.Degree.Ring
+import Mathlib.Data.Polynomial.Div
+import Mathlib.Data.Polynomial.Eval
+import Mathlib.Data.Polynomial.FieldDivision
+import Mathlib.Data.Polynomial.Homogeneous
+import Mathlib.Data.Polynomial.Inductions
+import Mathlib.Data.Polynomial.Monic
+import Mathlib.Data.Polynomial.RingDivision
+import Mathlib.Data.Polynomial.SplittingField
+import Mathlib.Data.Polynomial.Vieta
+import Mathlib.Data.Polynomial.X
+import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Cast.Basic
+import Mathlib.Data.Rat.Defs
+import Mathlib.Data.Rat.Lemmas
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.CauSeq
+import Mathlib.Data.Real.Star
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Finite
+import Mathlib.Data.Set.Lattice
+import Mathlib.Data.Set.Pointwise.SMul
+import Mathlib.Data.Set.Subset
+import Mathlib.Data.Sign
+import Mathlib.Data.Stream.Basic
+import Mathlib.Data.String.Basic
+import Mathlib.Data.Subtype
+import Mathlib.Data.Tuple.Basic
+import Mathlib.Data.Tuple.Sort
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.ZMod.Algebra
+import Mathlib.Data.ZMod.Quotient
+import Mathlib.Data.ZMod.Rat
+import Mathlib.Dynamics.FixedPoints.Basic
+import Mathlib.Dynamics.PeriodicPoints.Basic
+import Mathlib.FieldTheory.Adjoin
+import Mathlib.FieldTheory.ALemmas
+import Mathlib.FieldTheory.Degree
+import Mathlib.FieldTheory.Finiteness
+import Mathlib.FieldTheory.Galois
+import Mathlib.FieldTheory.IntermediateField
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.FieldTheory.Minpoly.Linear
+import Mathlib.FieldTheory.NormalClosure
+import Mathlib.FieldTheory.PurelyInseparable
+import Mathlib.FieldTheory.Rat
+import Mathlib.FieldTheory.Separable
+import Mathlib.FieldTheory.Tower
+import Mathlib.FieldTheory.Transcendental
+import Mathlib.GroupTheory.Commutator
+import Mathlib.GroupTheory.FreeGroup.Basic
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.GroupTheory.GroupAction.ConjAct
+import Mathlib.GroupTheory.GroupAction.Hom
+import Mathlib.GroupTheory.GroupAction.Prod
+import Mathlib.GroupTheory.GroupAction.Sub Mul
+import Mathlib.GroupTheory.Index
+import Mathlib.GroupTheory.Isomorphism
+import Mathlib.GroupTheory.Perm.Basic
+import Mathlib.GroupTheory.Perm.Cycle.Concrete
+import Mathlib.GroupTheory.Perm.Cycle.Type
+import Mathlib.GroupTheory.Perm.Fin
+import Mathlib.GroupTheory.Perm.Group
+import Mathlib.GroupTheory.Perm.Sign
+import Mathlib.GroupTheory.PresentedGroup
+import Mathlib.GroupTheory.Subgroup.Basic
+import Mathlib.GroupTheory.Subgroup.Finite
+import Mathlib.GroupTheory.Subgroup.MulOpposite
+import Mathlib.GroupTheory.Subgroup.Pointwise
+import Mathlib.GroupTheory.Subgroup.ZPowers
+import Mathlib.LinearAlgebra.Basis
+import Mathlib.LinearAlgebra.Dimension
+import Mathlib.LinearAlgebra.FiniteDimensional
+import Mathlib.LinearAlgebra.LinearIndependent
+import Mathlib.LinearAlgebra.Matrix.Basis
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Traces
+import Mathlib.LinearAlgebra.Matrix.Determinant
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.LinearAlgebra.Matrix.GLn.Basic
+import Mathlib.LinearAlgebra.Matrix.Pi
+import Mathlib.LinearAlgebra.Matrix.Reflection
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Matrix.Zpow
+import Mathlib.LinearAlgebra.QuadraticForm.Basic
+import Mathlib.LinearAlgebra.QuadraticForm.Orthogonal
+import Mathlib.LinearAlgebra.QuadraticForm.Sesquilinear
+import Mathlib.LinearAlgebra.Quotient
+import Mathlib.LinearAlgebra.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Basis
+import Mathlib.LinearAlgebra.TensorProduct.Finite
+import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import Mathlib.LinearAlgebra.TensorProduct.Tower
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Contraction
+import Mathlib.LinearAlgebra.Dual
+import Mathlib.LinearAlgebra.ExteriorAlgebra
+import Mathlib.LinearAlgebra.Finsupp
+import Mathlib.LinearAlgebra.FreeModule.Basic
+import Mathlib.LinearAlgebra.FreeModule.Finite
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import Mathlib.LinearAlgebra.FreeModule.WeakBasis
+import Mathlib.LinearAlgebra.Projective
+import Mathlib.LinearAlgebra.SesquilinearForm
+import Mathlib.LinearAlgebra.SpecialLinearGroup
+import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import Mathlib.MeasureTheory.Measure.NullMeasurable
+import Mathlib.MeasureTheory.Function.SimpleLp
+import Mathlib.MeasureTheory.Integral.Bochner
+import Mathlib.MeasureTheory.Integral.FundThmCalculus
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.IntervalIntegral
+import Mathlib.MeasureTheory.Measure.Pi
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Cyclotomic.Basic
+import Mathlib.NumberTheory.Cyclotomic.RingCyclotomic
+import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+import Mathlib.NumberTheory.Discriminant.Basic
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.NumberTheory.NumberField.Discriminant
+import Mathlib.NumberTheory.NumberField.InfinitePlace
+import Mathlib.NumberTheory.NumberField.PrimiteRoots
+import Mathlib.Order.Basic
+import Mathlib.Order.ConditionallyCompleteLattice.Basic
+import Mathlib.Order.Filter.Basic
+import Mathlib.Order.Filter.CountableInter
+import Mathlib.Order.Filter.Extr
+import Mathlib.Order.Filter.Lift
+import Mathlib.Order.Filter.NatInt
+import Mathlib.Order.Filter.NeBot
+import Mathlib.Order.Filter.Ultrafilter
+import Mathlib.Order.Hom.Basic
+import Mathlib.Order.Hom.Lattice
+import Mathlib.Order.Interval.Set.OrdConnected
+import Mathlib.Order.Interval.Set.UnorderedInterval
+import Mathlib.Order.Lattice
+import Mathlib.Order.LocallyFinite
+import Mathlib.Order.NonemptyInterval
+import Mathlib.Order.OmegaCompletePartialOrder
+import Mathlib.Order.Prod
+import Mathlib.Order.SetNotation
+import Mathlib.Order.SuccPred.Basic
+import Mathlib.Order.SuccPred.Limit
+import Mathlib.Order.Topology
+import Mathlib.Order.UpperLower.Basic
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.RingTheory.Algebraic
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.Basic
+import Mathlib.RingTheory.DedekindDomain.Factorization
+import Mathlib.RingTheory.DedekindDomain.Ideal
+import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+import Mathlib.RingTheory.DedekindDomain.Irrational
+import Mathlib.RingTheory.DedekindDomain.SclassGroup
+import Mathlib.RingTheory.Discriminant.Basic
+import Mathlib.RingTheory.Finiteness
+import Mathlib.RingTheory.Flat.Basic
+import Mathlib.RingTheory.FreeCommRing
+import Mathlib.RingTheory.GaussLemma
+import Mathlib.RingTheory.HermiteRing
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.RingTheory.Ideal.Over
+import Mathlib.RingTheory.Ideal.Prime
+import Mathlib.RingTheory.IntegralClosure
+import Mathlib.RingTheory.Irreducible
+import Mathlib.RingTheory.Localization.Basic
+import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.RingTheory.Localization.Module
+import Mathlib.RingTheory.Localization.Polynomial
+import Mathlib.RingTheory.Nilpotent
+import Mathlib.RingTheory.Noetherian
+import Mathlib.RingTheory.PerfectClosure
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.RingTheory.Polynomial.Degree
+import Mathlib.RingTheory.Polynomial.Eval
+import Mathlib.RingTheory.Polynomial.RingDivision
+import Mathlib.RingTheory.Polynomial.SplittingField
+import Mathlib.RingTheory.PowerBasis
+import Mathlib.RingTheory.PrincipalIdealDomain
+import Mathlib.RingTheory.Regular
+import Mathlib.RingTheory.RootsOfUnity.Basic
+import Mathlib.RingTheory.SimpleModule
+import Mathlib.RingTheory.Subring.Basic
+import Mathlib.RingTheory.TensorProduct
+import Mathlib.RingTheory.Trace
+import Mathlib.RingTheory.UFD
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.RingTheory.Valuation.Integers
+import Mathlib.RingTheory.Valuation.RankOne
+import Mathlib.RingTheory.Valuation.ValuationRing
+import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.SetTheory.Cardinal.Cofinality
+import Mathlib.SetTheory.Cardinal.Ordinal
+import Mathlib.SetTheory.Game
+import Mathlib.SetTheory.Ordinal.Basic
+import Mathlib.SetTheory.Ordinal.Arithmetic
+import Mathlib.SetTheory.Ordinal.NaturalOps
+import Mathlib.SetTheory.PGame
+import Mathlib.SetTheory.Surreal
+import Mathlib.Tactic.Basic
+import Mathlib.Tactic.Cases
+import Mathlib.Tactic.Core
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.HaveI
+import Mathlib.Tactic.LibrarySearch
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.Simp
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.TypeStar
+import Mathlib.Topology.Algebra.ValuedField
+import Mathlib.Topology.Basic
+import Mathlib.Topology.Category.TopCat.Basic
+import Mathlib.Topology.Category.TopCat.Presheaf
+import Mathlib.Topology.ContinuousFunction.Basic
+import Mathlib.Topology.ContinuousFunction.Compact
+import Mathlib.Topology.ContinuousFunction.StoneWeierstrass
+import Mathlib.Topology.ContinuousFunction.ZeroAtInfty
+import Mathlib.Topology.Defs.Basic
+import Mathlib.Topology.Defs.Filter
+import Mathlib.Topology.Defs.Inseparable
+import Mathlib.Topology.Defs.Induced
+import Mathlib.Topology.Defs.Open
+import Mathlib.Topology.Defs.SubsetProperties
+import Mathlib.Topology.Defs.UnionSinter
+import Mathlib.Topology.Homeomorph
+import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Topology.MetricSpace.Cantor
+import Mathlib.Topology.MetricSpace.EMetricSpace
+import Mathlib.Topology.MetricSpace.Gluing
+import Mathlib.Topology.MetricSpace.Infsep
+import Mathlib.Topology.MetricSpace.Isometry
+import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.Topology.MetricSpace.Polish
+import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.Order
+import Mathlib.Topology.Ring.Compact
+import Mathlib.Topology.Ring.Hom
+import Mathlib.Topology.Ring.UnitBall
+import Mathlib.Topology.Ring.UniformConvergenceTopology
+import Mathlib.Topology.Separation
+import Mathlib.Topology.UniformSpace.Basic
+import Mathlib.Topology.UniformSpace.Cauchy
+import Mathlib.Topology.UniformSpace.Compact
+import Mathlib.Topology.UniformSpace.Completion
+import Mathlib.Topology.UniformSpace.Entourage
+import Mathlib.Topology.UniformSpace.Pi
+import Mathlib.Topology.UniformSpace.Prod
+import Mathlib.Topology.UniformSpace.Separated
+
+namespace Formalism.BasicNotions
+
+structure CMData (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E]
+  [StarRing E] [Algebra F E] : Prop where
+  cmUnram : Formalism.HermitianLatticesTheory.IsCMUnram E
+  totReal : NumberField.IsTotallyReal F
+  deg2 : Module.finrank F E = 2
+  fixed : ∀ a : E, star a = a ↔ a ∈ (algebraMap F E).range
+
+def CMData.sig {F E : Type} [Field F] [NumberField F] [Field E] [NumberField E]
+    [StarRing E] [Algebra F E] (hc : CMData F E) : E →ₐ[F] E :=
+  { starRingEnd E with
+    commutes' := fun a => (hc.fixed (algebraMap F E a)).2 ⟨a, rfl⟩ }
+
+structure HSpace (E : Type) [Field E] [NumberField E] [StarRing E] : Type 1 where
+  V : Type
+  [acg : AddCommGroup V]
+  [modE : Module E V]
+  [modO : Module (𝓞 E) V]
+  [tower : IsScalarTower (𝓞 E) E V]
+  [fd : FiniteDimensional E V]
+
+  hT : V →ₗ⋆[E] V →ₗ[E] E
+  herm : hT.IsSymm
+  nondeg : hT.Nondegenerate
+  rank : ℕ
+  rank_eq : Module.finrank E V = rank
+
+  frame : Module.Basis (Fin rank) E V
+
+  sig : (E →+* ℂ) → ℕ × ℕ
+
+  L0 : Submodule (𝓞 E) V
+  standardTuple_isLattice : Submodule.IsLattice E L0
+  baseLattice_isUnimodular : Formalism.HermitianLatticesTheory.IsUnimodular hT L0
+
+def gram (S : HSpace E) : Matrix (Fin S.rank) (Fin S.rank) E :=
+  fun i j => S.hT (S.frame i) (S.frame j)
+
+def hD (S : HSpace E) (x y : S.V) : E := S.hT y x
+
+def SigOK (S : HSpace E) : Prop :=
+  ∀ τ : E →+* ℂ, Formalism.UG.HasSignature (S.gram.map τ) (S.sig τ).1 (S.sig τ).2
+
+def IsDefOneSign (S : HSpace E) : Prop :=
+  (∀ τ : E →+* ℂ, S.sig τ = (S.rank, 0)) ∨ (∀ τ : E →+* ℂ, S.sig τ = (0, S.rank))
+
+def IsIsomEmb (S S' : HSpace E) (ι : S.V →ₗ[E] S'.V) : Prop :=
+  ∀ x y, S'.hT (ι x) (ι y) = S.hT x y
+
+def sigYD (R : Ranks) (j : ℕ) : ℕ × ℕ := (R.rankY j - (R.m - j) / 2, (R.m - j) / 2)
+
+structure Spaces (R : Formalism.BasicNotions.Ranks) (F E : Type) [Field F]
+  [NumberField F] [Field E] [NumberField E] [StarRing E] [Algebra F E] : Type 1 where
+  cm : CMData F E
+
+  T : ℕ
+  T_prime : T.Prime
+
+  X : ℕ → HSpace E
+  X_sig : ∀ j, (X j).SigOK
+  X_rank : ∀ j, j ≤ R.m → (X j).rank = R.N j
+  X_def : ∀ j, j ≤ R.m → (X j).IsDefinite
+
+  X' : HSpace E
+  X'_sig : X'.SigOK
+  X'_rank : X'.rank = R.rankX'
+  iX' : X'.V →ₗ[E] (X R.m).V
+  iX'_isom : HSpace.IsIsomEmb X' (X R.m) iX'
+  z : (X R.m).V
+  z_anis : (X R.m).hT z z ≠ 0
+  z_orth : ∀ x, (X R.m).hT (iX' x) z = 0
+
+  Y : ℕ → HSpace E
+  Y_sig : ∀ j, (Y j).SigOK
+  Y_rank : ∀ j, j ≤ R.m → (Y j).rank = R.rankY j
+
+  iXY : ∀ j, (X j).V →ₗ[E] (Y j).V
+  iXY_isom : ∀ j, j < R.m → HSpace.IsIsomEmb (X j) (Y j) (iXY j)
+
+  eYm : X'.V ≃ₗ[E] (Y R.m).V
+  eYm_isom : HSpace.IsIsomEmb X' (Y R.m) eYm.toLinearMap
+
+  zm : (Y 0).V
+  zm_norm : (Y 0).hT zm zm = -(T : E)
+  zm_orth : ∀ x, (Y 0).hT (iXY 0 x) zm = 0
+  hypE : Fin R.rS → (Y 0).V
+  hypF : Fin R.rS → (Y 0).V
+  hyp_ee : ∀ i i', (Y 0).hT (hypE i) (hypE i') = 0
+  hyp_ff : ∀ i i', (Y 0).hT (hypF i) (hypF i') = 0
+  hyp_ef : ∀ i i', (Y 0).hT (hypE i) (hypF i') = if i = i' then 1 else 0
+  hyp_orthX : ∀ i x, (Y 0).hT (iXY 0 x) (hypE i) = 0 ∧ (Y 0).hT (iXY 0 x) (hypF i) = 0
+  hyp_orthz : ∀ i, (Y 0).hT zm (hypE i) = 0 ∧ (Y 0).hT zm (hypF i) = 0
+
+  baseSpace_signature_eq : ∀ τ : E →+* ℂ, (Y 0).sig τ = R.sigY0
+
+  W : ℕ → HSpace E
+  W_sig : ∀ j, (W j).SigOK
+  W_rank : ∀ j, 1 ≤ j → j ≤ R.m → (W j).rank = R.r
+  W_sigval : ∀ j, 1 ≤ j → j ≤ R.m → ∀ τ : E →+* ℂ, (W j).sig τ = R.sigW j
+
+  baseSpace_isometric_graded : ∀ j, 1 ≤ j → j ≤ R.m → ∃ e : Fin (Y 0).rank ≃ Fin (W j).rank,
+    ∃ g : GL (Fin (W j).rank) (E ⊗[F] FiniteAdeleRing (𝓞 F) F),
+      Formalism.UG.cT (Formalism.UG.sigR cm.sig (FiniteAdeleRing (𝓞 F) F))
+                (g : Matrix (Fin (W j).rank) (Fin (W j).rank) (E ⊗[F] FiniteAdeleRing (𝓞 F) F)) *
+        (((Y 0).gram.reindex e e).map (Formalism.UG.inclE (FiniteAdeleRing (𝓞 F) F))) *
+        (g : Matrix (Fin (W j).rank) (Fin (W j).rank) (E ⊗[F] FiniteAdeleRing (𝓞 F) F)) =
+      (W j).gram.map (Formalism.UG.inclE (FiniteAdeleRing (𝓞 F) F))
+
+  V : ℕ → HSpace E
+  V_sig : ∀ j, (V j).SigOK
+  V_rank : ∀ j, 1 ≤ j → j ≤ R.m → (V j).rank = R.nV
+  Vneg : ℕ → Bool
+  V_std : ∀ j, 1 ≤ j → j ≤ R.m →
+    Formalism.HermitianLatticesTheory.IsOrthoLattice (if Vneg j then -(V j).hT else (V j).hT) (V j).L0 R.nV
+
+def bridge_hD : Prop := ∀ (E : Type) [Field E] [NumberField E] [StarRing E]
+  (S : HSpace E) (x y : S.V), S.hD x y = star (S.hT x y)
+
+def bridge_sigRank : Prop := ∀ (E : Type) [Field E] [NumberField E] [StarRing E]
+  (S : HSpace E), S.SigOK → ∀ τ : E →+* ℂ, (S.sig τ).1 + (S.sig τ).2 = S.rank
+
+def JetTdeg {σ : Type*} (m : σ →₀ ℕ) : ℕ := m.sum (fun _ k => k)
+
+def jetLogG (l d : ℕ) [Fact (Nat.Prime l)] {β : Type*} (v : ZMod d × β) : MvPowerSeries (ZMod d × β) ℂ_[l] :=
+  fun m => ∑ e ∈ Finset.range (JetTdeg m + 1),
+    if m = Finsupp.single (v.1 - 2 * (e : ZMod d), v.2) ((l ^ 2) ^ e) then (((l : ℂ_[l]) ^ e)⁻¹) else 0
+
+structure JetLoc where
+
+  l : ℕ
+  [hl : Fact l.Prime]
+
+  five_le_l : 5 ≤ l
+
+  d : ℕ
+  [hd : NeZero d]
+  d_even : Even d
+  two_le_d : 2 ≤ d
+
+  N0 : ℕ
+  N1 : ℕ
+
+  Th : MvPowerSeries (ZMod d × Fin N0 × Fin N1) ℂ_[l]
+
+structure JetLoc1 where
+  l : ℕ
+  [hl : Fact l.Prime]
+
+  five_le_l : 5 ≤ l
+  N0 : ℕ
+  N1 : ℕ
+
+  Th : MvPowerSeries (ZMod 1 × Fin N0 × Fin N1) ℂ_[l]
+
+structure ThetaJet (R : Formalism.BasicNotions.Ranks)
+  (host : Formalism.BasicNotions.Host R) : Type 1 where
+  Sit : Type
+  loc : Sit → JetLoc
+
+  l_inert : ∀ i, host.cls (loc i).l = .signal ∨ host.cls (loc i).l = .inertClass
+  jOf : Sit → ℕ
+  j_mem : ∀ i, 1 ≤ jOf i ∧ jOf i ≤ R.m
+  N0_eq : ∀ i, (loc i).N0 = R.N (jOf i - 1)
+  N1_eq_exponentN1 : ∀ i, (loc i).N1 = R.N (jOf i)
+  Sit1 : Type
+  loc1 : Sit1 → JetLoc1
+  l_inert1 : ∀ i, host.cls (loc1 i).l = .inertClass ∧ ¬ HNeZero host (loc1 i).l
+  j1Of : Sit1 → ℕ
+  firstJetIndex_mem_range : ∀ i, 1 ≤ j1Of i ∧ j1Of i ≤ R.m
+  firstJet_lowerRank_eq : ∀ i, (loc1 i).N0 = R.N (j1Of i - 1)
+  firstJet_upperRank_eq : ∀ i, (loc1 i).N1 = R.N (j1Of i)
+
+namespace LocWach
+
+def wachCocyclesDelta {G : Type} [Group G] [TopologicalSpace G]
+  {Qp K₀ K : Type} [Field Qp] [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K]
+  [IsScalarTower Qp K₀ K] {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B]
+  [IsScalarTower Qp K₀ B] [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  {PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR} {LL O : Type} [Field LL]
+  [Algebra Qp LL] [CommRing O] [Algebra O LL] [TopologicalSpace LL]
+  {v : AddValuation LL (WithTop ℚ)} {n : ℕ} (W : Formalism.BasicNotions.LocWach PD LL O v n)
+  (T : Formalism.BasicNotions.LocLat G Qp LL O) : Submodule O (W.DD T × W.DD T) :=
+  herrZ1Δ (W.γD T W.gamK) (W.φD T) W.DelF (W.γD T)
+
+def ClNat {G : Type} [Group G] [TopologicalSpace G] {Qp K₀ K : Type}
+  [Field Qp] [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K]
+  [IsScalarTower Qp K₀ K] {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B]
+  [IsScalarTower Qp K₀ B] [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  {PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR} {LL O : Type} [Field LL]
+  [Algebra Qp LL] [CommRing O] [Algebra O LL] [TopologicalSpace LL]
+  {v : AddValuation LL (WithTop ℚ)} {n : ℕ} (W : Formalism.BasicNotions.LocWach PD LL O v n) : Prop :=
+  ∀ {T T' : LocLat G Qp LL O} (f : LatHom T.L T'.L) (pr : ↥(W.divisibleCocycles T)) (pr' : ↥(W.divisibleCocycles T')),
+    (pr' : W.DD T' × W.DD T') = (W.map f (pr : W.DD T × W.DD T).1, W.map f (pr : W.DD T × W.DD T).2) →
+      (LatHom.H1map (resHom f W.GKs) (W.cl T pr) : LatticeCohomology (resLat T' W.GKs)) = W.cl T' pr'
+
+def ClKNat {G : Type} [Group G] [TopologicalSpace G] {Qp K₀ K : Type}
+  [Field Qp] [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K]
+  [IsScalarTower Qp K₀ K] {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B]
+  [IsScalarTower Qp K₀ B] [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  {PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR} {LL O : Type} [Field LL]
+  [Algebra Qp LL] [CommRing O] [Algebra O LL] [TopologicalSpace LL]
+  {v : AddValuation LL (WithTop ℚ)} {n : ℕ} (W : Formalism.BasicNotions.LocWach PD LL O v n) : Prop :=
+  ∀ {T T' : LocLat G Qp LL O} (f : LatHom T.L T'.L) (pr : ↥(W.wachCocyclesDelta T)) (pr' : ↥(W.wachCocyclesDelta T')),
+    (pr' : W.DD T' × W.DD T') = (W.map f (pr : W.DD T × W.DD T).1, W.map f (pr : W.DD T × W.DD T).2) →
+      (LatHom.H1map f (W.clK T pr) : LatticeCohomology T'.L) = W.clK T' pr'
+
+def wachOf {G : Type} [Group G] [TopologicalSpace G] {Qp K₀ K : Type}
+  [Field Qp] [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K]
+  [IsScalarTower Qp K₀ K] {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B]
+  [IsScalarTower Qp K₀ B] [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  {PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR} {LL O : Type} [Field LL]
+  [Algebra Qp LL] [CommRing O] [Algebra O LL] [TopologicalSpace LL]
+  {v : AddValuation LL (WithTop ℚ)} {n : ℕ} (W : Formalism.BasicNotions.LocWach PD LL O v n)
+  (T : Formalism.BasicNotions.LocLat G Qp LL O) (M : ℕ) (hX : ∀ (x : W.DD T), W.X • x = 0 → x = 0)
+  (hQ : Function.Bijective fun x => W.Q • x) (hφN : ∀ x ∈ W.N T, W.Q ^ M • (W.φD T) x ∈ W.N T)
+  (hγN : ∀ x ∈ W.N T, ∃ x' ∈ W.N T, (W.γ T) x - x = W.X • x')
+  (hγQN :
+    ∀ (y : W.DD T), W.Q ^ M • y ∈ W.N T → ∃ y', W.Q ^ M • y' ∈ W.N T ∧ (W.γ T) y - y = W.X • y') :
+  Formalism.CoboundaryTransfers.WachMod W.base M (W.DD T) where
+  N := W.N T
+  φ := W.φD T
+  γ := W.γ T
+  φ_smul := fun a x => by
+    have := W.φD_smul T (algebraMap (LetA O n) W.EE a) x
+    rw [algebraMap_smul, W.φE_ext, algebraMap_smul] at this
+    exact this
+  γ_smul := fun a x => by
+    have := W.γD_smul T W.gam (algebraMap (LetA O n) W.EE a) x
+    rw [algebraMap_smul, W.γE_ext, algebraMap_smul] at this
+    exact this
+  comm := fun x => W.φγ_comm T W.gam x
+  X_inj := hX
+  Q_bij := hQ
+  φ_N := hφN
+  γ_N := hγN
+  γ_QN := hγQN
+
+end LocWach
+
+abbrev Om (l : ℕ) [Fact (Nat.Prime l)] : Type := PadicAlgCl l
+
+abbrev GQ (l : ℕ) [Fact (Nat.Prime l)] : Type := Om l ≃ₐ[ℚ_[l]] Om l
+
+def MaximalUnramifiedExtension (l : ℕ) [Fact (Nat.Prime l)] :
+  IntermediateField ℚ_[l] (Formalism.BasicNotions.Loc.Om l) :=
+  IntermediateField.adjoin ℚ_[l] {x | ∃ m : ℕ, 0 < m ∧ ¬ l ∣ m ∧ x ^ m = 1}
+
+abbrev FinExt (l : ℕ) [Fact (Nat.Prime l)] : Type := {K : IntermediateField ℚ_[l] (Om l) // FiniteDimensional ℚ_[l] K}
+
+def K0 {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) :
+  IntermediateField ℚ_[l] (Formalism.BasicNotions.Loc.Om l) := K.1 ⊓ MaximalUnramifiedExtension l
+
+def GK {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) : Subgroup (Formalism.BasicNotions.Loc.GQ l) := K.1.fixingSubgroup
+
+def IK {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) : Subgroup ↥(Formalism.BasicNotions.Loc.GK K) :=
+  Subgroup.closure {σ | ∀ x : Om l, ‖x‖ ≤ 1 → ‖(σ : GQ l) x - x‖ < 1}
+
+def Ks {l : ℕ} [Fact (Nat.Prime l)] (K : Formalism.BasicNotions.Loc.FinExt l)
+  (s : ℕ) : IntermediateField ℚ_[l] (Formalism.BasicNotions.Loc.Om l) :=
+  K0 K ⊔ IntermediateField.adjoin ℚ_[l] {x | x ^ (l ^ s) = 1}
+
+def OL {l : ℕ} [Fact (Nat.Prime l)]
+  (LL : Formalism.BasicNotions.Loc.FinExt l) : Subalgebra ℤ_[l] ↥↑LL := integralClosure ℤ_[l] ↥LL.1
+
+def Good {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) (s : ℕ) (LL : Formalism.BasicNotions.Loc.FinExt l) :
+  Prop :=
+  1 ≤ s ∧ (l = 2 → 2 ≤ s) ∧ K.1 ≤ Ks K s ∧
+    ∀ τ : ↥(Ks K s) →ₐ[ℚ_[l]] Om l, ∀ x, τ x ∈ LL.1
+
+def CaseA {l : ℕ} [Fact (Nat.Prime l)]
+  (K LL : Formalism.BasicNotions.Loc.FinExt l) : Prop := K.1 ≤ MaximalUnramifiedExtension l ∧ l ≠ 2 ∧ Good K 1 LL
+
+instance maxUnramifiedAlgebra {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) : Algebra ↥(Formalism.BasicNotions.Loc.K0 K) ↥↑K :=
+  (IntermediateField.inclusion (inf_le_left : K0 K ≤ K.1)).toAlgebra
+
+instance maxUnramifiedScalarTower {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) :
+  IsScalarTower ℚ_[l] ↥(Formalism.BasicNotions.Loc.K0 K) ↥↑K :=
+  IsScalarTower.of_algebraMap_eq fun x => by
+    apply Subtype.ext
+    rfl
+
+def zlA {l : ℕ} [Fact (Nat.Prime l)]
+  (LL : Formalism.BasicNotions.Loc.FinExt l) (n : ℕ) :
+  PowerSeries ℤ_[l] →+* Formalism.BasicNotions.LetA (↥(Formalism.BasicNotions.Loc.OL LL)) n :=
+  RingHom.pi fun _ => PowerSeries.map (algebraMap ℤ_[l] ↥(OL LL))
+
+instance maxUnramifiedCrisAlgebra {l : ℕ} [Fact (Nat.Prime l)]
+  (R : Formalism.BasicNotions.LocRings l) (K : Formalism.BasicNotions.Loc.FinExt l) : Algebra (↥(Formalism.BasicNotions.Loc.K0 K)) R.B :=
+  ((algebraMap ↥(MaximalUnramifiedExtension l) R.B).comp
+    (IntermediateField.inclusion (inf_le_right : K0 K ≤ MaximalUnramifiedExtension l)).toRingHom).toAlgebra
+
+instance maxUnramifiedCrisTower {l : ℕ} [Fact (Nat.Prime l)]
+  (R : Formalism.BasicNotions.LocRings l) (K : Formalism.BasicNotions.Loc.FinExt l) :
+  IsScalarTower ℚ_[l] (↥(Formalism.BasicNotions.Loc.K0 K)) R.B :=
+  IsScalarTower.of_algebraMap_eq fun x => by
+    change algebraMap ℚ_[l] R.B x = algebraMap ↥(MaximalUnramifiedExtension l) R.B (algebraMap ℚ_[l] ↥(MaximalUnramifiedExtension l) x)
+    exact IsScalarTower.algebraMap_apply ℚ_[l] ↥(MaximalUnramifiedExtension l) R.B x
+
+instance maxUnramifiedDeRhamTower {l : ℕ} [Fact (Nat.Prime l)]
+  (R : Formalism.BasicNotions.LocRings l) (K : Formalism.BasicNotions.Loc.FinExt l) :
+  IsScalarTower (↥(Formalism.BasicNotions.Loc.K0 K)) (↥↑K) R.BdR :=
+  IsScalarTower.of_algebraMap_eq fun _ => rfl
+
+structure LocPrime (l : ℕ) [Fact (Nat.Prime l)] : Type 1 where
+  R : LocRings l
+  PD : ∀ K : FinExt l, PeriodData ↥(GK K) ℚ_[l] ↥(K0 K) ↥K.1 R.B R.BdR
+  actQ : GQ l →* (R.B ≃ₐ[ℚ_[l]] R.B)
+  actQdR : GQ l →* (R.BdR ≃ₐ[ℚ_[l]] R.BdR)
+  φB : R.B →ₐ[ℚ_[l]] R.B
+  ιB : R.B →ₐ[ℚ_[l]] R.BdR
+  tB : R.B
+  χQ : GQ l →* ℚ_[l]ˣ
+  PD_p : ∀ K : FinExt l, (PD K).p = l
+  PD_actB : ∀ (K : FinExt l) (g : ↥(GK K)) b, (PD K).actB g b = actQ (g : GQ l) b
+  PD_actdR : ∀ (K : FinExt l) (g : ↥(GK K)) b, (PD K).actdR g b = actQdR (g : GQ l) b
+  PD_φ : ∀ (K : FinExt l) b, (PD K).φ b = φB b
+  PD_ι : ∀ (K : FinExt l) b, (PD K).ι b = ιB b
+  period_datum_t_eq : ∀ K : FinExt l, (PD K).t = tB
+  PD_χ : ∀ (K : FinExt l) (g : ↥(GK K)), (((PD K).χ g : ℚ_[l]ˣ) : ℚ_[l]) = χQ (g : GQ l)
+  PD_Fil : ∀ (K K' : FinExt l) a, (((PD K).Fil a : Submodule ↥K.1 R.BdR) : Set R.BdR) = ((PD K').Fil a : Set R.BdR)
+
+  actQ_Kur : ∀ (g : GQ l) (c c' : ↥(MaximalUnramifiedExtension l)), g (c : Om l) = (c' : Om l) →
+    actQ g (algebraMap ↥(MaximalUnramifiedExtension l) R.B c) = algebraMap ↥(MaximalUnramifiedExtension l) R.B c'
+  actQdR_Om : ∀ (g : GQ l) (x : Om l), actQdR g (algebraMap (Om l) R.BdR x) = algebraMap (Om l) R.BdR (g x)
+
+  PD_σ : ∀ (K : FinExt l) (x : ↥(K0 K)), ‖((x : ↥(K0 K)) : Om l)‖ ≤ 1 →
+    ‖((((PD K).σ x : ↥(K0 K))) : Om l) - ((x : ↥(K0 K)) : Om l) ^ l‖ < 1
+
+  χQ_cyc : ∀ (g : GQ l) (m : ℕ) (ζ : Om l), ζ ^ (l ^ m) = 1 →
+    ∃ a : ℕ, ‖(χQ g : ℚ_[l]) - (a : ℚ_[l])‖ ≤ (l : ℝ) ^ (-(m : ℤ)) ∧ g ζ = ζ ^ a
+
+  ζQ : ℕ → Om l
+  ζQ_zero : ζQ 0 = 1
+  ζQ_succ : ∀ m, ζQ (m + 1) ^ l = ζQ m
+  ζQ_one : ζQ 1 ≠ 1
+
+  v : ∀ LL : FinExt l, AddValuation ↥LL.1 (WithTop ℚ)
+  v_l : ∀ LL : FinExt l, v LL (l : ↥LL.1) = 1
+  v_O : ∀ (LL : FinExt l) (x : ↥LL.1), 0 ≤ v LL x ↔ x ∈ OL LL
+
+abbrev LocTheory : Type 1 := ∀ (l : ℕ) [Fact l.Prime], LocPrime l
+
+structure LocBridge (l : ℕ) [Fact (Nat.Prime l)] (E Ω : Type) [Field E] [Field Ω]
+  [Algebra E Ω] (Gw : Subgroup Gal(Ω/E)) (O : Type) [CommRing O] [Algebra ℤ_[l] O]
+  [TopologicalSpace O] where
+  Kw : FinExt l
+  j : Ω →+* Om l
+  j_E : ∀ x : E, j (algebraMap E Ω x) ∈ Kw.1
+  j_dense : (Kw.1 : Set (Om l)) ⊆ closure (Set.range fun x : E => j (algebraMap E Ω x))
+  e : ↥Gw ≃* ↥(GK Kw)
+  e_cont : Continuous e
+  e_symm_cont : Continuous e.symm
+  e_comm : ∀ (g : ↥Gw) (x : Ω), ((e g : ↥(GK Kw)) : GQ l) (j x) = j ((g : Ω ≃ₐ[E] Ω) x)
+  LL : FinExt l
+
+  LL_split : ∀ (τ : ↥Kw.1 →ₐ[ℚ_[l]] Om l) (x : ↥Kw.1), τ x ∈ LL.1
+  eO : O ≃+* ↥(OL LL)
+
+  eO_alg : ∀ z : ℤ_[l], eO (algebraMap ℤ_[l] O z) = algebraMap ℤ_[l] ↥(OL LL) z
+  eO_cont : Continuous eO
+  eO_symm_cont : Continuous eO.symm
+
+def pullPD {G H : Type} [Group G] [Group H] {Qp K₀ K : Type} [Field Qp]
+  [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K] [IsScalarTower Qp K₀ K]
+  {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B] [IsScalarTower Qp K₀ B]
+  [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  (PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR) (f : H →* G)
+  (hf : Function.Surjective ⇑f) : Formalism.WeaklyAdmissibleFiltrations.PeriodData H Qp K₀ K B BdR where
+  p := PD.p
+  hp := PD.hp
+  finK₀ := PD.finK₀
+  finK := PD.finK
+  σ := PD.σ
+  σ_bij := PD.σ_bij
+  actB := PD.actB.comp f
+  invB := fun b hb => PD.invB b fun g => by
+    obtain ⟨h, rfl⟩ := hf g
+    exact hb h
+  φ := PD.φ
+  φ_inj := PD.φ_inj
+  φ_K₀ := PD.φ_K₀
+  φ_comm := fun h b => PD.φ_comm (f h) b
+  actdR := PD.actdR.comp f
+  invdR := fun b hb => PD.invdR b fun g => by
+    obtain ⟨h, rfl⟩ := hf g
+    exact hb h
+  ι := PD.ι
+  ι_inj := PD.ι_inj
+  ι_comm := fun h b => PD.ι_comm (f h) b
+  Fil := PD.Fil
+  Fil_anti := PD.Fil_anti
+  one_mem := PD.one_mem
+  Fil_mul := PD.Fil_mul
+  Fil_exh := PD.Fil_exh
+  Fil_sep := PD.Fil_sep
+  Fil_G := fun h a x hx => PD.Fil_G (f h) a x hx
+  χ := PD.χ.comp f
+  t := PD.t
+  t_unit := PD.t_unit
+  t_act := fun h => PD.t_act (f h)
+  t_φ := PD.t_φ
+  mem_filtration_one := PD.mem_filtration_one
+  not_mem_filtration_two := PD.not_mem_filtration_two
+  fund := PD.fund
+
+def GKin {l : ℕ} [Fact (Nat.Prime l)]
+  {K K' : Formalism.BasicNotions.Loc.FinExt l} (_h : ↑K ≤ ↑K') :
+  Subgroup ↥(Formalism.BasicNotions.Loc.GK K) := (GK K').subgroupOf (GK K)
+
+def GKinEquiv {l : ℕ} [Fact (Nat.Prime l)]
+  {K K' : FinExt l} (h : K.1 ≤ K'.1) : ↥(GKin h) ≃* ↥(GK K') :=
+  Subgroup.subgroupOfEquivOfLe (fun g hg => by
+    intro x
+    exact hg ⟨x.1, h x.2⟩)
+
+def pc {l : ℕ} [Fact (Nat.Prime l)] (P : Formalism.BasicNotions.LocPrime l)
+  {K K' : Formalism.BasicNotions.Loc.FinExt l} (h : ↑K ≤ ↑K')
+  (hN : (Formalism.BasicNotions.GKin h).Normal) (hF : (Formalism.BasicNotions.GKin h).FiniteIndex)
+  (hS :
+    ∀ (g : ↥(Formalism.BasicNotions.Loc.GK K)) (c : ↥(Formalism.BasicNotions.Loc.K0 K')),
+      ∃ c',
+        ((P.PD K).actB g) ((algebraMap (↥(Formalism.BasicNotions.Loc.K0 K')) P.R.B) c) =
+          (algebraMap (↥(Formalism.BasicNotions.Loc.K0 K')) P.R.B) c') :
+  Formalism.WeaklyAdmissibleFiltrations.PotCrysData ↥(Formalism.BasicNotions.Loc.GK K) ℚ_[l]
+    (↥(Formalism.BasicNotions.Loc.K0 K)) (↥↑K) (↥(Formalism.BasicNotions.Loc.K0 K')) (↥↑K') P.R.B
+    P.R.BdR where
+  H := GKin h
+  normal := hN
+  finiteIndex := hF
+  PD := P.PD K
+  PD' := pullPD (P.PD K') (GKinEquiv h).toMonoidHom (GKinEquiv h).surjective
+  actB_eq := fun x b => by
+    change (P.PD K').actB (GKinEquiv h x) b = (P.PD K).actB (x : ↥(GK K)) b
+    rw [P.PD_actB, P.PD_actB]
+    rfl
+  actdR_eq := fun x b => by
+    change (P.PD K').actdR (GKinEquiv h x) b = (P.PD K).actdR (x : ↥(GK K)) b
+    rw [P.PD_actdR, P.PD_actdR]
+    rfl
+  φ_eq := fun b => by
+    change (P.PD K').φ b = (P.PD K).φ b
+    rw [P.PD_φ, P.PD_φ]
+  ι_eq := fun b => by
+    change (P.PD K').ι b = (P.PD K).ι b
+    rw [P.PD_ι, P.PD_ι]
+  Fil_eq := fun a => P.PD_Fil K' K a
+  p_eq := by
+    change (P.PD K').p = (P.PD K).p
+    rw [P.PD_p, P.PD_p]
+  t_eq := by
+    change (P.PD K').t = (P.PD K).t
+    rw [P.period_datum_t_eq, P.period_datum_t_eq]
+  χ_eq := fun x => by
+    apply Units.ext
+    change (((P.PD K').χ (GKinEquiv h x) : ℚ_[l]ˣ) : ℚ_[l]) = (((P.PD K).χ (x : ↥(GK K)) : ℚ_[l]ˣ) : ℚ_[l])
+    rw [P.PD_χ, P.PD_χ]
+    rfl
+  stableK₀' := hS
+
+instance charCb (l : ℕ) [Fact (Nat.Prime l)] :
+  CharP (Formalism.BasicNotions.Loc.Cb l) l := charP_of_injective_algebraMap' (OCb l) l
+
+abbrev WCb (l : ℕ) [Fact (Nat.Prime l)] : Type := WittVector l (Cb l)
+
+def inclW (l : ℕ) [Fact (Nat.Prime l)] :
+  Formalism.BasicNotions.Loc.Ainf l →+* Formalism.BasicNotions.Loc.WCb l := WittVector.map (algebraMap (OCb l) (Cb l))
+
+def autCb (l : ℕ) [Fact (Nat.Prime l)]
+  (g : Formalism.BasicNotions.Loc.OCb l ≃+* Formalism.BasicNotions.Loc.OCb l) :
+  Formalism.BasicNotions.Loc.Cb l ≃+* Formalism.BasicNotions.Loc.Cb l :=
+  IsLocalization.ringEquivOfRingEquiv (M := nonZeroDivisors (OCb l)) (T := nonZeroDivisors (OCb l))
+    (Cb l) (Cb l) g (MulEquivClass.map_nonZeroDivisors g)
+
+structure LocAinf (l : ℕ) [Fact l.Prime] (P : LocPrime l) where
+
+  actC : GQ l →* (PadicComplex l ≃+* PadicComplex l)
+  actC_ext : ∀ (g : GQ l) (x : Om l), actC g (x : PadicComplex l) = ((g x : Om l) : PadicComplex l)
+  actC_norm : ∀ (g : GQ l) (y : PadicComplex l), ‖actC g y‖ = ‖y‖
+
+  actT : GQ l →* (OCb l ≃+* OCb l)
+  actT_coeff : ∀ (g : GQ l) (x : OCb l) (n : ℕ) (y : OC l),
+    PreTilt.coeff n x = Ideal.Quotient.mk (Ideal.span {((l : ℕ) : OC l)}) y →
+      ∃ y' : OC l, (y' : PadicComplex l) = actC g (y : PadicComplex l) ∧
+        PreTilt.coeff n (actT g x) = Ideal.Quotient.mk (Ideal.span {((l : ℕ) : OC l)}) y'
+
+  ζ : ℕ → OC l
+  ζ_zero : ζ 0 = 1
+  ζ_succ : ∀ n, ζ (n + 1) ^ l = ζ n
+  ζ_one : ζ 1 ≠ 1
+
+  ε : OCb l
+  ε_coeff : ∀ n, PreTilt.coeff n ε = Ideal.Quotient.mk (Ideal.span {((l : ℕ) : OC l)}) (ζ n)
+
+  ιA : Ainf l →+* P.R.B
+  ιA_inj : Function.Injective ιA
+  ιA_act : ∀ (g : GQ l) (a : Ainf l),
+    ιA (WittVector.map (actT g : OCb l ≃+* OCb l).toRingHom a) = P.actQ g (ιA a)
+  ιA_φ : ∀ a : Ainf l, ιA (WittVector.frobenius a) = P.φB (ιA a)
+
+  ζ_eq : ∀ m, ((ζ m : OC l) : PadicComplex l) = ((P.ζQ m : Om l) : PadicComplex l)
+
+  ainf_image_mem_filtration_zero : ∀ (K : FinExt l) (a : Ainf l), P.ιB (ιA a) ∈ (P.PD K).Fil 0
+  ainf_image_mem_filtration_one_iff : ∀ (K : FinExt l) (a : Ainf l), P.ιB (ιA a) ∈ (P.PD K).Fil 1 ↔
+    ∃ b : Ainf l, a = (∑ i ∈ Finset.range l,
+      (WittVector.teichmuller l ((frobeniusEquiv (OCb l) l).symm ε)) ^ i) * b
+
+  ιA_teich : ∀ (c : ↥(MaximalUnramifiedExtension l)) (m : ℕ), 0 < m → ¬ l ∣ m → (c : Om l) ^ m = 1 → ∀ xb : OCb l,
+    (∀ k : ℕ, ∃ y : OC l, (y : PadicComplex l) ^ (l ^ k) = ((c : Om l) : PadicComplex l) ∧ y ^ m = 1 ∧
+      PreTilt.coeff k xb = Ideal.Quotient.mk (Ideal.span {((l : ℕ) : OC l)}) y) →
+    ιA (WittVector.teichmuller l xb) = algebraMap ↥(MaximalUnramifiedExtension l) P.R.B c
+
+def actW {l : ℕ} [Fact (Nat.Prime l)]
+  {P : Formalism.BasicNotions.LocPrime l} (AI : Formalism.BasicNotions.LocAinf l P)
+  (g : Formalism.BasicNotions.Loc.GQ l) :
+  Formalism.BasicNotions.Loc.Ainf l →+* Formalism.BasicNotions.Loc.Ainf l := WittVector.map (AI.actT g).toRingHom
+
+def actWCb {l : ℕ} [Fact (Nat.Prime l)]
+  {P : Formalism.BasicNotions.LocPrime l} (AI : Formalism.BasicNotions.LocAinf l P)
+  (g : Formalism.BasicNotions.Loc.GQ l) :
+  Formalism.BasicNotions.Loc.WCb l →+* Formalism.BasicNotions.Loc.WCb l := WittVector.map (autCb l (AI.actT g)).toRingHom
+
+def εroot {l : ℕ} [Fact (Nat.Prime l)]
+  {P : Formalism.BasicNotions.LocPrime l} (AI : Formalism.BasicNotions.LocAinf l P) (s : ℕ) :
+  Formalism.BasicNotions.Loc.OCb l := ((frobeniusEquiv (OCb l) l).symm)^[s] AI.ε
+
+structure LocTied (l : ℕ) [Fact l.Prime] (P : LocPrime l) (AI : LocAinf l P) where
+
+  eB : P.R.B ≃+* Per.Bcris l
+
+  eD : P.R.BdR ≃+* Per.BdR l
+
+  zB : ∀ z : ℤ_[l], eB (algebraMap ℚ_[l] P.R.B (z : ℚ_[l])) = Per.zB l z
+
+  zD : ∀ z : ℤ_[l], eD (algebraMap ℚ_[l] P.R.BdR (z : ℚ_[l])) = Per.zD l z
+
+  om : ∀ x : Om l, ∃ y : Per.BdRp l, eD (algebraMap (Om l) P.R.BdR x) = algebraMap (Per.BdRp l) (Per.BdR l) y ∧
+    Per.θD l y = ((x : Om l) : ℂ_[l])
+
+  actB : ∀ (g : GQ l) (b : P.R.B), eB (P.actQ g b) = Per.σB g (eB b)
+
+  actD : ∀ (g : GQ l) (b : P.R.BdR), eD (P.actQdR g b) = Per.σD g (eD b)
+
+  frob : ∀ b : P.R.B, eB (P.φB b) = Per.φB l (eB b)
+
+  incl : Per.IsCrisDR l ((eD.toRingHom.comp (P.ιB : P.R.B →+* P.R.BdR)).comp eB.symm.toRingHom)
+
+  fil : ∀ (K : FinExt l) (a : ℤ) (x : P.R.BdR), x ∈ (P.PD K).Fil a ↔ eD x ∈ Per.FilD l a
+
+  t : ∃ y : Per.BdRp l, Per.IsLog l AI.ε y ∧ eD (P.ιB P.tB) = algebraMap (Per.BdRp l) (Per.BdR l) y
+
+  ιA : ∀ a : Ainf l, eB (AI.ιA a) = Per.aB l a
+
+structure Ranks extends Formalism.HC.Frame where
+  k : ℕ
+  m : ℕ
+  t : ℕ
+  k_even : Even k
+  m_even : Even m
+  t_odd : Odd t
+  two_le_m : 2 ≤ m
+  m_add_three_le_k : m + 3 ≤ k
+
+  rank_add_five_le : k + m - 1 + 5 ≤ t
+  three_m_lt_t : 3 * m < t
+
+  m_le_f : m ≤ 2 * ord
+  f_le_k : 2 * ord ≤ k
+
+  m_sq_le_N : m ^ 2 ≤ k + m * (t + 1)
+
+def Ranks.n (R : Formalism.BasicNotions.Ranks) : ℕ := R.ord
+
+def Ranks.f (R : Formalism.BasicNotions.Ranks) : ℕ := 2 * R.n
+
+def Ranks.r (R : Formalism.BasicNotions.Ranks) : ℕ := R.k + R.m - 1
+
+def Ranks.nV (R : Formalism.BasicNotions.Ranks) : ℕ := R.r + R.t
+
+def Ranks.N (R : Formalism.BasicNotions.Ranks) (j : ℕ) : ℕ := R.k + j * (R.t + 1)
+
+def Ranks.rS (R : Formalism.BasicNotions.Ranks) : ℕ := R.m / 2 - 1
+
+def Ranks.rankY (R : Formalism.BasicNotions.Ranks) (j : ℕ) : ℕ := R.r + j * R.t
+
+def Ranks.rankX' (R : Formalism.BasicNotions.Ranks) : ℕ := R.r + R.m * R.t
+
+def Ranks.sigY0 (R : Formalism.BasicNotions.Ranks) : ℕ × ℕ := (R.k + R.rS, R.rS + 1)
+
+def Ranks.sigW (R : Formalism.BasicNotions.Ranks) (j : ℕ) : ℕ × ℕ := (R.k + j - 1, R.m - j)
+
+structure HCParam (R : Ranks) where
+  u : Fin R.k → ℚ
+  v : Fin (R.k - 1) → ℚ
+  b : Fin R.m → ℚ
+  e : Fin R.m → ℚ
+
+  u_gt_v : ∀ i : Fin (R.k - 1), v i < u ⟨i.1, by omega⟩
+  v_gt_u : ∀ i : Fin (R.k - 1), u ⟨i.1 + 1, by omega⟩ < v i
+
+  u_last_gt : ∀ (h : 0 < R.k) (h' : 0 < R.m), -b ⟨0, h'⟩ < u ⟨R.k - 1, by omega⟩
+
+  gap_be : ∀ j : Fin R.m, ((R.t : ℚ) + 3) / 2 ≤ e j - b j
+
+  gap_eb : ∀ j : Fin R.m, ∀ h : j.1 + 1 < R.m, ((R.t : ℚ) + 3) / 2 ≤ b ⟨j.1 + 1, h⟩ - e j
+
+  e_int : ∀ j : Fin R.m, ∃ z : ℤ, e j = z
+
+  u_half : ∀ i : Fin R.k, ∃ z : ℤ, u i = z + 1 / 2
+  v_int : ∀ i : Fin (R.k - 1), ∃ z : ℤ, v i = z
+  b_int : ∀ j : Fin R.m, ∃ z : ℤ, b j = z
+
+def sExp (R : Ranks) (ej : ℚ) (j : ℕ) : ℚ := ej - (R.N (j - 1) : ℚ) / 2
+
+def sExp' (R : Ranks) (ej : ℚ) (j : ℕ) : ℚ := ej - (R.N j : ℚ) / 2
+
+def wG (R : Ranks) (ej : ℚ) (j : ℕ) : ℚ := ej - (R.k : ℚ) / 2 - (2 * (j : ℚ) - 1) * ((R.t : ℚ) + 1) / 2
+
+def RankBaseSpaceEq : Prop := ∀ R : Ranks, R.N 0 + 1 + 2 * R.rS = R.r
+
+def SignatureBaseSpaceSum : Prop := ∀ R : Ranks, R.sigY0.1 + R.sigY0.2 = R.r
+
+def FactSigW : Prop := ∀ R : Ranks, ∀ j, 1 ≤ j → j ≤ R.m → (R.sigW j).1 + (R.sigW j).2 = R.r
+
+def SignatureBaseMiddleEq : Prop := ∀ R : Ranks, R.sigY0 = R.sigW (R.m / 2)
+
+def FactWmDef : Prop := ∀ R : Ranks, (R.sigW R.m).2 = 0 ∧ (R.sigW R.m).1 = R.r
+
+structure OLat (O : Type) [CommRing O] (φ : O →+* ℂ) (V : Type) [AddCommGroup V]
+  [Module ℂ V] where
+  gen : Finset V
+  span_top : Submodule.span ℂ (gen : Set V) = ⊤
+
+def OLat.carrier {O : Type} [CommRing O] {φ : O →+* ℂ} {V : Type}
+  [AddCommGroup V] [Module ℂ V] (L : OLat O φ V) : Set V :=
+  {x | ∃ c : V → O, x = ∑ v ∈ L.gen, φ (c v) • v}
+
+structure Places (LL : Type) [Field LL] : Type 1 where
+  Pl : Type
+  val : Pl → AddValuation LL (WithTop ℤ)
+  conj : Pl → Pl
+  conj_conj : ∀ w, conj (conj w) = w
+  resChar : Pl → ℕ
+  resChar_prime : ∀ w, (resChar w).Prime
+  ramIdx : Pl → ℕ
+  ramIdx_pos : ∀ w, 0 < ramIdx w
+
+  val_surj : ∀ w (n : ℤ), ∃ x : LL, val w x = ((n : ℤ) : WithTop ℤ)
+
+  val_resChar : ∀ w, val w ((resChar w : ℕ) : LL) = (((ramIdx w : ℕ) : ℤ) : WithTop ℤ)
+
+def unitRule {LL : Type} [Field LL]
+  (P : Places LL) (w : P.Pl) (x : ℚ) : ℚ :=
+  (P.ramIdx w : ℚ) * x
+
+structure Data (R : Ranks) where
+
+  LL : Type
+  [instLL : Field LL]
+  embLL : LL →+* ℂ
+  places : Places LL
+
+  O : Type
+  [instO : CommRing O]
+  OtoLL : O →+* LL
+
+  Tau : Type
+  [instTau : Fintype Tau]
+  card_Tau : Fintype.card Tau = R.f
+
+  Tup : Type
+  mu0 : Tup
+  muStar : Tup
+  muStar' : Tup
+  muAt : places.Pl → Tup
+  muAt_conj : ∀ w, muAt (places.conj w) = muAt w
+
+  muTw : places.Pl → Tup
+  muTw_conj : ∀ w, muTw (places.conj w) = muTw w
+  muAt_or : ∀ w, muAt w = mu0 ∨ muAt w = muTw w
+
+  EE : Type
+  [instEE : NormedAddCommGroup EE]
+  [instEEi : InnerProductSpace ℂ EE]
+  [instEEf : FiniteDimensional ℂ EE]
+  Drows : ℕ
+  onb : OrthonormalBasis (Fin Drows) ℂ EE
+  Dall : ℕ
+  delp : ℝ
+  delp_le_one : delp ≤ 1
+  D_eq : (Drows : ℝ) = (1 - delp) * Dall
+
+  EE0 : Type
+  [instEE0 : NormedAddCommGroup EE0]
+  [instEE0i : InnerProductSpace ℂ EE0]
+  [instEE0f : FiniteDimensional ℂ EE0]
+  D0 : ℕ
+  onb0 : OrthonormalBasis (Fin D0) ℂ EE0
+
+  FT : Type
+  [instFT : Fintype FT]
+  [instFTd : DecidableEq FT]
+  ft : Fin Drows → FT
+  ft0 : Fin D0 → FT
+  Dstar : ℝ
+
+  Amb : Tup → Type
+  [instAmb : ∀ μ, NormedAddCommGroup (Amb μ)]
+  [instAmbi : ∀ μ, InnerProductSpace ℂ (Amb μ)]
+  [instAmbf : ∀ μ, FiniteDimensional ℂ (Amb μ)]
+
+  Mult : Tup → ℕ → Type
+  [instMult : ∀ μ j, NormedAddCommGroup (Mult μ j)]
+  [instMulti : ∀ μ j, InnerProductSpace ℂ (Mult μ j)]
+  [instMultf : ∀ μ j, FiniteDimensional ℂ (Mult μ j)]
+  multZero : ∀ μ, Mult μ 0 ≃ₗᵢ[ℂ] EE
+  multTop : ∀ μ, Mult μ R.m ≃ₗᵢ[ℂ] Amb μ
+
+  io : ∀ μ j, Mult μ (j + 1) →ₗ[ℂ] Mult μ j
+
+  Mtilde : ∀ μ, OLat O (embLL.comp OtoLL) (Amb μ)
+
+  eOp : ∀ μ, Amb μ →ₗ[ℂ] Amb μ
+  eOp_idem : ∀ μ, eOp μ ∘ₗ eOp μ = eOp μ
+
+  eOp_sa : ∀ μ, (eOp μ).IsSymmetric
+  restRowsFiniteGroupCard : ℕ
+  restRowsFiniteGroupCard_pos : 0 < restRowsFiniteGroupCard
+
+  Word : Type
+
+  Mu : Word → Type
+  [instMu : ∀ u, NormedAddCommGroup (Mu u)]
+  [instMui : ∀ u, InnerProductSpace ℂ (Mu u)]
+  [instMuf : ∀ u, FiniteDimensional ℂ (Mu u)]
+  perCol : ∀ u (μ : Tup), Mu u → Amb μ → ℂ
+
+  Bu : ∀ u, Mu u → EE → ℂ
+
+  ze : Word → Tup → LLˣ
+  rowsRest_wordColumnUnit_baseTuple : ∀ u, ze u mu0 = 1
+
+  Mj : ℕ → Type
+  [instMj : ∀ j, NormedAddCommGroup (Mj j)]
+  [instMji : ∀ j, InnerProductSpace ℂ (Mj j)]
+  [instMjf : ∀ j, FiniteDimensional ℂ (Mj j)]
+
+  MjLat : ∀ j, OLat O (embLL.comp OtoLL) (Mj j)
+
+  kaBig : ∀ j, Tau → Fin (R.sigW j).1 → ℤ
+  kaSmall : ∀ j, Tau → Fin (R.sigW j).2 → ℤ
+
+  Mt : Tup → ℕ → Type
+  [instMt : ∀ μ j, NormedAddCommGroup (Mt μ j)]
+  [instMti : ∀ μ j, InnerProductSpace ℂ (Mt μ j)]
+  [instMtf : ∀ μ j, FiniteDimensional ℂ (Mt μ j)]
+  MtLat : ∀ μ j, OLat O (embLL.comp OtoLL) (Mt μ j)
+
+  MtL : Tup → ℕ → Type
+  [instMtL : ∀ μ j, AddCommGroup (MtL μ j)]
+  [instMtLm : ∀ μ j, Module LL (MtL μ j)]
+  jMt : ∀ μ j, MtL μ j →ₛₗ[embLL] Mt μ j
+  jMt_basis : ∀ μ j, ∀ b : Module.Basis (Module.Free.ChooseBasisIndex LL (MtL μ j)) LL (MtL μ j),
+    LinearIndependent ℂ (fun i => jMt μ j (b i)) ∧ Submodule.span ℂ (Set.range (fun i => jMt μ j (b i))) = ⊤
+  MtLat_sub : ∀ μ j, ∀ x ∈ (MtLat μ j).gen, x ∈ Set.range (jMt μ j)
+
+  eMt : ∀ μ j, Mt μ j →ₗ[ℂ] Mt μ j
+  eMt_idem : ∀ μ j, eMt μ j ∘ₗ eMt μ j = eMt μ j
+  eMt_sa : ∀ μ j, (eMt μ j).IsSymmetric
+
+  eMt_LL : ∀ μ j (x : MtL μ j), ∃ y : MtL μ j, jMt μ j y = eMt μ j (jMt μ j x)
+
+  thetaP : ∀ μ j, Mt μ j →ₗ[ℂ] Mj j
+
+  isot : ∀ j, FT → Submodule ℂ (Mj j)
+
+  lamP : Tup → ℕ → FT → ℝ
+
+  Ij : Tup → ℕ → places.Pl → ℤ
+  jw : Tup → ℕ → places.Pl → ℤ
+
+  etaJ : ℕ → places.Pl → ℚ
+
+  etaJ_nonneg : ∀ j w, 0 ≤ etaJ j w
+
+  shaLen : ℕ → ℕ → ℚ
+
+  shaLen_nonneg : ∀ l e, 0 ≤ shaLen l e
+
+def phiO {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) : D.O →+* ℂ := D.embLL.comp D.OtoLL
+
+def downTo {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) (j : ℕ) : D.Mult μ j →ₗ[ℂ] D.Mult μ 0
+  | 0 => LinearMap.id
+  | j + 1 => (downTo μ j).comp (D.io μ j)
+
+noncomputable def iota {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : D.Amb μ →ₗ[ℂ] D.EE :=
+  (D.multZero μ).toLinearEquiv.toLinearMap ∘ₗ D.downTo μ R.m ∘ₗ
+    (D.multTop μ).symm.toLinearEquiv.toLinearMap
+
+noncomputable def thetaUp {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : D.EE →ₗ[ℂ] D.Amb μ := LinearMap.adjoint (D.iota μ)
+
+def V0 {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : Submodule ℂ (D.Amb μ) := LinearMap.range (D.eOp μ)
+
+noncomputable def Usp {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : Submodule ℂ (D.Amb μ) := D.V0 μ ⊓ LinearMap.ker (D.iota μ)
+
+noncomputable def Qsp {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.Basic

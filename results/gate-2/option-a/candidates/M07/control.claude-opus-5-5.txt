@@ -1,0 +1,296 @@
+```lean
+import RoundTrip.Context.M07
+
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open scoped MonObj
+open ReciprocityTheory.ChartRestriction.G.Semi
+
+noncomputable section
+
+namespace ReciprocityTheory.ChartRestriction.G.Geo.Tor
+
+/-! ### Statements (propositional definitions) -/
+
+/-- Existence of pulled-back `Q_k`-points along a pullback of degeneration data. -/
+def QkPullExistsSt : Prop :=
+  ∀ (R R' : Type) [CommRing R] [IsDomain R] [CommRing R'] [IsDomain R'] (φ : R →+* R')
+    (D : Out.DegPre R) (D' : Out.DegPre R') (hD : Out.IsPullDeg φ D D')
+    (F : Type) [Field F] [Algebra (FractionRing R) F] [Algebra (FractionRing R') F],
+    (∀ r : R, algebraMap (FractionRing R) F (algebraMap R (FractionRing R) r) =
+      algebraMap (FractionRing R') F (algebraMap R' (FractionRing R') (φ r))) →
+    ∀ (k : ℕ) (p : Out.QkPt D F k), ∃ p' : Out.QkPt D' F k,
+      p'.y = hD.xe.symm p.y ∧ Out.IsPullGtF φ hD F p.g p'.g
+
+/-- Ring actions on polarized abelian schemes pull back along group pullbacks. -/
+def PolOActPullSt : Prop :=
+  ∀ (O : Type) [Ring O] [StarRing O] (S S' : Scheme.{0}) (f : S' ⟶ S) (P : Out.PolAV S)
+    (P' : Out.PolAV S') (φ : P'.A.left ⟶ P.A.left), IsGrpPullback P'.A P.A f φ →
+    (∃ w : LB.Iso P'.L (P.L.pull φ), w.IsGen) →
+    ∀ oa : Out.PolAV.OAct O P, ∃ oa' : Out.PolAV.OAct O P',
+      ∀ a : O, (oa'.act a).left ≫ φ = φ ≫ (oa.act a).left
+
+/-! ### Auxiliary point lemmas -/
+
+theorem aux_id_mem {X : Scheme.{0}} {U : X.Opens} {x : X} (h : x ∈ U) :
+    (𝟙 X : X ⟶ X) x ∈ U := by
+  first | exact h | simpa using h
+
+theorem aux_id_mem' {X : Scheme.{0}} {U : X.Opens} {x : X} (h : (𝟙 X : X ⟶ X) x ∈ U) :
+    x ∈ U := by
+  first | exact h | simpa using h
+
+theorem aux_opens_mem_inf {X : Scheme.{0}} {U V : X.Opens} {x : X} :
+    x ∈ U ⊓ V ↔ x ∈ U ∧ x ∈ V := by
+  first | exact Iff.rfl | exact TopologicalSpace.Opens.mem_inf
+
+theorem aux_mem_top {X : Scheme.{0}} (x : X) : x ∈ (⊤ : X.Opens) := by
+  first | exact trivial | simp
+
+theorem aux_comp_eq_id_apply {X X' : Scheme.{0}} {F : X' ⟶ X} {h : X ⟶ X'} (e : h ≫ F = 𝟙 X)
+    (x : X) : F (h x) = x := by
+  have := congrArg (fun g : X ⟶ X => g x) e
+  first | exact this | simpa using this
+
+/-! ### Group pullbacks -/
+
+theorem IsGrpPullback.congr {S S' : Scheme.{0}} {G : Over S} {G' : Over S'} [GrpObj G]
+    [GrpObj G'] {f f' : S' ⟶ S} {φ φ' : G'.left ⟶ G.left} (h : IsGrpPullback G' G f φ)
+    (hf : f = f') (hφ : φ = φ') : IsGrpPullback G' G f' φ' := by
+  subst hf
+  subst hφ
+  exact h
+
+theorem isGrpPullback_of_iso {S S' : Scheme.{0}} {G : Over S} {G' G'' : Over S'} [GrpObj G]
+    [GrpObj G'] [GrpObj G''] {f : S' ⟶ S} {φ : G'.left ⟶ G.left} (e : G'' ≅ G')
+    (he : IsMonHom e.hom) (h : IsGrpPullback G' G f φ) :
+    IsGrpPullback G'' G f (e.hom.left ≫ φ) := by
+  haveI : IsIso e.hom.left := by
+    first
+    | exact inferInstance
+    | exact (inferInstance : IsIso ((Over.forget S').map e.hom))
+    | exact ⟨⟨e.inv.left, by rw [← Over.comp_left, e.hom_inv_id, Over.id_left],
+        by rw [← Over.comp_left, e.inv_hom_id, Over.id_left]⟩⟩
+  unfold IsGrpPullback at h ⊢
+  refine ⟨?_, ?_⟩
+  · have h1 : IsPullback e.hom.left G''.hom G'.hom (𝟙 S') :=
+      IsPullback.of_horiz_isIso ⟨by simp⟩
+    have h2 := h1.paste_horiz h.1
+    rwa [Category.id_comp] at h2
+  · intro T x y x₀ y₀ hx hy
+    haveI := he
+    have h3 := h.2 T (x ≫ e.hom) (y ≫ e.hom) x₀ y₀ (by simp [hx]) (by simp [hy])
+    first
+    | rw [h3, ← MonObj.mul_comp, Over.comp_left, Category.assoc]
+    | (rw [h3]; simp [MonObj.mul_comp])
+
+theorem grpPullback_iso {S S' : Scheme.{0}} {G : Over S} {G' : Over S'} [GrpObj G] [GrpObj G']
+    {f : S' ⟶ S} {φ : G'.left ⟶ G.left} (h : IsGrpPullback G' G f φ) :
+    ∃ e : G' ≅ (Over.pullback f).obj G, e.hom.left ≫ pullback.fst G.hom f = φ :=
+  ⟨Over.isoMk h.1.isoPullback (by first | exact h.1.isoPullback_hom_snd | simp),
+    h.1.isoPullback_hom_fst⟩
+
+/-! ### Chart pulls -/
+
+/-- A chart pull of a line bundle to itself along a map equal to the identity. -/
+def chartPullSame {Y : Scheme.{0}} (A : LB Y) (h : Y ⟶ Y) (e : h = 𝟙 Y) : ChartPull A A h := by
+  subst e
+  exact
+    { idx := fun i => i
+      le := fun i x hx => aux_id_mem hx
+      g := fun _ _ _ _ _ => rfl }
+
+/-- The identity chart pull. -/
+def chartPullId {Y : Scheme.{0}} (A : LB Y) : ChartPull A A (𝟙 Y) :=
+  chartPullSame A (𝟙 Y) rfl
+
+/-- Chart pull from `L` to `L.pull F` along a section `h` of `F`. -/
+def chartPullUnpull {X X' : Scheme.{0}} (L : LB X) (F : X' ⟶ X) (h : X ⟶ X')
+    (e : h ≫ F = 𝟙 X) : ChartPull L (L.pull F) h :=
+  have le : ∀ i, L.U i ≤ h ⁻¹ᵁ (L.pull F).U (fun _ => i) := fun i x hx => by
+    show h x ∈ (L.pull F).U (fun _ => i)
+    exact mem_pull.2 (by rw [aux_comp_eq_id_apply e x]; exact hx)
+  { idx := fun i _ => i
+    le := le
+    g := fun y i j hi hj =>
+      ((gm_pull_g L F h y (fun _ => i) (fun _ => j) (le i hi) (le j hj)).trans
+        (by rw [e])).symm }
+
+/-! ### Line bundles -/
+
+theorem pull_isLB {X X' : Scheme.{0}} {L : LB X} (hL : L.IsLB) (F : X' ⟶ X) :
+    (L.pull F).IsLB where
+  cover := by
+    rw [eq_top_iff]
+    intro x _
+    obtain ⟨i, hi⟩ := exists_chart hL (F x)
+    exact TopologicalSpace.Opens.mem_iSup.2 ⟨fun _ => i, mem_pull.2 hi⟩
+  g_self J := by
+    apply unit_ext
+    intro x hx
+    rw [gm_res (𝟙 X') x _ (aux_id_mem hx), map_one,
+      gm_pull_g L F (𝟙 X') x J J (aux_id_mem hx) (aux_id_mem hx), Category.id_comp]
+    exact gm_self hL F x (mem_pull.1 hx)
+  cocycle J J' J'' := by
+    apply unit_ext
+    intro x hx
+    have hx' := aux_opens_mem_inf.1 hx
+    have h1 : x ∈ (L.pull F).U J := (aux_opens_mem_inf.1 hx'.1).1
+    have h2 : x ∈ (L.pull F).U J' := (aux_opens_mem_inf.1 hx'.1).2
+    have h3 : x ∈ (L.pull F).U J'' := hx'.2
+    rw [map_mul, gm_res (𝟙 X') x _ (aux_id_mem hx), gm_res (𝟙 X') x _ (aux_id_mem hx),
+      gm_res (𝟙 X') x _ (aux_id_mem hx),
+      gm_pull_g L F (𝟙 X') x J J' (aux_id_mem h1) (aux_id_mem h2),
+      gm_pull_g L F (𝟙 X') x J' J'' (aux_id_mem h2) (aux_id_mem h3),
+      gm_pull_g L F (𝟙 X') x J J'' (aux_id_mem h1) (aux_id_mem h3), Category.id_comp]
+    exact gm_cocycle hL F x (mem_pull.1 h1) (mem_pull.1 h2) (mem_pull.1 h3)
+
+theorem aux_pull_id_le {X : Scheme.{0}} (M : LB X) (J : PUnit.{1} → M.ι) :
+    (M.pull (𝟙 X)).U J ≤ M.U (J PUnit.unit) := by
+  intro x hx
+  exact aux_id_mem' (mem_pull.1 hx)
+
+theorem aux_exists_selfPull {X : Scheme.{0}} {M : LB X} (hM : M.IsLB) (F : X ⟶ X)
+    (e : F = 𝟙 X) : ∃ w : LB.Iso M (M.pull F), PGen w := by
+  subst e
+  refine ⟨⟨fun (p : (M.pull (𝟙 X)).ι × M.ι) =>
+    Semi.res (le_inf (inf_le_left.trans (aux_pull_id_le M p.1)) inf_le_right :
+      (M.pull (𝟙 X)).U p.1 ⊓ M.U p.2 ≤ M.U (p.1 PUnit.unit) ⊓ M.U p.2)
+      (M.g (p.1 PUnit.unit) p.2)⟩, ?_⟩
+  unfold PGen
+  intro Y f y j j' k k' hj hj' hk hk'
+  have hj0 : f y ∈ M.U j := aux_id_mem' hj
+  have hj'0 : f y ∈ M.U j' := aux_id_mem' hj'
+  have m1 : f y ∈ (M.pull (𝟙 X)).U (fun _ => j) ⊓ M.U k :=
+    aux_opens_mem_inf.2 ⟨mem_pull.2 hj, hk⟩
+  have m2 : f y ∈ (M.pull (𝟙 X)).U (fun _ => j') ⊓ M.U k' :=
+    aux_opens_mem_inf.2 ⟨mem_pull.2 hj', hk'⟩
+  have c1 := gm_cocycle hM f y hj0 hj'0 hk'
+  have c2 := gm_cocycle hM f y hj0 hk hk'
+  simp only [gw]
+  rw [gm_res f y _ m1, gm_res f y _ m2, Category.comp_id, mul_right_comm, c1, ← c2,
+    mul_inv_cancel_right]
+  try rfl
+
+theorem LBIso.symm {X : Scheme.{0}} {L M : LB X} (hL : L.IsLB) (hM : M.IsLB)
+    (H : LBIso L M) : LBIso M L := by
+  obtain ⟨w, hw⟩ := LBIso.chartPull (chartPullId L) (chartPullPull M (𝟙 X) (𝟙 X) rfl) H
+  have hw' : PGen w := (isGen_iff w).1 hw
+  obtain ⟨w'', hw''⟩ := aux_exists_selfPull hM (𝟙 X ≫ 𝟙 X) (Category.id_comp _)
+  obtain ⟨w', T⟩ := exists_cancel hM w w'' hw' hw'' hL hM
+  have hp : PGen w' := T.pgen_cancel hM hw' hw''
+  exact LBIso.chartPull (chartPullId M) (chartPullUnpull L (𝟙 X) (𝟙 X) (Category.id_comp _))
+    (Exists.intro w' ((isGen_iff w').2 hp))
+
+theorem LBIso.trans {X : Scheme.{0}} {L M N : LB X} (hL : L.IsLB) (hM : M.IsLB) (hN : N.IsLB)
+    (H₁ : LBIso L M) (H₂ : LBIso M N) : LBIso L N := by
+  obtain ⟨w₁, hw₁⟩ := LBIso.chartPull (chartPullId L) (chartPullPull M (𝟙 X) (𝟙 X) rfl) H₁
+  obtain ⟨w₂, hw₂⟩ := LBIso.chartPull (chartPullId M) (chartPullPull N (𝟙 X) (𝟙 X) rfl) H₂
+  have p₁ : PGen w₁ := (isGen_iff w₁).1 hw₁
+  have p₂ : PGen w₂ := (isGen_iff w₂).1 hw₂
+  obtain ⟨w₃, T⟩ := exists_comp hM w₂ w₁ p₂ p₁ hN hL
+  have p₃ : PGen w₃ := T.pgen_comp hM p₂ p₁
+  exact LBIso.chartPull (chartPullId L) (chartPullUnpull N (𝟙 X ≫ 𝟙 X) (𝟙 X) (by simp))
+    (Exists.intro w₃ ((isGen_iff w₃).2 p₃))
+
+/-! ### Germs of generators -/
+
+theorem gm_corr {X Y Z : Scheme.{0}} (L : LB X) {K K' : Type} [Fintype K] [Fintype K']
+    (φ : K → (Y ⟶ X)) (ε : K → ℤ) (φ' : K' → (Y ⟶ X)) (ε' : K' → ℤ)
+    (t : (L.LinComb φ ε).Gen) (t' : (L.LinComb φ' ε').Gen)
+    (hc : LB.Gen.Corr L φ ε φ' ε' t t') (r : Z ⟶ Y) (z : Z) (j : K → L.ι) (j' : K' → L.ι)
+    (hj : LB.Coh L φ j) (hj' : LB.Coh L φ' j') (hjj : ∀ k k', φ k = φ' k' → j k = j' k')
+    (hz : r z ∈ L.wchart φ j) (hz' : r z ∈ L.wchart φ' j') :
+    gm r z (L.wchart φ j) (t.s j) = gm r z (L.wchart φ' j') (t'.s j') := by
+  have hzz : r z ∈ L.wchart φ j ⊓ L.wchart φ' j' := aux_opens_mem_inf.2 ⟨hz, hz'⟩
+  rw [← gm_res r z (inf_le_left : L.wchart φ j ⊓ L.wchart φ' j' ≤ L.wchart φ j) hzz (t.s j),
+    ← gm_res r z (inf_le_right : L.wchart φ j ⊓ L.wchart φ' j' ≤ L.wchart φ' j') hzz (t'.s j')]
+  exact congrArg (gm r z (L.wchart φ j ⊓ L.wchart φ' j')) (hc j j' hj hj' hjj)
+
+theorem gm_pullGen {X Y Z W : Scheme.{0}} (L : LB X) {K : Type} [Fintype K]
+    (φ : K → (Y ⟶ X)) (ε : K → ℤ) (c : (L.LinComb φ ε).Gen) (h : Z ⟶ Y) (r : W ⟶ Z) (w : W)
+    (j : K → L.ι) (hw : r w ∈ L.wchart (fun k => h ≫ φ k) j) :
+    gm r w (L.wchart (fun k => h ≫ φ k) j) ((LB.pullGen L φ ε c h).s j) =
+      gm (r ≫ h) w (L.wchart φ j) (c.s j) := by
+  have hw' : h (r w) ∈ L.wchart φ j :=
+    ((fun _ hy => Set.mem_iInter.2 fun k => Set.mem_iInter.1 hy k) :
+      L.wchart (fun k => h ≫ φ k) j ≤ h ⁻¹ᵁ L.wchart φ j) hw
+  show gm r w _ (Semi.res _ (Semi.pullU h _ (c.s j))) = _
+  rw [gm_res r w _ hw, gm_pull r h w _ hw']
+
+/-! ### Values on spectra of fields -/
+
+theorem aux_sp_eq {F : Type} [Field F] (a b : Sp F) : a = b := by
+  have key : ∀ p : PrimeSpectrum F, p.asIdeal = ⊥ := fun p => by
+    rcases Ideal.eq_bot_or_top p.asIdeal with h | h
+    · exact h
+    · exact absurd h p.isPrime.ne_top
+  have : ∀ p q : PrimeSpectrum F, p = q := fun p q =>
+    PrimeSpectrum.ext ((key p).trans (key q).symm)
+  exact this a b
+
+/-- Embedding of the field `F` into the stalk of `Sp F` at a point. -/
+def toStk {F : Type} [Field F] (y : Sp F) : F →+* (Sp F).presheaf.stalk y :=
+  ((Sp F).presheaf.germ ⊤ y (aux_mem_top y)).hom.comp
+    (Scheme.ΓSpecIso (CommRingCat.of F)).inv.hom
+
+theorem top_le_iff_mem {F : Type} [Field F] (U : (Sp F).Opens) (y : Sp F) :
+    ⊤ ≤ U ↔ y ∈ U := by
+  constructor
+  · intro h
+    exact h (aux_mem_top y)
+  · intro hy z _
+    rw [aux_sp_eq z y]
+    exact hy
+
+theorem toStk_valF {F : Type} [Field F] {X : Scheme.{0}} (x : Sp F ⟶ X) (U : X.Opens)
+    (f : Γ(X, U)) (y : Sp F) (hy : x y ∈ U) :
+    toStk y (valF x U f) = ((Sp F).presheaf.germ (x ⁻¹ᵁ U) y hy).hom ((x.app U).hom f) := by
+  have h : ⊤ ≤ x ⁻¹ᵁ U := (top_le_iff_mem (x ⁻¹ᵁ U) y).2 hy
+  have key : ∀ z : Γ(Sp F, ⊤), (Scheme.ΓSpecIso (CommRingCat.of F)).inv.hom
+      ((Scheme.ΓSpecIso (CommRingCat.of F)).hom.hom z) = z := fun z => by
+    first
+    | exact congrArg (fun φ : (Γ(Sp F, ⊤) ⟶ Γ(Sp F, ⊤)) => φ.hom z)
+        (Scheme.ΓSpecIso (CommRingCat.of F)).hom_inv_id
+    | exact Iso.hom_inv_id_apply _ z
+    | simp
+  have e2 := (Sp F).presheaf.germ_res (homOfLE h) y (aux_mem_top y)
+  show ((Sp F).presheaf.germ ⊤ y (aux_mem_top y)).hom
+      ((Scheme.ΓSpecIso (CommRingCat.of F)).inv.hom (valF x U f)) = _
+  rw [valF, dif_pos h, key]
+  exact congrArg (fun φ : (Γ(Sp F, x ⁻¹ᵁ U) ⟶ (Sp F).presheaf.stalk y) =>
+    φ.hom ((x.app U).hom f)) e2
+
+theorem genRel_iff {F : Type} [Field F] {B B₀ : Scheme.{0}} {M : LB B} {M₀ : LB B₀}
+    {φ : B ⟶ B₀} (w : LB.Iso M (M₀.pull φ)) {K : Type} [Fintype K] {pt : K → (Sp F ⟶ B)}
+    {pt₀ : K → (Sp F ⟶ B₀)} {ε : K → ℤ} (t : LB.Gen (LB.LinComb M pt ε))
+    (t₀ : LB.Gen (LB.LinComb M₀ pt₀ ε)) (x : F) (y : Sp F) :
+    GenRel w t t₀ x ↔ (∀ k, pt k ≫ φ = pt₀ k) ∧ ∀ (j : K → M.ι) (j₀ : K → M₀.ι),
+      (∀ k, ⊤ ≤ pt k ⁻¹ᵁ (LB.div (M₀.pull φ) M).U (fun _ => j₀ k, j k)) →
+      toStk y (valF (𝟙 (Sp F)) _ (t.s j).val) =
+        toStk y (x * (∏ k, valF (pt k) _ (w.s (fun _ => j₀ k, j k)).val ^ (-ε k)) *
+          valF (𝟙 (Sp F)) _ (t₀.s j₀).val) := by
+  haveI : Nontrivial ((Sp F).presheaf.stalk y) := by
+    first
+    | exact inferInstance
+    | exact ((Sp F).isLocalRing y).toNontrivial
+  unfold GenRel
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨h1, fun j j₀ hc => congrArg (toStk y) (h2 j j₀ hc)⟩
+  · rintro ⟨h1, h2⟩
+    exact ⟨h1, fun j j₀ hc => (toStk y).injective (h2 j j₀ hc)⟩
+
+theorem genRel_transfer {F : Type} [Field F] {B B₀ : Scheme.{0}} {M : LB B} {M₀ : LB B₀}
+    {φ : B ⟶ B₀} (w : LB.Iso M (M₀.pull φ)) {K : Type} [Fintype K] {pt : K → (Sp F ⟶ B)}
+    {pt₀ : K → (Sp F ⟶ B₀)} {ε : K → ℤ} (t t' : LB.Gen (LB.LinComb M pt ε))
+    (t₀ : LB.Gen (LB.LinComb M₀ pt₀ ε)) (x c : F) (h : GenRel w t t₀ x)
+    (ht : ∀ j, valF (𝟙 (Sp F)) _ (t'.s j).val = c * valF (𝟙 (Sp F)) _ (t.s j).val) :
+    GenRel w t' t₀ (c * x) := by
+  unfold GenRel at h ⊢
+  obtain ⟨h1, h2⟩ := h
+  refine ⟨h1, fun j j₀ hc => ?_⟩
+  rw [ht j, h2 j j₀ hc]
+  ring
+
+end ReciprocityTheory.ChartRestriction.G.Geo.Tor
+```

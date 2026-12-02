@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "S01",
+      "matched_item": "M06",
+      "public_declarations": 9,
+      "sha256": "1d42312435fcfb8aae4c818865b8974438d32823a906e2be15c833b1bf088b1e"
+    },
+    {
+      "id": "S02",
+      "matched_item": "M10",
+      "public_declarations": 11,
+      "sha256": "49bbf5f2f3878412d4194161e025fd42d07739c6e75a2ea428c43d81df7f8c04"
+    },
+    {
+      "id": "S03",
+      "matched_item": "M02",
+      "public_declarations": 27,
+      "sha256": "fc1672a56463cf2a2ad7b66ff1ff764db174fe68b9bb97f01fd6f43dd8fd0a8e"
+    }
+  ]
+}

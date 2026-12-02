@@ -1,0 +1,85 @@
+```lean
+import RoundTrip.Context.M06
+import Mathlib
+
+noncomputable section
+open scoped BigOperators
+open Finset
+
+namespace Formalism.REAL
+
+def Tm {A : Type*} [Ring A] [Algebra ℂ A] {n : ℕ}
+    (E : Fin n → Fin n → A) (u : ℂ) (a b : Fin n) : A :=
+  if a = b then algebraMap ℂ A u + E a b else E a b
+
+def orderedProdFin {A : Type*} [Monoid A] : (t : ℕ) → (Fin t → A) → A
+  | 0, _ => 1
+  | t + 1, f =>
+      orderedProdFin (A := A) t (fun k => f (Fin.castSucc k)) * f (Fin.last t)
+
+def qminor {A : Type*} [Ring A] [Algebra ℂ A] {n t : ℕ}
+    (E : Fin n → Fin n → A) (a b : Fin t → Fin n) (u : ℂ) : A :=
+  ∑ σ : Equiv.Perm (Fin t),
+    ((Equiv.Perm.sign σ : ℤ) : A) *
+      orderedProdFin (A := A) t
+        (fun k : Fin t => Tm E (u - ((k : ℕ) : ℂ)) (a (σ k)) (b k))
+
+def qdet {A : Type*} [Ring A] [Algebra ℂ A] {n : ℕ}
+    (E : Fin n → Fin n → A) (u : ℂ) : A :=
+  qminor (n := n) (t := n) E id id u
+
+def RTT : Prop :=
+  ∀ (A : Type) [Ring A] [Algebra ℂ A] (n : ℕ)
+    (E : Fin n → Fin n → A),
+      GlRel E →
+      ∀ (x y : ℂ) (a b c d : Fin n),
+        algebraMap ℂ A (x - y) *
+          (Tm E x a b * Tm E y c d - Tm E y c d * Tm E x a b)
+        = Tm E x c b * Tm E y a d - Tm E y c b * Tm E x a d
+
+def QSkewRow : Prop :=
+  ∀ (A : Type) [Ring A] [Algebra ℂ A] (n t : ℕ)
+    (E : Fin n → Fin n → A) (a b : Fin t → Fin n)
+    (τ : Equiv.Perm (Fin t)) (u : ℂ),
+      qminor E (fun k => a (τ k)) b u =
+        ((Equiv.Perm.sign τ : ℤ) : A) * qminor E a b u
+
+def QSkewCol : Prop :=
+  ∀ (A : Type) [Ring A] [Algebra ℂ A] (n t : ℕ)
+    (E : Fin n → Fin n → A),
+      GlRel E →
+      ∀ (a b : Fin t → Fin n) (τ : Equiv.Perm (Fin t)) (u : ℂ),
+        qminor E a (fun k => b (τ k)) u =
+          ((Equiv.Perm.sign τ : ℤ) : A) * qminor E a b u
+
+def QDetCentral : Prop :=
+  ∀ (A : Type) [Ring A] [Algebra ℂ A] (n : ℕ)
+    (E : Fin n → Fin n → A),
+      GlRel E →
+      ∀ (u : ℂ) (c d : Fin n),
+        qdet E u * E c d = E c d * qdet E u
+
+def QDetHW : Prop :=
+  ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (n : ℕ)
+    (E : Fin n → Fin n → Module.End ℂ V) (ν : Fin n → ℂ) (v : V),
+      GlRel E →
+      IsHW E ν v →
+      ∀ u : ℂ,
+        (qdet E u) v =
+          (∏ k : Fin n, (u - ((k : ℕ) : ℂ) + ν k)) • v
+
+def QComatrix : Prop :=
+  ∀ (A : Type) [Ring A] [Algebra ℂ A] (m : ℕ)
+    (E : Fin (m + 1) → Fin (m + 1) → A),
+      GlRel E →
+      ∀ (u : ℂ) (i l : Fin (m + 1)),
+        (∑ j : Fin (m + 1),
+          ((-1 : A) ^ ((i : ℕ) + (j : ℕ))) *
+            qminor E (Fin.succAbove j) (Fin.succAbove i) u *
+            Tm E (u - ((m : ℕ) : ℂ)) j l)
+        = if i = l then qdet E u else 0
+
+end Formalism.REAL
+
+end
+```

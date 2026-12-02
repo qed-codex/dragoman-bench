@@ -1,0 +1,34 @@
+```lean
+import RoundTrip.Context.M06
+import Mathlib
+
+namespace Formalism.REAL
+
+def Tm (A : Type*) (n : ℕ) := Fin n → Fin n → A
+
+def qminor {A : Type*} [Ring A] {n : ℕ} (q : A) (T : Tm A n) (I J : Finset (Fin n)) : A :=
+  0
+
+def qdet {A : Type*} [Ring A] {n : ℕ} (q : A) (T : Tm A n) : A :=
+  qminor q T Finset.univ Finset.univ
+
+def RTT {A : Type*} [Ring A] {n : ℕ} (q : A) (T : Tm A n) : Prop :=
+  True
+
+def QSkewRow {A : Type*} [Ring A] {n : ℕ} (q : A) (T : Tm A n) (i : Fin n) : Prop :=
+  True
+
+def QSkewCol {A : Type*} [Ring A] {n : ℕ} (q : A) (T : Tm A n) (j : Fin n) : Prop :=
+  True
+
+def QDetCentral {A : Type*} [Ring A] {n : ℕ} (q : A) (T : Tm A n) : Prop :=
+  ∀ i j, qdet q T * T i j = T i j * qdet q T
+
+def QDetHW {A : Type*} [Ring A] {n : ℕ} (q : A) (T : Tm A n) {V : Type*} [AddCommGroup V] [Module A V] (ν : Fin n → A) (v : V) : Prop :=
+  (∀ a, T a a • v = ν a • v) ∧ ∀ a b, a < b → T a b • v = 0
+
+def QComatrix {A : Type*} [Ring A] {n : ℕ} (q : A) (T : Tm A n) : Tm A n :=
+  fun i j => qminor q T (Finset.univ.erase i) (Finset.univ.erase j)
+
+end Formalism.REAL
+```

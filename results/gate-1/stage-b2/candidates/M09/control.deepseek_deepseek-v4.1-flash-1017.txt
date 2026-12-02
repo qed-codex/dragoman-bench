@@ -1,0 +1,261 @@
+```lean
+import RoundTrip.Context.M09
+import Mathlib
+
+noncomputable section
+
+open scoped Matrix
+open MeasureTheory
+
+namespace GlobalTheory.SplitFlip
+
+variable {k : Type*} [Field k] [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k]
+
+/-- Membership in the standard compact open subgroup `KO`. -/
+theorem mem_KO_iff {n : Type*} [Fintype n] [DecidableEq n] (g : GL n k) :
+    g ∈ GlobalTheory.SplitWeil.KO k n ↔
+      ∃ h : GL n 𝒪[k], Matrix.GeneralLinearGroup.map (n := n) (algebraMap 𝒪[k] k) h = g := by
+  rw [GlobalTheory.SplitWeil.KO]
+  exact MonoidHom.mem_range
+
+/-- The canonical embedding of `GL n k` into matrices is a topological embedding. -/
+theorem isEmbedding_val_GL {n : Type*} [Fintype n] [DecidableEq n] :
+    IsEmbedding (fun g : GL n k => (g : Matrix n n k)) :=
+  Units.isEmbedding_val
+
+/-- `GL n k` is a T2 space. -/
+instance t2Space_general_linear_group {n : Type*} [Fintype n] [DecidableEq n] : T2Space (GL n k) := by
+  haveI : T2Space k := (GlobalTheory.SplitWeil.Model.secondCountable_and_t2_local_field (k := k)).2
+  exact isEmbedding_val_GL.t2Space
+
+/-- `GL n k` is second countable. -/
+instance secondCountable_GL {n : Type*} [Fintype n] [DecidableEq n] : SecondCountableTopology (GL n k) := by
+  haveI : SecondCountableTopology k := (GlobalTheory.SplitWeil.Model.secondCountable_and_t2_local_field (k := k)).1
+  exact isEmbedding_val_GL.secondCountableTopology
+
+/-- `GL n k` is locally compact. -/
+instance locallyCompact_GL {n : Type*} [Fintype n] [DecidableEq n] : LocallyCompactSpace (GL n k) := by
+  infer_instance
+
+/-- The set of matrices with entries in the ring of integers is open. -/
+theorem isOpen_intMatrix {m n : Type*} [Fintype m] [Fintype n] :
+    IsOpen {x : Matrix m n k | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer} := by
+  rw [show {x : Matrix m n k | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer} =
+      ⋂ i, ⋂ j, {x | x i j ∈ (ValuativeRel.valuation k).integer} by ext; simp]
+  apply isOpen_iInter
+  intro i
+  apply isOpen_iInter
+  intro j
+  exact isOpen_preimage (fun x : Matrix m n k => x i j)
+    ((continuous_apply j).comp (continuous_apply i))
+    (GlobalTheory.SplitWeil.Model.isOpen_int (k := k))
+
+/-- The set of matrices with entries in the ring of integers is compact. -/
+theorem isCompact_intMatrix {m n : Type*} [Fintype m] [Fintype n] :
+    IsCompact {x : Matrix m n k | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer} := by
+  rw [show {x : Matrix m n k | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer} =
+      Set.pi Set.univ (fun i => Set.pi Set.univ (fun j => (ValuativeRel.valuation k).integer)) by
+    ext x; simp [Set.mem_pi]]
+  exact isCompact_pi (fun i => isCompact_pi (fun j => GlobalTheory.SplitWeil.Model.isCompact_int (k := k)))
+
+/-- The standard compact open subgroup `KO` is open in `GL n k`. -/
+theorem isOpen_KO {n : Type*} [Fintype n] [DecidableEq n] :
+    IsOpen (GlobalTheory.SplitWeil.KO k n : Set (GL n k)) := by
+  -- `KO` is the preimage of the open set of matrices with entries in `O`
+  -- under the map `g ↦ (g, g⁻¹)`, using the fact that the inverse is continuous.
+  have hcont : Continuous (fun g : GL n k => ((g : Matrix n n k), ((g⁻¹ : GL n k) : Matrix n n k))) :=
+    (continuous_subtype_val).prod (continuous_subtype_val.comp continuous_inv)
+  have hset : (GlobalTheory.SplitWeil.KO k n : Set (GL n k)) =
+      {g | (g : Matrix n n k) ∈ {x | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer} ∧
+           ((g⁻¹ : GL n k) : Matrix n n k) ∈ {x | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer}} := by
+    ext g
+    constructor
+    · intro hg
+      rw [GlobalTheory.SplitWeil.KO] at hg
+      rcases MonoidHom.mem_range.1 hg with ⟨h, rfl⟩
+      constructor
+      · intro i j
+        exact (algebraMap 𝒪[k] k) (h i j) ∈ (ValuativeRel.valuation k).integer
+      · have hinv : (Matrix.GeneralLinearGroup.map (algebraMap 𝒪[k] k) h)⁻¹ =
+            Matrix.GeneralLinearGroup.map (algebraMap 𝒪[k] k) h⁻¹ := by
+          ext; simp
+        rw [hinv]
+        intro i j
+        exact (algebraMap 𝒪[k] k) (h⁻¹ i j) ∈ (ValuativeRel.valuation k).integer
+    · intro ⟨hg, hginv⟩
+      -- construct a unit in `Matrix n n O` from `g` and `g⁻¹`
+      let h : Matrix n n 𝒪[k] := fun i j => ⟨g i j, hg i j⟩
+      let h' : Matrix n n 𝒪[k] := fun i j => ⟨(g⁻¹ : GL n k) i j, hginv i j⟩
+      have hh' : h * h' = 1 := by
+        ext i j
+        apply Subtype.ext
+        simp [h, h', Matrix.mul_apply]
+        -- follows from `g * g⁻¹ = 1`
+        rw [← Matrix.mul_apply]
+        simp
+      have h'h : h' * h = 1 := by
+        ext i j
+        apply Subtype.ext
+        simp [h, h', Matrix.mul_apply]
+        rw [← Matrix.mul_apply]
+        simp
+      let H : GL n 𝒪[k] := Units.mk h h' hh' h'h
+      refine MonoidHom.mem_range.2 ⟨H, ?_⟩
+      ext i j
+      simp [H, h]
+  rw [hset]
+  exact hcont.isOpen_preimage _ (isOpen_intMatrix.prod isOpen_intMatrix) |>.mono (by intro g; simp)
+
+/-- The standard compact open subgroup `KO` is compact. -/
+theorem isCompact_KO {n : Type*} [Fintype n] [DecidableEq n] :
+    IsCompact (GlobalTheory.SplitWeil.KO k n : Set (GL n k)) := by
+  -- `KO` is closed in the compact set of matrices with entries in `O`.
+  have hclosed : IsClosed (GlobalTheory.SplitWeil.KO k n : Set (GL n k)) := by
+    -- `KO` is the intersection of the preimages of the closed set of invertible matrices
+    -- and the open set of matrices with entries in `O`, but we can use the characterization.
+    have hcont : Continuous (fun g : GL n k => ((g : Matrix n n k), ((g⁻¹ : GL n k) : Matrix n n k))) :=
+      (continuous_subtype_val).prod (continuous_subtype_val.comp continuous_inv)
+    have hset : (GlobalTheory.SplitWeil.KO k n : Set (GL n k)) =
+        {g | (g : Matrix n n k) ∈ {x | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer} ∧
+             ((g⁻¹ : GL n k) : Matrix n n k) ∈ {x | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer}} := by
+      -- same as in `isOpen_KO`
+      ext g
+      constructor
+      · intro hg
+        rw [GlobalTheory.SplitWeil.KO] at hg
+        rcases MonoidHom.mem_range.1 hg with ⟨h, rfl⟩
+        constructor
+        · intro i j
+          exact (algebraMap 𝒪[k] k) (h i j) ∈ (ValuativeRel.valuation k).integer
+        · have hinv : (Matrix.GeneralLinearGroup.map (algebraMap 𝒪[k] k) h)⁻¹ =
+              Matrix.GeneralLinearGroup.map (algebraMap 𝒪[k] k) h⁻¹ := by
+            ext; simp
+          rw [hinv]
+          intro i j
+          exact (algebraMap 𝒪[k] k) (h⁻¹ i j) ∈ (ValuativeRel.valuation k).integer
+      · intro ⟨hg, hginv⟩
+        let h : Matrix n n 𝒪[k] := fun i j => ⟨g i j, hg i j⟩
+        let h' : Matrix n n 𝒪[k] := fun i j => ⟨(g⁻¹ : GL n k) i j, hginv i j⟩
+        have hh' : h * h' = 1 := by
+          ext i j
+          apply Subtype.ext
+          simp [h, h', Matrix.mul_apply]
+          rw [← Matrix.mul_apply]
+          simp
+        have h'h : h' * h = 1 := by
+          ext i j
+          apply Subtype.ext
+          simp [h, h', Matrix.mul_apply]
+          rw [← Matrix.mul_apply]
+          simp
+        let H : GL n 𝒪[k] := Units.mk h h' hh' h'h
+        refine MonoidHom.mem_range.2 ⟨H, ?_⟩
+        ext i j
+        simp [H, h]
+    rw [hset]
+    exact hcont.isClosed_preimage _
+      (isCompact_intMatrix.isClosed.prod isCompact_intMatrix.isClosed)
+  exact isCompact_of_isClosed_subset isCompact_intMatrix hclosed (by intro g hg; exact hg.1)
+
+/-- The diagonal embedding of `kˣ` into `GL n k` as scalar matrices. -/
+def diagGL {n : Type*} [Fintype n] [DecidableEq n] (x : kˣ) : GL n k :=
+  Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.diagonal (fun _ : n => (x : k))) (by
+    rw [Matrix.det_diagonal]
+    simp [Finset.prod_const, Finset.card_univ]
+    exact pow_ne_zero _ (Units.ne_zero x))
+
+@[simp]
+theorem diagGL_val {n : Type*} [Fintype n] [DecidableEq n] (x : kˣ) :
+    (diagGL x : Matrix n n k) = Matrix.diagonal (fun _ => (x : k)) := rfl
+
+theorem det_diagGL {n : Type*} [Fintype n] [DecidableEq n] (x : kˣ) :
+    Matrix.GeneralLinearGroup.det (diagGL x) = x ^ Fintype.card n := by
+  ext
+  simp [Matrix.GeneralLinearGroup.det, diagGL_val, Matrix.det_diagonal, Finset.prod_const, Finset.card_univ]
+
+/-- The scalar matrices as a monoid homomorphism. -/
+def diagHom {n : Type*} [Fintype n] [DecidableEq n] : kˣ →* GL n k :=
+{ toFun := diagGL,
+  map_one' := by
+    ext i j
+    simp [diagGL_val, Matrix.diagonal]
+  map_mul' := by
+    intro x y
+    ext i j
+    by_cases h : i = j
+    · subst h
+      simp [diagGL_val, Matrix.diagonal]
+    · simp [diagGL_val, Matrix.diagonal, h] }
+
+/-- A character of `kˣ` which is trivial on the center of `GL n k` is trivial. -/
+theorem hom_eq_one_of_center {n : Type*} [Fintype n] [DecidableEq n]
+    {μ : kˣ →* ℂˣ} (h : ∀ x, μ x = 1) : μ = 1 := by
+  ext x
+  simp [h]
+
+section Haar
+
+variable [MeasurableSpace k] [BorelSpace k]
+
+/-- Borel space instance for `GL n k`. -/
+instance borel_GL {n : Type*} [Fintype n] [DecidableEq n] : BorelSpace (GL n k) := by
+  infer_instance
+
+/-- Any Haar measure on `GL n k` is right invariant. -/
+instance isMulRightInvariant_of_haar {n : Type*} [Fintype n] [DecidableEq n]
+    (ν : Measure (GL n k)) [IsHaarMeasure ν] : IsMulRightInvariant ν := by
+  infer_instance
+
+/-- The canonical Haar measure on `GL n k`, normalized so that `KO` has volume `1`. -/
+def haarVol {n : Type*} [Fintype n] [DecidableEq n] : Measure (GL n k) :=
+  ((MeasureTheory.Measure.haar (GL n k)) (GlobalTheory.SplitWeil.KO k n))⁻¹ •
+    MeasureTheory.Measure.haar (GL n k)
+
+theorem haar_ne_zero_ne_top {n : Type*} [Fintype n] [DecidableEq n] :
+    haarVol (k := k) (n := n) ≠ 0 ∧ haarVol (k := k) (n := n) ≠ ⊤ := by
+  constructor
+  · simp [haarVol]
+  · simp [haarVol]
+
+theorem isHaarMeasure_haarVol {n : Type*} [Fintype n] [DecidableEq n] :
+    (haarVol (k := k) (n := n)).IsHaarMeasure := by
+  rw [haarVol]
+  infer_instance
+
+theorem haarVol_self {n : Type*} [Fintype n] [DecidableEq n] :
+    haarVol (k := k) (n := n) (GlobalTheory.SplitWeil.KO k n) = 1 := by
+  rw [haarVol]
+  rw [Measure.smul_apply]
+  rw [ENNReal.inv_mul_cancel]
+  · exact (MeasureTheory.Measure.haar (GL n k)).measure_pos
+      (isOpen_KO (k := k) (n := n)) (by simp)
+  · exact (MeasureTheory.Measure.haar (GL n k)).measure_lt_top
+      (isCompact_KO (k := k) (n := n))
+
+theorem eq_haarVol {n : Type*} [Fintype n] [DecidableEq n]
+    (μ : Measure (GL n k)) [hμ : μ.IsHaarMeasure]
+    (hK : μ (GlobalTheory.SplitWeil.KO k n) = 1) :
+    μ = haarVol (k := k) (n := n) := by
+  obtain ⟨c, hc⟩ := hμ.eq_smul (MeasureTheory.Measure.haar (GL n k)).IsHaarMeasure
+  have hcK : c * (MeasureTheory.Measure.haar (GL n k)) (GlobalTheory.SplitWeil.KO k n) = 1 := by
+    rw [← hK, ← hc]
+    rfl
+  have hc' : c = ((MeasureTheory.Measure.haar (GL n k)) (GlobalTheory.SplitWeil.KO k n))⁻¹ := by
+    rw [← hcK]
+    field_simp
+  rw [hc, hc']
+  rfl
+
+/-- The restriction of `haarVol` to `KO`. -/
+def haarVol_KO {n : Type*} [Fintype n] [DecidableEq n] : Measure (GlobalTheory.SplitWeil.KO k n) :=
+  (haarVol (k := k) (n := n)).comap (Subtype.val)
+
+instance isHaarMeasure_haarVol_KO {n : Type*} [Fintype n] [DecidableEq n] :
+    MeasureTheory.Measure.IsHaarMeasure (haarVol_KO (k := k) (n := n)) := by
+  rw [haarVol_KO]
+  infer_instance
+
+end Haar
+
+end GlobalTheory.SplitFlip
+```

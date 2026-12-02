@@ -1,0 +1,1832 @@
+--- File 1 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.ChartPull` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.ChartPull {Y Y' : AlgebraicGeometry.Scheme}
+  (A' : ReciprocityTheory.ChartRestriction.G.Semi.LB Y')
+  (A : ReciprocityTheory.ChartRestriction.G.Semi.LB Y) (h : Y' ⟶ Y) : Type
+As written:
+structure ChartPull (A' : LB Y') (A : LB Y) (h : Y' ⟶ Y) where
+  idx : A'.ι → A.ι
+  le : ∀ i, A'.U i ≤ h ⁻¹ᵁ A.U (idx i)
+  g : ∀ (y : Y') i j, y ∈ A'.U i → y ∈ A'.U j →
+    gm (𝟙 Y') y (A'.U i ⊓ A'.U j) (A'.g i j) = gm h y (A.U (idx i) ⊓ A.U (idx j)) (A.g (idx i) (idx j))
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_div` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_div {Y Z : AlgebraicGeometry.Scheme}
+  (A B : ReciprocityTheory.ChartRestriction.G.Semi.LB Y) (r : Z ⟶ Y) (z : ↥Z) (p q : B.ι × A.ι)
+  (hm : r z ∈ B.U p.1 ⊓ A.U p.2 ⊓ (B.U q.1 ⊓ A.U q.2)) :
+  (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm r z (B.U p.1 ⊓ A.U p.2 ⊓ (B.U q.1 ⊓ A.U q.2)))
+      ((B.div A).g p q) =
+    (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm r z (B.U p.1 ⊓ B.U q.1)) (B.g p.1 q.1) *
+      ((ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm r z (A.U p.2 ⊓ A.U q.2)) (A.g p.2 q.2))⁻¹
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso.chartPull` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso.chartPull {Y Y' : AlgebraicGeometry.Scheme}
+  {A' B' : ReciprocityTheory.ChartRestriction.G.Semi.LB Y'}
+  {A B : ReciprocityTheory.ChartRestriction.G.Semi.LB Y} {h : Y' ⟶ Y}
+  (a : ReciprocityTheory.ChartRestriction.G.Geo.Tor.ChartPull A' A h)
+  (b : ReciprocityTheory.ChartRestriction.G.Geo.Tor.ChartPull B' B h)
+  (H : ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso A B) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso A' B'
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_linComb` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_linComb {X Y Z : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) {K : Type} [Fintype K] (φ : K → (Y ⟶ X))
+  (ε : K → ℤ) (r : Z ⟶ Y) (z : ↥Z) (j j' : K → L.ι) (hj : r z ∈ L.wchart φ j)
+  (hj' : r z ∈ L.wchart φ j') :
+  (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm r z (L.wchart φ j ⊓ L.wchart φ j'))
+      ((L.LinComb φ ε).g j j') =
+    ∏ k,
+      (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm (CategoryTheory.CategoryStruct.comp r (φ k))
+            z (L.U (j k) ⊓ L.U (j' k)))
+          (L.g (j k) (j' k)) ^
+        ε k
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_pull_g` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_pull_g {X X' Z : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) (F : X' ⟶ X) (r : Z ⟶ X') (z : ↥Z)
+  (J J' : PUnit.{1} → L.ι) (hj : r z ∈ (L.pull F).U J) (hj' : r z ∈ (L.pull F).U J') :
+  (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm r z ((L.pull F).U J ⊓ (L.pull F).U J'))
+      ((L.pull F).g J J') =
+    (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm (CategoryTheory.CategoryStruct.comp r F) z
+        (L.U (J PUnit.unit) ⊓ L.U (J' PUnit.unit)))
+      (L.g (J PUnit.unit) (J' PUnit.unit))
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.chartPullPull` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.chartPullPull {X X' : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) (F h : X' ⟶ X) (e : h = F) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.ChartPull (L.pull F) L h
+As written:
+def chartPullPull (L : LB X) (F h : X' ⟶ X) (e : h = F) : ChartPull (L.pull F) L h where
+  idx J := J PUnit.unit
+  le J y hy := by subst e; exact mem_pull.1 hy
+  g y J J' hj hj' := by subst e; exact (gm_pull_g L h (𝟙 _) y J J' hj hj').trans (by rw [Category.id_comp])
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.chartPullLinComb` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.chartPullLinComb {X X' Y Y' : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) (F : X' ⟶ X) {K : Type} [Fintype K]
+  (φ' : K → (Y' ⟶ X')) (φ : K → (Y ⟶ X)) (ε : K → ℤ) (h : Y' ⟶ Y)
+  (hc :
+    ∀ (k : K),
+      CategoryTheory.CategoryStruct.comp (φ' k) F = CategoryTheory.CategoryStruct.comp h (φ k)) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.ChartPull ((L.pull F).LinComb φ' ε) (L.LinComb φ ε) h
+As written:
+def chartPullLinComb (L : LB X) (F : X' ⟶ X) {K : Type} [Fintype K] (φ' : K → (Y' ⟶ X')) (φ : K → (Y ⟶ X)) (ε : K → ℤ)
+    (h : Y' ⟶ Y) (hc : ∀ k, φ' k ≫ F = h ≫ φ k) : ChartPull (LB.LinComb (L.pull F) φ' ε) (LB.LinComb L φ ε) h :=
+  have le : ∀ j : K → PUnit → L.ι, LB.wchart (L.pull F) φ' j ≤ h ⁻¹ᵁ LB.wchart L φ (fun k => j k PUnit.unit) :=
+    fun j y hy => Set.mem_iInter.2 fun k => by
+      have := mem_pull.1 (Set.mem_iInter.1 hy k)
+      show φ k (h y) ∈ L.U (j k PUnit.unit)
+      rw [pt_eq hc]; exact this
+  { idx := fun j k => j k PUnit.unit
+    le := le
+    g := fun y j j' hj hj' => by
+      refine (gm_linComb (L.pull F) φ' ε (𝟙 Y') y j j' hj hj').trans
+        (Eq.trans (Finset.prod_congr rfl fun k _ => congrArg (· ^ ε k) ?_)
+          (gm_linComb L φ ε h y _ _ (le j hj) (le j' hj')).symm)
+      refine (gm_pull_g L F (𝟙 Y' ≫ φ' k) y (j k) (j' k) (Set.mem_iInter.1 hj k) (Set.mem_iInter.1 hj' k)).trans ?_
+      rw [Category.id_comp, hc] }
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.psum_hom` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.psum_hom {S S' : AlgebraicGeometry.Scheme}
+  {G : CategoryTheory.Over S} {G' : CategoryTheory.Over S'} [CategoryTheory.GrpObj G]
+  [CategoryTheory.IsCommMonObj G] [CategoryTheory.GrpObj G'] [CategoryTheory.IsCommMonObj G']
+  {T : CategoryTheory.Over S} {T' : CategoryTheory.Over S'} (ρ : (T' ⟶ G') →* (T ⟶ G)) {n : ℕ}
+  (x : Fin n → (T' ⟶ G')) (I : Finset (Fin n)) :
+  ρ (ReciprocityTheory.ChartRestriction.G.Semi.psum G' x I) =
+    ReciprocityTheory.ChartRestriction.G.Semi.psum G (fun i => ρ (x i)) I
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.pushHom` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.pushHom {S S' : AlgebraicGeometry.Scheme}
+  {G : CategoryTheory.Over S} {G' : CategoryTheory.Over S'} [CategoryTheory.GrpObj G]
+  [CategoryTheory.GrpObj G'] {f : S' ⟶ S} {φ : G'.left ⟶ G.left}
+  (h : ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback G' G f φ)
+  (T : CategoryTheory.Over S') :
+  (T ⟶ G') →* (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.comp T.hom f) ⟶ G)
+As written:
+def pushHom (h : IsGrpPullback G' G f φ) (T : Over S') : (T ⟶ G') →* (Over.mk (T.hom ≫ f) ⟶ G) :=
+  MonoidHom.mk' (pushPt h.1.w) fun x y => Over.OverMorphism.ext (h.2 T x y _ _ rfl rfl).symm
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.preHom` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.preHom {S : AlgebraicGeometry.Scheme}
+  {G : CategoryTheory.Over S} [CategoryTheory.GrpObj G] {T T' : CategoryTheory.Over S}
+  (U : T' ⟶ T) : (T ⟶ G) →* (T' ⟶ G)
+As written:
+def preHom {T T' : Over S} (U : T' ⟶ T) : (T ⟶ G) →* (T' ⟶ G) :=
+  MonoidHom.mk' (U ≫ ·) fun x y => MonObj.comp_mul U x y
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.psum_push` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.psum_push {S S' : AlgebraicGeometry.Scheme}
+  {G : CategoryTheory.Over S} {G' : CategoryTheory.Over S'} [CategoryTheory.GrpObj G]
+  [CategoryTheory.IsCommMonObj G] [CategoryTheory.GrpObj G'] [CategoryTheory.IsCommMonObj G']
+  {f : S' ⟶ S} {φ : G'.left ⟶ G.left}
+  (h : ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback G' G f φ)
+  {T' : CategoryTheory.Over S'} {T : CategoryTheory.Over S} {n : ℕ} (x' : Fin n → (T' ⟶ G'))
+  (x : Fin n → (T ⟶ G))
+  (U : CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.comp T'.hom f) ⟶ T)
+  (hx :
+    ∀ (i : Fin n),
+      ReciprocityTheory.ChartRestriction.G.Geo.Tor.pushPt ⋯ (x' i) =
+        CategoryTheory.CategoryStruct.comp U (x i))
+  (I : Finset (Fin n)) :
+  CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Over.Hom.left (ReciprocityTheory.ChartRestriction.G.Semi.psum G' x' I)) φ =
+    CategoryTheory.CategoryStruct.comp (CategoryTheory.Over.Hom.left U)
+      (CategoryTheory.Over.Hom.left (ReciprocityTheory.ChartRestriction.G.Semi.psum G x I))
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.cubeMapOf` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.cubeMapOf {S S' : AlgebraicGeometry.Scheme}
+  {G : CategoryTheory.Over S} {G' : CategoryTheory.Over S'} [CategoryTheory.GrpObj G]
+  [CategoryTheory.IsCommMonObj G] [CategoryTheory.GrpObj G'] [CategoryTheory.IsCommMonObj G']
+  {f : S' ⟶ S} {φ : G'.left ⟶ G.left}
+  (h : ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback G' G f φ) :
+  ReciprocityTheory.ChartRestriction.G.Semi.CubeMap G' G
+As written:
+def cubeMapOf (h : IsGrpPullback G' G f φ) : CubeMap G' G where
+  F := φ
+  F3 := (lift (pushPt h.1.w (x3 G' 0)) (lift (pushPt h.1.w (x3 G' 1)) (pushPt h.1.w (x3 G' 2)))).left
+  e := f
+  e_comm := by
+    have e := congrArg (fun z => z.left) (map_one (pushHom h (𝟙_ (Over S'))))
+    have e₁ : (1 : 𝟙_ (Over S') ⟶ G') = η[G'] := by rw [Hom.one_def]; simp
+    rw [e₁] at e
+    refine e.trans ?_
+    show (toUnit _ ≫ η[G]).left = _
+    simp [eSec]
+  psum_comm I := psum_push h _ _ _ (fun i => by fin_cases i <;> simp [x3]) I
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.isGrpPullback_pullback` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.isGrpPullback_pullback
+  {S S' : AlgebraicGeometry.Scheme} (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G]
+  (f : S' ⟶ S) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback
+    ((CategoryTheory.Over.pullback f).obj G) G f (CategoryTheory.Limits.pullback.fst G.hom f)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.sabPull` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.sabPull {E : Type} [Field E] [NumberField E]
+  [NumberField.IsCMField E] {H : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Host E}
+  (hC : ReciprocityTheory.ChartRestriction.G.Out.CubePullSt) {S S' : AlgebraicGeometry.Scheme}
+  (f : S' ⟶ S) (t : ReciprocityTheory.ChartRestriction.G.Geo.Tor.SAB H S) :
+  ∃ PP' cub,
+    ∃ (sym : PP'.IsSymmetric) (adj :
+      ∀ (a : NumberField.RingOfIntegers E),
+        ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso
+          (ReciprocityTheory.ChartRestriction.G.Semi.cubeLB
+            ((CategoryTheory.Over.pullback f).obj t.G)
+            ![CategoryTheory.CategoryStruct.comp
+                (CategoryTheory.SemiCartesianMonoidalCategory.fst
+                  ((CategoryTheory.Over.pullback f).obj t.G)
+                  ((CategoryTheory.Over.pullback f).obj t.G))
+                ((ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct.pullback f t.G t.act).act a),
+              CategoryTheory.SemiCartesianMonoidalCategory.snd
+                ((CategoryTheory.Over.pullback f).obj t.G)
+                ((CategoryTheory.Over.pullback f).obj t.G)]
+            PP'.L)
+          (ReciprocityTheory.ChartRestriction.G.Semi.cubeLB
+            ((CategoryTheory.Over.pullback f).obj t.G)
+            ![CategoryTheory.SemiCartesianMonoidalCategory.fst
+                ((CategoryTheory.Over.pullback f).obj t.G)
+                ((CategoryTheory.Over.pullback f).obj t.G),
+              CategoryTheory.CategoryStruct.comp
+                (CategoryTheory.SemiCartesianMonoidalCategory.snd
+                  ((CategoryTheory.Over.pullback f).obj t.G)
+                  ((CategoryTheory.Over.pullback f).obj t.G))
+                ((ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct.pullback f t.G t.act).act
+                  (H.bar a))]
+            PP'.L))
+      (prim :
+      ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso PP'.L
+        (ReciprocityTheory.ChartRestriction.G.Semi.cubeLB ((CategoryTheory.Over.pullback f).obj t.G)
+          ![CategoryTheory.CategoryStruct.id ((CategoryTheory.Over.pullback f).obj t.G),
+            (ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct.pullback f t.G t.act).act H.w0]
+          PP'.L)),
+      ∃ m, m.φ = CategoryTheory.Limits.pullback.fst t.G.hom f
+
+--- File 2 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct.toRingAct` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct.toRingAct {O : Type} [CommRing O]
+  {S : AlgebraicGeometry.Scheme} {G : CategoryTheory.Over S} [CategoryTheory.GrpObj G]
+  [CategoryTheory.IsCommMonObj G] (a : ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct O G) :
+  ReciprocityTheory.ChartRestriction.G.Out.RingAct G O
+As written:
+def OAct.toRingAct {O : Type} [CommRing O] {S : Scheme.{0}} {G : Over S} [GrpObj G] [IsCommMonObj G] (a : OAct O G) :
+    Out.RingAct G O :=
+  ⟨a.act, a.hom, a.one, fun x y => by rw [mul_comm, a.mul], fun x y => a.add x y⟩
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.ofRingAct` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.ofRingAct {O : Type} [CommRing O]
+  {S : AlgebraicGeometry.Scheme} {G : CategoryTheory.Over S} [CategoryTheory.GrpObj G]
+  [CategoryTheory.IsCommMonObj G] (a : ReciprocityTheory.ChartRestriction.G.Out.RingAct G O) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct O G
+As written:
+def ofRingAct {O : Type} [CommRing O] {S : Scheme.{0}} {G : Over S} [GrpObj G] [IsCommMonObj G] (a : Out.RingAct G O) :
+    OAct O G :=
+  ⟨a.act, a.hom, a.map_one, fun x y => by rw [mul_comm, a.map_mul], fun x y => a.map_add x y⟩
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.valF` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.valF {F : Type} [Field F]
+  {X : AlgebraicGeometry.Scheme} (x : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp F ⟶ X)
+  (U : X.Opens) (f : ↑(X.presheaf.obj (Opposite.op U))) : F
+As written:
+def valF {F : Type} [Field F] {X : Scheme.{0}} (x : Sp F ⟶ X) (U : X.Opens) (f : Γ(X, U)) : F :=
+  if h : ⊤ ≤ x ⁻¹ᵁ U then (Scheme.ΓSpecIso (CommRingCat.of F)).hom.hom ((x.appLE U ⊤ h).hom f) else 0
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.TraceFormTwistIso` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.TraceFormTwistIso {R : Type} [CommRing R] [IsDomain R]
+  {O : Type} [CommRing O] [StarRing O] (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R)
+  [Module O D.X] (oa : ReciprocityTheory.ChartRestriction.G.Out.DegPre.OAct O D) (w0 : O) : Prop
+As written:
+def TraceFormTwistIso (D : Out.DegPre R) [Module O D.X] (oa : D.OAct O) (w0 : O) : Prop :=
+  ∃ u : LB.Gen (LB.LinComb D.P.L (K := Fin 4)
+      ![(padd D.P.A (𝟙 _) (oa.onB.act w0)).left, 𝟙 D.P.A.left, (oa.onB.act w0).left, (toUnit D.P.A ≫ η[D.P.A]).left]
+      ![1, -2, -1, 2]),
+    u.IsGen ∧ LB.Gen.Corr D.P.L _ _ _ _ (LB.pullGen D.P.L _ _ u (eSec D.P.A)) (LB.oneGen D.P.L) ∧
+    ∀ y, LB.Gen.Corr D.P.L _ _ _ _ (LB.mulGen D.P.L _ _ _ _ (D.tau y (w0 • y)) (LB.pullGen D.P.L _ _ u (D.xK y)))
+      (LB.mulGen D.P.L _ _ _ _ (D.psi y) D.rigK)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.PsiUnitOn` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.PsiUnitOn {R : Type} [CommRing R] [IsDomain R]
+  (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R) (χ : D.X)
+  (U : Set ↥(ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp R)) : Prop
+As written:
+def PsiUnitOn (D : Out.DegPre R) (χ : D.X) (U : Set (Sp R)) : Prop :=
+  ∀ (j : PUnit → D.P.L.ι) (V : (Sp R).Opens), IsAffineOpen V → (V : Set (Sp R)) ⊆ U →
+    V ≤ (D.c χ).left ⁻¹ᵁ D.P.L.U (j PUnit.unit) →
+    ∀ h : Out.jK R ⁻¹ᵁ V ≤ (LB.LinComb D.P.L (K := PUnit) (fun _ => D.xK χ) (fun _ => -1)).U j,
+      ∃ r : Γ(Sp R, V), IsUnit r ∧
+        ((Out.jK R).app V).hom r = ((Out.TK R).left.presheaf.map (homOfLE h).op).hom ((D.psi χ).s j).val
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.ArcIn` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.ArcIn {E : Type} [Field E] [NumberField E]
+  [NumberField.IsCMField E] {H : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Host E}
+  (D : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Datum H)
+  (l : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Level H)
+  {c : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Coeff l} {O : Type} [CommRing O]
+  (β : O →+* ↥c.F) (O' : Type) [CommRing O'] [IsDomain O'] (b : O →+* O') : Type 1
+As written:
+structure ArcIn (D : Datum H) (l : Level H) {c : Coeff l} {O : Type} [CommRing O] (β : O →+* c.F) (O' : Type)
+    [CommRing O'] [IsDomain O'] (b : O →+* O') where
+  D₀ : Out.DegPre O'
+  [mod : Module (𝓞 E) D₀.X]
+  oa : letI := H.starRing; D₀.OAct (𝓞 E)
+  nontriv : Nontrivial D₀.X
+  even : D₀.PsiEven
+  bimult : D₀.TauBimult
+  gen : ∀ y, PsiUnitOn D₀ y Set.univ
+  w0 : letI := H.starRing; TraceFormTwistIso D₀ oa H.w0
+  be : LinearMap.BilinForm ℤ D₀.X
+  be_symm : ∀ y z, be y z = be z y
+  be_pos : ∀ y, y ≠ 0 → 0 < be y y
+  be_adj : ∀ (a : 𝓞 E) y z, be (a • y) z = be y (H.bar a • z)
+  be_dvd : ∀ y z, (2 * l.M' : ℤ) ∣ be y z
+  eta : D.La → Out.QkPt D₀ (FractionRing O') l.M
+  etaA : D.La → Out.QkPt D₀ (FractionRing O') l.A
+  geom : letI := H.starRing
+    ∀ (F : Type) [Field F] [IsAlgClosed F] [Algebra (FractionRing O') F] (r z : O),
+      ((β r : c.F) : ℂ) = H.rt0 → ((β z : c.F) : ℂ) = zeta l.A →
+      ∀ f : O' →+* F, f = (algebraMap (FractionRing O') F).comp (algebraMap O' _) →
+      (∀ τ : 𝓞 E →+* F, ∃ n, LieMult (ofRingAct oa.onB.toRingAct) (spMap f) τ n ∧
+        n + Module.finrank (𝓞 E) D₀.X = if τ H.rt = f (b r) then D.p else D.q) ∧
+      ∃ I : TateIsoQ D D₀ oa F, (I.ζ l.A : F) = f (b z) ∧
+        (∀ a q, QkExt (algebraMap _ F) (etaA a) q → Out.QkPt.Equiv D₀ F q (I.ev l.A a)) ∧
+        ∀ a ∈ l.Mb.map (H.bar : 𝓞 E →+* 𝓞 E) • (⊤ : Submodule (𝓞 E) D.La), ∀ q,
+          QkExt (algebraMap _ F) (eta a) q → Out.QkPt.Equiv D₀ F q (I.ev l.M a)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.GenRel` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.GenRel {F : Type} [Field F]
+  {B B₀ : AlgebraicGeometry.Scheme} {M : ReciprocityTheory.ChartRestriction.G.Semi.LB B}
+  {M₀ : ReciprocityTheory.ChartRestriction.G.Semi.LB B₀} {φ : B ⟶ B₀} (w : M.Iso (M₀.pull φ))
+  {K : Type} [Fintype K] {pt : K → (ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp F ⟶ B)}
+  {pt₀ : K → (ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp F ⟶ B₀)} {ε : K → ℤ}
+  (t : (M.LinComb pt ε).Gen) (t₀ : (M₀.LinComb pt₀ ε).Gen) (x : F) : Prop
+As written:
+def GenRel {F : Type} [Field F] {B B₀ : Scheme.{0}} {M : LB B} {M₀ : LB B₀} {φ : B ⟶ B₀} (w : LB.Iso M (M₀.pull φ))
+    {K : Type} [Fintype K] {pt : K → (Sp F ⟶ B)} {pt₀ : K → (Sp F ⟶ B₀)} {ε : K → ℤ}
+    (t : LB.Gen (LB.LinComb M pt ε)) (t₀ : LB.Gen (LB.LinComb M₀ pt₀ ε)) (x : F) : Prop :=
+  (∀ k, pt k ≫ φ = pt₀ k) ∧ ∀ (j : K → M.ι) (j₀ : K → M₀.ι),
+    (∀ k, ⊤ ≤ pt k ⁻¹ᵁ (LB.div (M₀.pull φ) M).U (fun _ => j₀ k, j k)) →
+    valF (𝟙 (Sp F)) _ (t.s j).val =
+      x * (∏ k, valF (pt k) _ (w.s (fun _ => j₀ k, j k)).val ^ (-ε k)) * valF (𝟙 (Sp F)) _ (t₀.s j₀).val
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.Model.HasArcData` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.Model.HasArcData {E : Type} [Field E] [NumberField E]
+  [NumberField.IsCMField E] {H : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Host E}
+  {D : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Datum H}
+  {l : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Level H}
+  {Xo : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Moduli D l}
+  {c : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Coeff l} {O : Type} [CommRing O]
+  {β : O →+* ↥c.F} (Y : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Model Xo c β) {O' : Type}
+  [CommRing O'] [IsDomain O'] {b : O →+* O'}
+  (a : ReciprocityTheory.ChartRestriction.G.Geo.Tor.ArcIn D l β O' b) {R : Type} [CommRing R]
+  [IsDomain R] (I : Ideal R) (f : O' →+* R) (u : R)
+  (χ : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp R ⟶ Y.X) : Prop
+As written:
+def Model.HasArcData (Y : Model Xo c β) {O' : Type} [CommRing O'] [IsDomain O'] {b : O →+* O'} (a : ArcIn D l β O' b)
+    {R : Type} [CommRing R] [IsDomain R] (I : Ideal R) (f : O' →+* R) (u : R) (χ : Sp R ⟶ Y.X) : Prop :=
+  ∃ (t : SAB H (Sp R)) (m : SABMap t Y.t χ) (P : PELUnif I t) (φ : P.D.toPre.P.A.left ⟶ a.D₀.P.A.left)
+    (he : eSec P.D.toPre.P.A ≫ φ = spMap f ≫ eSec a.D₀.P.A)
+    (w : LB.Iso P.D.toPre.P.L (a.D₀.P.L.pull φ)) (e : a.D₀.X ≃ₗ[𝓞 E] P.D.toPre.X),
+    letI := H.starRing
+    IsGrpPullback P.D.toPre.P.A a.D₀.P.A (spMap f) φ ∧ w.IsGen ∧
+    LB.Gen.Maps (LB.linCombIso w (K := PUnit) (fun _ => eSec P.D.toPre.P.A) (fun _ => 1)) P.D.toPre.rig
+      (rigPullOf φ (spMap f) he a.D₀.P.L a.D₀.rig) ∧
+    (∀ x, (P.oD.onB.act x).left ≫ φ = φ ≫ (a.oa.onB.act x).left) ∧
+    (∀ y, (P.D.toPre.c (e y)).left ≫ φ = spMap f ≫ (a.D₀.c y).left) ∧
+    ∀ (F : Type) [Field F] [IsAlgClosed F] [Algebra (FractionRing R) F] [Algebra (FractionRing O') F] (uF : F),
+      (∀ x, algebraMap (FractionRing O') F (algebraMap O' _ x) = algebraMap (FractionRing R) F (algebraMap R _ (f x))) →
+      uF = algebraMap (FractionRing R) F (algebraMap R _ u) →
+      (∀ y, GenRel w (LB.pullGen _ _ _ (P.D.toPre.psi (e y)) (Out.jFK (R := R) F))
+        (LB.pullGen _ _ _ (a.D₀.psi y) (Out.jFK (R := O') F)) (uF ^ (a.be y y / 2))) ∧
+      ∀ (yF : Sp F ⟶ Xo.XF c), yF ≫ Y.j = Out.jFK (R := R) F ≫ Out.jK R ≫ χ →
+        ∀ (k : ℕ) (p₀ : Out.QkPt a.D₀ (FractionRing O') k) (σ : 𝟙_ (Over (Xo.XF c)) ⟶ Y.oF.t.G),
+          ((k = l.A ∧ ∃ v, HEq p₀ (a.etaA v) ∧ σ = Y.oF.etaA v) ∨
+            (k = l.M ∧ ∃ v ∈ l.Mb.map (H.bar : 𝓞 E →+* 𝓞 E) • (⊤ : Submodule (𝓞 E) D.La),
+              HEq p₀ (a.eta v) ∧ σ = Y.oF.eta v)) →
+          ∀ (q₀ : Out.QkPt a.D₀ F k) (q : Out.QkPt P.D.toPre F k) (x : Out.TFK (R := R) F ⟶ P.A.A),
+            QkExt (algebraMap _ F) p₀ q₀ → q.y = e q₀.y →
+            (∀ z, GenRel w (q.g.s (e z)) (q₀.g.s z) (uF ^ (a.be q₀.y z / k))) →
+            x.left ≫ P.U.gen.inv.left ≫ pullback.fst t.G.hom (Out.jK R) ≫ m.φ = yF ≫ σ.left ≫ Y.m.φ →
+            P.ToA F k q x
+
+--- File 3 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp (R : Type) [CommRing R] : AlgebraicGeometry.Scheme
+As written:
+abbrev Sp (R : Type) [CommRing R] : Scheme.{0} := Spec (CommRingCat.of R)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.spMap` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.spMap {R R' : Type} [CommRing R] [CommRing R']
+  (f : R →+* R') :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp R' ⟶
+    ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp R
+As written:
+abbrev spMap {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') : Sp R' ⟶ Sp R :=
+  Spec.map (CommRingCat.ofHom f)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.PSpace` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.PSpace (R : Type) [CommRing R] (N : ℕ) :
+  AlgebraicGeometry.Scheme
+As written:
+abbrev PSpace (R : Type) [CommRing R] (N : ℕ) : Scheme.{0} :=
+  Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.PSpace.str` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.PSpace.str (R : Type) [CommRing R] (N : ℕ) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.PSpace R N ⟶
+    ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sp R
+As written:
+def PSpace.str (R : Type) [CommRing R] (N : ℕ) : PSpace R N ⟶ Sp R :=
+  Proj.toSpecZero _ ≫ spMap (algebraMap R ↥(MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R 0))
+
+--- File 4 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.abLocus` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.abLocus {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) : Set ↥S
+As written:
+def abLocus (G : Over S) : Set S :=
+  {s | ∀ (K : Type) [Field K] [IsAlgClosed K] (t : Sp K ⟶ S), s ∈ Set.range t → IsProper (pullback.snd G.hom t)}
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct {S : AlgebraicGeometry.Scheme} (O : Type)
+  [CommRing O] (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] : Type
+As written:
+structure OAct (O : Type) [CommRing O] (G : Over S) [GrpObj G] where
+
+  act : O → (G ⟶ G)
+  hom : ∀ a, IsMonHom (act a)
+  one : act 1 = 𝟙 G
+  mul : ∀ a b, act (a * b) = act a ≫ act b
+  add : ∀ a b, act (a + b) = act a * act b
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback {S S' : AlgebraicGeometry.Scheme}
+  (G' : CategoryTheory.Over S') [CategoryTheory.GrpObj G'] (G : CategoryTheory.Over S)
+  [CategoryTheory.GrpObj G] (f : S' ⟶ S) (φ : G'.left ⟶ G.left) : Prop
+As written:
+def IsGrpPullback {S' : Scheme.{0}} (G' : Over S') [GrpObj G'] (G : Over S) [GrpObj G] (f : S' ⟶ S)
+    (φ : G'.left ⟶ G.left) : Prop :=
+  IsPullback φ G'.hom G.hom f ∧
+    ∀ (T : Over S') (x y : T ⟶ G') (x₀ y₀ : Over.mk (T.hom ≫ f) ⟶ G),
+      x₀.left = x.left ≫ φ → y₀.left = y.left ≫ φ → (x₀ * y₀).left = (x * y).left ≫ φ
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.resG` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.resG (X : AlgebraicGeometry.Scheme) {U V : X.Opens}
+  (h : V ≤ U) : ↑(X.presheaf.obj (Opposite.op U)) →+* ↑(X.presheaf.obj (Opposite.op V))
+As written:
+abbrev resG (X : Scheme.{0}) {U V : X.Opens} (h : V ≤ U) : Γ(X, U) →+* Γ(X, V) :=
+  (X.presheaf.map (homOfLE h).op).hom
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.secOn` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.secOn {X : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) (V : X.Opens) :
+  Set ((i : L.ι) → ↑(X.presheaf.obj (Opposite.op (V ⊓ L.U i))))
+As written:
+def secOn (L : LB X) (V : X.Opens) : Set (∀ i, Γ(X, V ⊓ L.U i)) :=
+  {s | ∀ i j,
+    resG X (inf_le_left : V ⊓ L.U i ⊓ L.U j ≤ V ⊓ L.U i) (s i) =
+      resG X (le_inf (inf_le_left.trans inf_le_right) inf_le_right :
+          V ⊓ L.U i ⊓ L.U j ≤ L.U i ⊓ L.U j) (L.g i j : Γ(X, L.U i ⊓ L.U j)) *
+        resG X (le_inf (inf_le_left.trans inf_le_left) inf_le_right :
+          V ⊓ L.U i ⊓ L.U j ≤ V ⊓ L.U j) (s j)}
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso {X : AlgebraicGeometry.Scheme}
+  (L M : ReciprocityTheory.ChartRestriction.G.Semi.LB X) : Prop
+As written:
+def LBIso (L M : LB X) : Prop := ∃ w : LB.Iso L M, w.IsGen
+
+--- File 5 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  (y : ↥Y) (U : X.Opens) : (↑(X.presheaf.obj (Opposite.op U)))ˣ →* (↑(Y.presheaf.stalk y))ˣ
+As written:
+def gm (f : Y ⟶ X) (y : Y) (U : X.Opens) : Γ(X, U)ˣ →* (Y.presheaf.stalk y)ˣ :=
+  if h : f y ∈ U then (Units.map (Y.presheaf.germ (f ⁻¹ᵁ U) y h).hom.toMonoidHom).comp (pullU f U) else 1
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_val` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_val {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  (y : ↥Y) (U : X.Opens) (h : f y ∈ U) (a : (↑(X.presheaf.obj (Opposite.op U)))ˣ) :
+  ↑((ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f y U) a) =
+    (CommRingCat.Hom.hom (Y.presheaf.germ ((TopologicalSpace.Opens.map f.base).obj U) y h))
+      ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app f U)) ↑a)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_res` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_res {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  (y : ↥Y) {U V : X.Opens} (hle : V ≤ U) (h : f y ∈ V) (a : (↑(X.presheaf.obj (Opposite.op U)))ˣ) :
+  (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f y V)
+      ((ReciprocityTheory.ChartRestriction.G.Semi.res hle) a) =
+    (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f y U) a
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_pull` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_pull {X Y Z : AlgebraicGeometry.Scheme} (f : Z ⟶ Y)
+  (g : Y ⟶ X) (z : ↥Z) (U : X.Opens) (h : g (f z) ∈ U) (a : (↑(X.presheaf.obj (Opposite.op U)))ˣ) :
+  (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f z ((TopologicalSpace.Opens.map g.base).obj U))
+      ((ReciprocityTheory.ChartRestriction.G.Semi.pullU g U) a) =
+    (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm (CategoryTheory.CategoryStruct.comp f g) z U) a
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.unit_ext` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.unit_ext {X : AlgebraicGeometry.Scheme} {V : X.Opens}
+  {a b : (↑(X.presheaf.obj (Opposite.op V)))ˣ}
+  (h :
+    ∀ x ∈ V,
+      (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm (CategoryTheory.CategoryStruct.id X) x V) a =
+        (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm (CategoryTheory.CategoryStruct.id X) x V)
+          b) :
+  a = b
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.glue_unit` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.glue_unit {X : AlgebraicGeometry.Scheme} {J : Type}
+  (V : X.Opens) (W : J → X.Opens) (hW : ∀ (i : J), W i ≤ V) (hc : V ≤ iSup W)
+  (u : (i : J) → (↑(X.presheaf.obj (Opposite.op (W i))))ˣ)
+  (h :
+    ∀ (i j : J),
+      ∀ x ∈ W i ⊓ W j,
+        (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm (CategoryTheory.CategoryStruct.id X) x
+              (W i))
+            (u i) =
+          (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm (CategoryTheory.CategoryStruct.id X) x
+              (W j))
+            (u j)) :
+  ∃ s, ∀ (i : J), (ReciprocityTheory.ChartRestriction.G.Semi.res ⋯) s = u i
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.exists_chart` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.exists_chart {X : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X} (hL : L.IsLB) (x : ↥X) : ∃ i, x ∈ L.U i
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_cocycle` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_cocycle {X Y : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X} (hL : L.IsLB) (f : Y ⟶ X) (y : ↥Y)
+  {i j k : L.ι} (hi : f y ∈ L.U i) (hj : f y ∈ L.U j) (hk : f y ∈ L.U k) :
+  (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f y (L.U i ⊓ L.U j)) (L.g i j) *
+      (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f y (L.U j ⊓ L.U k)) (L.g j k) =
+    (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f y (L.U i ⊓ L.U k)) (L.g i k)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_self` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_self {X Y : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X} (hL : L.IsLB) (f : Y ⟶ X) (y : ↥Y) {i : L.ι}
+  (hi : f y ∈ L.U i) :
+  (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f y (L.U i ⊓ L.U i)) (L.g i i) = 1
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.mem_pull` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.mem_pull {X X' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X} {F : X' ⟶ X} {x : ↥X'}
+  {J : PUnit.{1} → L.ι} : x ∈ (L.pull F).U J ↔ F x ∈ L.U (J PUnit.unit)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw {X Y X' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'} {F : X' ⟶ X} (w : L'.Iso (L.pull F))
+  (f : Y ⟶ X') (y : ↥Y) (j : L.ι) (k : L'.ι) : (↑(Y.presheaf.stalk y))ˣ
+As written:
+def gw (w : LB.Iso L' (L.pull F)) (f : Y ⟶ X') (y : Y) (j : L.ι) (k : L'.ι) : (Y.presheaf.stalk y)ˣ :=
+  gm f y ((L.pull F).U (fun _ => j) ⊓ L'.U k) (w.s (fun _ => j, k))
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen {X X' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'} {F : X' ⟶ X} (w : L'.Iso (L.pull F)) : Prop
+As written:
+def PGen (w : LB.Iso L' (L.pull F)) : Prop :=
+  ∀ (Y : Scheme.{0}) (f : Y ⟶ X') (y : Y) (j j' : L.ι) (k k' : L'.ι), F (f y) ∈ L.U j → F (f y) ∈ L.U j' → f y ∈ L'.U k →
+    f y ∈ L'.U k' → gw w f y j k = gm (f ≫ F) y _ (L.g j j') * (gm f y _ (L'.g k k'))⁻¹ * gw w f y j' k'
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_div_g` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm_div_g {X Y X' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'} {F : X' ⟶ X} (f : Y ⟶ X') (y : ↥Y)
+  (j j' : L.ι) (k k' : L'.ι) (hj : F (f y) ∈ L.U j) (hj' : F (f y) ∈ L.U j') (hk : f y ∈ L'.U k)
+  (hk' : f y ∈ L'.U k') :
+  (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f y
+        (((L.pull F).U fun x => j) ⊓ L'.U k ⊓ (((L.pull F).U fun x => j') ⊓ L'.U k')))
+      (((L.pull F).div L').g (fun x => j, k) (fun x => j', k')) =
+    (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm (CategoryTheory.CategoryStruct.comp f F) y
+          (L.U j ⊓ L.U j'))
+        (L.g j j') *
+      ((ReciprocityTheory.ChartRestriction.G.Geo.Tor.gm f y (L'.U k ⊓ L'.U k')) (L'.g k k'))⁻¹
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.isGen_iff` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.isGen_iff {X X' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'} {F : X' ⟶ X} (w : L'.Iso (L.pull F)) :
+  ReciprocityTheory.ChartRestriction.G.Semi.LB.Gen.IsGen w ↔
+    ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps {X X' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'} {F : X' ⟶ X} (w : L'.Iso (L.pull F))
+  {K : Type} [Fintype K] {Y Y' : AlgebraicGeometry.Scheme} (φ' : K → (Y' ⟶ X')) (φ : K → (Y ⟶ X))
+  (ε : K → ℤ) (a : (L'.LinComb φ' ε).Gen) (t : (L.LinComb φ ε).Gen) (h : Y' ⟶ Y) : Prop
+As written:
+def PMaps (w : LB.Iso L' (L.pull F)) {K : Type} [Fintype K] {Y Y' : Scheme.{0}} (φ' : K → (Y' ⟶ X'))
+    (φ : K → (Y ⟶ X)) (ε : K → ℤ) (a : LB.Gen (LB.LinComb L' φ' ε)) (t : LB.Gen (LB.LinComb L φ ε)) (h : Y' ⟶ Y) :
+    Prop :=
+  ∀ (Z : Scheme.{0}) (r : Z ⟶ Y') (z : Z) (p : K → L.ι) (q : K → L'.ι), (∀ k, F (φ' k (r z)) ∈ L.U (p k)) →
+    (∀ k, φ' k (r z) ∈ L'.U (q k)) →
+    gm (r ≫ h) z (LB.wchart L φ p) (t.s p) =
+      (∏ k, gw w (r ≫ φ' k) z (p k) (q k) ^ ε k) * gm r z (LB.wchart L' φ' q) (a.s q)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.maps_iff` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.maps_iff {X X' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'} {F : X' ⟶ X} (w : L'.Iso (L.pull F))
+  {K : Type} [Fintype K] {Y Y' : AlgebraicGeometry.Scheme} (φ' : K → (Y' ⟶ X')) (φ : K → (Y ⟶ X))
+  (ε : K → ℤ) (a : (L'.LinComb φ' ε).Gen) (t : (L.LinComb φ ε).Gen) (h : Y' ⟶ Y)
+  (b : ((L.pull F).LinComb φ' ε).Gen)
+  (hle :
+    ∀ (j : K → PUnit.{1} → L.ι),
+      (L.pull F).wchart φ' j ≤
+        (TopologicalSpace.Opens.map h.base).obj (L.wchart φ fun k => j k PUnit.unit))
+  (hb :
+    ∀ (j : ((L.pull F).LinComb φ' ε).ι),
+      b.s j =
+        (ReciprocityTheory.ChartRestriction.G.Semi.res ⋯)
+          ((ReciprocityTheory.ChartRestriction.G.Semi.pullU h (L.wchart φ fun k => j k PUnit.unit))
+            (t.s fun k => j k PUnit.unit))) :
+  ReciprocityTheory.ChartRestriction.G.Semi.LB.Gen.Maps
+      (ReciprocityTheory.ChartRestriction.G.Semi.LB.linCombIso w φ' ε) a b ↔
+    ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps w φ' φ ε a t h
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  (w : L'.Iso (L.pull F)) (w' : L''.Iso (L'.pull F'))
+  (w'' : L''.Iso (L.pull (CategoryTheory.CategoryStruct.comp F' F))) : Prop
+As written:
+def Tri (w : LB.Iso L' (L.pull F)) (w' : LB.Iso L'' (L'.pull F')) (w'' : LB.Iso L'' (L.pull (F' ≫ F))) : Prop :=
+  ∀ (Y : Scheme.{0}) (f : Y ⟶ X'') (y : Y) (j : L.ι) (i : L'.ι) (k : L''.ι), F (F' (f y)) ∈ L.U j → F' (f y) ∈ L'.U i →
+    f y ∈ L''.U k → gw w'' f y j k = gw w (f ≫ F') y j i * gw w' f y i k
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.mem_pull₂` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.mem_pull₂ {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X} {F : X' ⟶ X} {F' : X'' ⟶ X'} {x : ↥X''}
+  {J : PUnit.{1} → L.ι} :
+  x ∈ (L.pull (CategoryTheory.CategoryStruct.comp F' F)).U J ↔ F (F' x) ∈ L.U (J PUnit.unit)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.indep_comp` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.indep_comp {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  (w : L'.Iso (L.pull F)) (w' : L''.Iso (L'.pull F'))
+  (hw : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w)
+  (hw' : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w') (hL : L.IsLB) (hL'' : L''.IsLB)
+  {Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X'') (y : ↥Y) (j : L.ι) (i i' : L'.ι) (k : L''.ι)
+  (hj : F (F' (f y)) ∈ L.U j) (hi : F' (f y) ∈ L'.U i) (hi' : F' (f y) ∈ L'.U i')
+  (hk : f y ∈ L''.U k) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w (CategoryTheory.CategoryStruct.comp f F') y j
+        i *
+      ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w' f y i k =
+    ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w (CategoryTheory.CategoryStruct.comp f F') y j
+        i' *
+      ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w' f y i' k
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.indep_cancel` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.indep_cancel {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  (w : L'.Iso (L.pull F)) (w'' : L''.Iso (L.pull (CategoryTheory.CategoryStruct.comp F' F)))
+  (hw : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w)
+  (hw'' : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w'') (hL' : L'.IsLB) (hL'' : L''.IsLB)
+  {Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X'') (y : ↥Y) (j j' : L.ι) (i : L'.ι) (k : L''.ι)
+  (hj : F (F' (f y)) ∈ L.U j) (hj' : F (F' (f y)) ∈ L.U j') (hi : F' (f y) ∈ L'.U i)
+  (hk : f y ∈ L''.U k) :
+  (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w (CategoryTheory.CategoryStruct.comp f F') y j
+          i)⁻¹ *
+      ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w'' f y j k =
+    (ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w (CategoryTheory.CategoryStruct.comp f F') y
+          j' i)⁻¹ *
+      ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w'' f y j' k
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.exists_comp` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.exists_comp {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  (hL' : L'.IsLB) (w : L'.Iso (L.pull F)) (w' : L''.Iso (L'.pull F'))
+  (hw : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w)
+  (hw' : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w') (hL : L.IsLB) (hL'' : L''.IsLB) :
+  ∃ w'', ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri w w' w''
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.exists_cancel` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.exists_cancel {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  (hL : L.IsLB) (w : L'.Iso (L.pull F))
+  (w'' : L''.Iso (L.pull (CategoryTheory.CategoryStruct.comp F' F)))
+  (hw : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w)
+  (hw'' : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w'') (hL' : L'.IsLB) (hL'' : L''.IsLB) :
+  ∃ w', ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri w w' w''
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.pgen_comp` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.pgen_comp {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  {w : L'.Iso (L.pull F)} {w' : L''.Iso (L'.pull F')}
+  {w'' : L''.Iso (L.pull (CategoryTheory.CategoryStruct.comp F' F))}
+  (T : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri w w' w'') (hL' : L'.IsLB)
+  (hw : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w)
+  (hw' : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w') :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w''
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.pgen_cancel` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.pgen_cancel {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  {w : L'.Iso (L.pull F)} {w' : L''.Iso (L'.pull F')}
+  {w'' : L''.Iso (L.pull (CategoryTheory.CategoryStruct.comp F' F))}
+  (T : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri w w' w'') (hL : L.IsLB)
+  (hw : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w)
+  (hw'' : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w'') :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w'
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.prod` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.prod {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  {w : L'.Iso (L.pull F)} {w' : L''.Iso (L'.pull F')}
+  {w'' : L''.Iso (L.pull (CategoryTheory.CategoryStruct.comp F' F))} {K : Type} [Fintype K]
+  {Y' Y'' : AlgebraicGeometry.Scheme} {φ' : K → (Y' ⟶ X')} {φ'' : K → (Y'' ⟶ X'')} {ε : K → ℤ}
+  {h' : Y'' ⟶ Y'} (T : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri w w' w'')
+  (hc :
+    ∀ (k : K),
+      CategoryTheory.CategoryStruct.comp (φ'' k) F' = CategoryTheory.CategoryStruct.comp h' (φ' k))
+  (Z : AlgebraicGeometry.Scheme) (r : Z ⟶ Y'') (z : ↥Z) (p : K → L.ι) (i : K → L'.ι) (q : K → L''.ι)
+  (hp : ∀ (k : K), F (F' ((φ'' k) (r z))) ∈ L.U (p k))
+  (hi : ∀ (k : K), F' ((φ'' k) (r z)) ∈ L'.U (i k)) (hq : ∀ (k : K), (φ'' k) (r z) ∈ L''.U (q k)) :
+  ∏ k,
+      ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w''
+          (CategoryTheory.CategoryStruct.comp r (φ'' k)) z (p k) (q k) ^
+        ε k =
+    (∏ k,
+        ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w
+            (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp r h') (φ' k)) z
+            (p k) (i k) ^
+          ε k) *
+      ∏ k,
+        ReciprocityTheory.ChartRestriction.G.Geo.Tor.gw w'
+            (CategoryTheory.CategoryStruct.comp r (φ'' k)) z (i k) (q k) ^
+          ε k
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.pt_eq` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.pt_eq {X' X'' : AlgebraicGeometry.Scheme}
+  {F' : X'' ⟶ X'} {K : Type} [Fintype K] {Y' Y'' : AlgebraicGeometry.Scheme} {φ' : K → (Y' ⟶ X')}
+  {φ'' : K → (Y'' ⟶ X'')} {h' : Y'' ⟶ Y'}
+  (hc :
+    ∀ (k : K),
+      CategoryTheory.CategoryStruct.comp (φ'' k) F' = CategoryTheory.CategoryStruct.comp h' (φ' k))
+  (k : K) (y : ↥Y'') : (φ' k) (h' y) = F' ((φ'' k) y)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.pmaps_comp` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.pmaps_comp {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  {w : L'.Iso (L.pull F)} {w' : L''.Iso (L'.pull F')}
+  {w'' : L''.Iso (L.pull (CategoryTheory.CategoryStruct.comp F' F))} {K : Type} [Fintype K]
+  {Y Y' Y'' : AlgebraicGeometry.Scheme} {φ : K → (Y ⟶ X)} {φ' : K → (Y' ⟶ X')}
+  {φ'' : K → (Y'' ⟶ X'')} {ε : K → ℤ} {t : (L.LinComb φ ε).Gen} {t' : (L'.LinComb φ' ε).Gen}
+  {t'' : (L''.LinComb φ'' ε).Gen} {h : Y' ⟶ Y} {h' : Y'' ⟶ Y'}
+  (T : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri w w' w'') (hL' : L'.IsLB)
+  (hc :
+    ∀ (k : K),
+      CategoryTheory.CategoryStruct.comp (φ'' k) F' = CategoryTheory.CategoryStruct.comp h' (φ' k))
+  (H : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps w φ' φ ε t' t h)
+  (H' : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps w' φ'' φ' ε t'' t' h') :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps w'' φ'' φ ε t'' t
+    (CategoryTheory.CategoryStruct.comp h' h)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.pmaps_cancel` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri.pmaps_cancel {X X' X'' : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.LB X'}
+  {L'' : ReciprocityTheory.ChartRestriction.G.Semi.LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+  {w : L'.Iso (L.pull F)} {w' : L''.Iso (L'.pull F')}
+  {w'' : L''.Iso (L.pull (CategoryTheory.CategoryStruct.comp F' F))} {K : Type} [Fintype K]
+  {Y Y' Y'' : AlgebraicGeometry.Scheme} {φ : K → (Y ⟶ X)} {φ' : K → (Y' ⟶ X')}
+  {φ'' : K → (Y'' ⟶ X'')} {ε : K → ℤ} {t : (L.LinComb φ ε).Gen} {t' : (L'.LinComb φ' ε).Gen}
+  {t'' : (L''.LinComb φ'' ε).Gen} {h : Y' ⟶ Y} {h' : Y'' ⟶ Y'}
+  (T : ReciprocityTheory.ChartRestriction.G.Geo.Tor.Tri w w' w'') (hL : L.IsLB)
+  (hc :
+    ∀ (k : K),
+      CategoryTheory.CategoryStruct.comp (φ'' k) F' = CategoryTheory.CategoryStruct.comp h' (φ' k))
+  (H : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps w φ' φ ε t' t h)
+  (H'' :
+    ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps w'' φ'' φ ε t'' t
+      (CategoryTheory.CategoryStruct.comp h' h)) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps w' φ'' φ' ε t'' t' h'
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.isPullCubical_iff` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.isPullCubical_iff {S S' : AlgebraicGeometry.Scheme}
+  {G : CategoryTheory.Over S} {G' : CategoryTheory.Over S'} [CategoryTheory.GrpObj G]
+  [CategoryTheory.IsCommMonObj G] [CategoryTheory.GrpObj G'] [CategoryTheory.IsCommMonObj G']
+  (m : ReciprocityTheory.ChartRestriction.G.Semi.CubeMap G' G)
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.RigLB G}
+  {L' : ReciprocityTheory.ChartRestriction.G.Semi.RigLB G'}
+  (c : ReciprocityTheory.ChartRestriction.G.Semi.CubicalStr G L)
+  (c' : ReciprocityTheory.ChartRestriction.G.Semi.CubicalStr G' L') :
+  m.IsPullCubical c' c ↔
+    ∃ w,
+      ReciprocityTheory.ChartRestriction.G.Geo.Tor.PGen w ∧
+        ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps w
+            (fun x => ReciprocityTheory.ChartRestriction.G.Semi.eSec G')
+            (fun x => ReciprocityTheory.ChartRestriction.G.Semi.eSec G) (fun x => 1) L'.rig L.rig
+            m.e ∧
+          ReciprocityTheory.ChartRestriction.G.Geo.Tor.PMaps w
+            (ReciprocityTheory.ChartRestriction.G.Semi.thφ G'
+              (ReciprocityTheory.ChartRestriction.G.Semi.x3 G'))
+            (ReciprocityTheory.ChartRestriction.G.Semi.thφ G
+              (ReciprocityTheory.ChartRestriction.G.Semi.x3 G))
+            ReciprocityTheory.ChartRestriction.G.Semi.thε c'.t c.t m.F3
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.pullCubComp` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.pullCubComp :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.PullCubCompSt
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.pullCubCancel` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.pullCubCancel :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.PullCubCancelSt
+
+--- File 6 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.mul_left_congr` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.mul_left_congr {S X : AlgebraicGeometry.Scheme}
+  {G : CategoryTheory.Over S} [CategoryTheory.GrpObj G] {a b : X ⟶ S} (h : a = b)
+  (x y : CategoryTheory.Over.mk a ⟶ G) (x' y' : CategoryTheory.Over.mk b ⟶ G)
+  (hx : CategoryTheory.Over.Hom.left x = CategoryTheory.Over.Hom.left x')
+  (hy : CategoryTheory.Over.Hom.left y = CategoryTheory.Over.Hom.left y') :
+  CategoryTheory.Over.Hom.left (x * y) = CategoryTheory.Over.Hom.left (x' * y')
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.pushPt` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.pushPt {S S' : AlgebraicGeometry.Scheme}
+  {G' : CategoryTheory.Over S'} {G : CategoryTheory.Over S} {f : S' ⟶ S} {φ : G'.left ⟶ G.left}
+  (w : CategoryTheory.CategoryStruct.comp φ G.hom = CategoryTheory.CategoryStruct.comp G'.hom f)
+  {T : CategoryTheory.Over S'} (x : T ⟶ G') :
+  CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.comp T.hom f) ⟶ G
+As written:
+def pushPt {S S' : Scheme.{0}} {G' : Over S'} {G : Over S} {f : S' ⟶ S} {φ : G'.left ⟶ G.left}
+    (w : φ ≫ G.hom = G'.hom ≫ f) {T : Over S'} (x : T ⟶ G') : Over.mk (T.hom ≫ f) ⟶ G :=
+  Over.homMk (x.left ≫ φ) (by
+    show (x.left ≫ φ) ≫ G.hom = T.hom ≫ f
+    rw [Category.assoc, w, ← Category.assoc, Over.w x])
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback.comp` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback.comp
+  {S S' S'' : AlgebraicGeometry.Scheme} {G : CategoryTheory.Over S} {G' : CategoryTheory.Over S'}
+  {G'' : CategoryTheory.Over S''} [CategoryTheory.GrpObj G] [CategoryTheory.GrpObj G']
+  [CategoryTheory.GrpObj G''] {f : S' ⟶ S} {g : S'' ⟶ S'} {φ : G'.left ⟶ G.left}
+  {φ' : G''.left ⟶ G'.left}
+  (h' : ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback G'' G' g φ')
+  (h : ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback G' G f φ) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback G'' G
+    (CategoryTheory.CategoryStruct.comp g f) (CategoryTheory.CategoryStruct.comp φ' φ)
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback.cancel` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback.cancel
+  {S S' S'' : AlgebraicGeometry.Scheme} {G : CategoryTheory.Over S} {G' : CategoryTheory.Over S'}
+  {G'' : CategoryTheory.Over S''} [CategoryTheory.GrpObj G] [CategoryTheory.GrpObj G']
+  [CategoryTheory.GrpObj G''] {f : S' ⟶ S} {g : S'' ⟶ S'} {φ : G'.left ⟶ G.left}
+  {φ' : G''.left ⟶ G'.left}
+  (h : ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback G' G f φ)
+  (n :
+    ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback G'' G
+      (CategoryTheory.CategoryStruct.comp g f) (CategoryTheory.CategoryStruct.comp φ' φ))
+  (w :
+    CategoryTheory.CategoryStruct.comp φ' G'.hom = CategoryTheory.CategoryStruct.comp G''.hom g) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback G'' G' g φ'
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.psum_single` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.psum_single {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] [CategoryTheory.IsCommMonObj G]
+  {T : CategoryTheory.Over S} (x : Fin 3 → (T ⟶ G)) (i : Fin 3) :
+  ReciprocityTheory.ChartRestriction.G.Semi.psum G x {i} = x i
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.hom_ext_triple` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.hom_ext_triple {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) {X : AlgebraicGeometry.Scheme}
+  {a b : X ⟶ (ReciprocityTheory.ChartRestriction.G.Semi.G3 G).left}
+  (h :
+    ∀ (i : Fin 3),
+      CategoryTheory.CategoryStruct.comp a
+          (CategoryTheory.Over.Hom.left (ReciprocityTheory.ChartRestriction.G.Semi.x3 G i)) =
+        CategoryTheory.CategoryStruct.comp b
+          (CategoryTheory.Over.Hom.left (ReciprocityTheory.ChartRestriction.G.Semi.x3 G i))) :
+  a = b
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.cubeMap_comp_proj_three` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.cubeMap_comp_proj_three
+  {S S' : AlgebraicGeometry.Scheme} {G' : CategoryTheory.Over S'} {G : CategoryTheory.Over S}
+  [CategoryTheory.GrpObj G'] [CategoryTheory.IsCommMonObj G'] [CategoryTheory.GrpObj G]
+  [CategoryTheory.IsCommMonObj G] (m : ReciprocityTheory.ChartRestriction.G.Semi.CubeMap G' G)
+  (i : Fin 3) :
+  CategoryTheory.CategoryStruct.comp m.F3
+      (CategoryTheory.Over.Hom.left (ReciprocityTheory.ChartRestriction.G.Semi.x3 G i)) =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Over.Hom.left (ReciprocityTheory.ChartRestriction.G.Semi.x3 G' i)) m.F
+
+`ReciprocityTheory.ChartRestriction.G.Geo.Tor.sabComp` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Geo.Tor.sabComp
+  (hC : ReciprocityTheory.ChartRestriction.G.Geo.Tor.PullCubCompSt) :
+  ReciprocityTheory.ChartRestriction.G.Geo.Tor.SABCompSt
+
+--- File 7 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Out.jK` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.jK (R : Type) [CommRing R] :
+  AlgebraicGeometry.Spec (CommRingCat.of (FractionRing R)) ⟶
+    AlgebraicGeometry.Spec (CommRingCat.of R)
+As written:
+abbrev jK : Spec (CommRingCat.of (FractionRing R)) ⟶ Spec (CommRingCat.of R) :=
+  Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R)))
+
+`ReciprocityTheory.ChartRestriction.G.Out.TK` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.TK (R : Type) [CommRing R] :
+  CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of R))
+As written:
+abbrev TK : Over (Spec (CommRingCat.of R)) := Over.mk (jK R)
+
+`ReciprocityTheory.ChartRestriction.G.Out.ptK` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.ptK {R : Type} [CommRing R]
+  {B : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of R))}
+  (x :
+    CategoryTheory.MonoidalCategoryStruct.tensorUnit
+        (CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of R))) ⟶
+      B) :
+  (ReciprocityTheory.ChartRestriction.G.Out.TK R).left ⟶ B.left
+As written:
+abbrev ptK {B : Over (Spec (CommRingCat.of R))} (x : 𝟙_ (Over (Spec (CommRingCat.of R))) ⟶ B) :
+    (TK R).left ⟶ B.left :=
+  (toUnit (TK R) ≫ x).left
+
+`ReciprocityTheory.ChartRestriction.G.Out.DegPre` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.DegPre (R : Type) [CommRing R] [IsDomain R] : Type 1
+As written:
+structure DegPre (R : Type) [CommRing R] [IsDomain R] where
+  P : PolAV (Spec (CommRingCat.of R))
+  rig : LB.Gen (P.L.pull (eSec P.A))
+  rig_gen : rig.IsGen
+  cub : CubicalStr P.A ⟨P.L, rig, P.isLB, rig_gen⟩
+  sym : LB.Gen (LB.LinComb P.L (K := Fin 2) ![(ι[P.A]).left, 𝟙 P.A.left] ![1, -1])
+  sym_gen : sym.IsGen
+  sym_rig : LB.Gen.Corr P.L _ _ _ _ (LB.pullGen P.L _ _ sym (eSec P.A)) (LB.oneGen P.L)
+  X : Type
+  [addX : AddCommGroup X]
+  [freeX : Module.Free ℤ X]
+  [finX : Module.Finite ℤ X]
+  c : X → (𝟙_ (Over (Spec (CommRingCat.of R))) ⟶ P.A)
+  c_add : ∀ a b, c (a + b) = padd P.A (c a) (c b)
+  psi : ∀ χ : X, LB.Gen (LB.LinComb P.L (K := PUnit) (fun _ => ptK (c χ)) (fun _ => -1))
+  psi_gen : ∀ χ : X, (psi χ).IsGen
+
+`ReciprocityTheory.ChartRestriction.G.Out.DegPre.instAddCommGroupX` (instance)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.DegPre.instAddCommGroupX {R : Type} [CommRing R]
+  [IsDomain R] (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R) : AddCommGroup D.X
+As written:
+instance : AddCommGroup D.X := D.addX
+
+`ReciprocityTheory.ChartRestriction.G.Out.DegPre.instFreeIntX` (instance)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.DegPre.instFreeIntX {R : Type} [CommRing R] [IsDomain R]
+  (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R) : Module.Free ℤ D.X
+As written:
+instance : Module.Free ℤ D.X := D.freeX
+
+`ReciprocityTheory.ChartRestriction.G.Out.DegPre.instFiniteIntX` (instance)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.DegPre.instFiniteIntX {R : Type} [CommRing R] [IsDomain R]
+  (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R) : Module.Finite ℤ D.X
+As written:
+instance : Module.Finite ℤ D.X := D.finX
+
+`ReciprocityTheory.ChartRestriction.G.Out.DegPre.rank` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.DegPre.rank {R : Type} [CommRing R] [IsDomain R]
+  (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R) : ℕ
+As written:
+abbrev rank : ℕ := Module.finrank ℤ D.X
+
+--- File 8 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Out.GtPtF.IsNsmul` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.GtPtF.IsNsmul {R : Type} [CommRing R] [IsDomain R]
+  {D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R} {F : Type} [Field F]
+  [Algebra (FractionRing R) F] (k : ℕ) (g h : ReciprocityTheory.ChartRestriction.G.Out.GtPtF D F) :
+  Prop
+As written:
+def IsNsmul (k : ℕ) (g h : GtPtF D F) : Prop :=
+  ∃ gs : Fin (k + 1) → GtPtF D F, (gs 0).IsZero ∧
+    (∀ i : Fin k, IsAdd (gs i.castSucc) g (gs i.succ)) ∧ gs (Fin.last k) = h
+
+`ReciprocityTheory.ChartRestriction.G.Out.GtPtF.IsIota` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.GtPtF.IsIota {R : Type} [CommRing R] [IsDomain R]
+  {D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R} {F : Type} [Field F]
+  [Algebra (FractionRing R) F] (y : D.X) (g : ReciprocityTheory.ChartRestriction.G.Out.GtPtF D F) :
+  Prop
+As written:
+def IsIota (y : D.X) (g : GtPtF D F) : Prop :=
+  g.b = DegPre.cF D F y ∧ ∀ χ, LB.Gen.Corr D.P.L _ _ _ _ (g.s χ)
+    (LB.pullGen D.P.L _ _ (D.io y χ) (jFK (R := R) F))
+
+`ReciprocityTheory.ChartRestriction.G.Out.QkPt` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.QkPt {R : Type} [CommRing R] [IsDomain R]
+  (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R) (F : Type) [Field F]
+  [Algebra (FractionRing R) F] (k : ℕ) : Type
+As written:
+structure QkPt (k : ℕ) where
+  y : D.X
+  g : GtPtF D F
+  eq : ∃ h : GtPtF D F, GtPtF.IsNsmul k g h ∧ GtPtF.IsIota y h
+
+`ReciprocityTheory.ChartRestriction.G.Out.QkPt.Equiv` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.QkPt.Equiv {R : Type} [CommRing R] [IsDomain R]
+  (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R) (F : Type) [Field F]
+  [Algebra (FractionRing R) F] {k : ℕ}
+  (p p' : ReciprocityTheory.ChartRestriction.G.Out.QkPt D F k) : Prop
+As written:
+def QkPt.Equiv {k : ℕ} (p p' : QkPt D F k) : Prop :=
+  ∃ z : D.X, p'.y = p.y + k • z ∧ ∃ h : GtPtF D F, GtPtF.IsIota z h ∧ GtPtF.IsAdd p.g h p'.g
+
+--- File 9 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Out.IsPullGtF` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.IsPullGtF {R R' : Type} [CommRing R] [IsDomain R]
+  [CommRing R'] [IsDomain R'] (φ : R →+* R') {D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R}
+  {D' : ReciprocityTheory.ChartRestriction.G.Out.DegPre R'}
+  (hD : ReciprocityTheory.ChartRestriction.G.Out.IsPullDeg φ D D') (F : Type) [Field F]
+  [Algebra (FractionRing R) F] [Algebra (FractionRing R') F]
+  (g : ReciprocityTheory.ChartRestriction.G.Out.GtPtF D F)
+  (g' : ReciprocityTheory.ChartRestriction.G.Out.GtPtF D' F) : Prop
+As written:
+def IsPullGtF (φ : R →+* R') {D : DegPre R} {D' : DegPre R'} (hD : IsPullDeg φ D D')
+    (F : Type) [Field F] [Algebra (FractionRing R) F] [Algebra (FractionRing R') F]
+    (g : GtPtF D F) (g' : GtPtF D' F) : Prop :=
+  g'.b.left ≫ hD.e.hom.left ≫ pullback.fst D.P.A.hom (specOf φ) = g.b.left ∧
+  ∀ χ : D'.X, ∃ hψ : ∀ k : Fin 4,
+      DegPre.gtφ D' F g'.b χ k ≫ hD.e.hom.left ≫ pullback.fst D.P.A.hom (specOf φ) =
+        𝟙 _ ≫ DegPre.gtφ D F g.b (hD.xe χ) k,
+    LB.Gen.Maps (LB.linCombIso hD.w _ DegPre.gtε) (g'.s χ)
+      (GeneratorPullback.pullAlong D.P.L (hD.e.hom.left ≫ pullback.fst D.P.A.hom (specOf φ)) (𝟙 _) _
+        DegPre.gtε _ hψ (g.s (hD.xe χ)))
+
+`ReciprocityTheory.ChartRestriction.G.Out.OLinBaseChangeSt` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.OLinBaseChangeSt : Prop
+As written:
+def OLinBaseChangeSt : Prop :=
+  ∀ (R R' : Type) [CommRing R] [IsDomain R] [CommRing R'] [IsDomain R'] (I : Ideal R)
+    (I' : Ideal R'), AdmBase R I → AdmBase R' I' → ∀ (φ : R →+* R') (D : DegData R I)
+    (A : PolAV (Spec (CommRingCat.of (FractionRing R))))
+    (G : Over (Spec (CommRingCat.of R))) [GrpObj G] [IsCommMonObj G] (U : Unif I D A G)
+    (G' : Over (Spec (CommRingCat.of R'))) [GrpObj G'] [IsCommMonObj G']
+    (bc : G' ≅ (Over.pullback (specOf φ)).obj G), IsMonHom bc.hom →
+    ∀ (A' : PolAV (Spec (CommRingCat.of (FractionRing R')))) (D' : DegData R' I')
+    (hD : IsPullDeg φ D.toPre D'.toPre) (U' : Unif I' D' A' G'), IsPullUnif φ hD bc U U' →
+    ∀ (O : Type) [CommRing O] [StarRing O] [Module O D.toPre.X] (ιD : D.toPre.OAct O) (ιA : A.OAct O)
+      (ιG : RingAct G O), U.OLinear O ιD ιA ιG →
+    ∀ (ιG' : RingAct G' O),
+      (∀ a, (ιG'.act a) ≫ bc.hom = bc.hom ≫ (Over.pullback (specOf φ)).map (ιG.act a)) →
+    ∀ (ιA' : A'.OAct O),
+      (∀ a, (Over.pullback (jK R')).map (ιG'.act a) ≫ U'.gen.hom = U'.gen.hom ≫ ιA'.act a) →
+    ∃ (_ : Module O D'.toPre.X) (ιD' : D'.toPre.OAct O),
+      (∀ (a : O) (y : D'.toPre.X), hD.xe (a • y) = a • hD.xe y) ∧
+      (∀ a, ιD'.onB.act a ≫ hD.e.hom = hD.e.hom ≫ (Over.pullback (specOf φ)).map (ιD.onB.act a)) ∧
+      U'.OLinear O ιD' ιA' ιG' ∧
+      ∀ w0 : O, ReciprocityTheory.ChartRestriction.G.Geo.Tor.TraceFormTwistIso D.toPre ιD w0 →
+        ReciprocityTheory.ChartRestriction.G.Geo.Tor.TraceFormTwistIso D'.toPre ιD' w0
+
+`ReciprocityTheory.ChartRestriction.G.Out.QkBaseChangeSt` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.QkBaseChangeSt : Prop
+As written:
+def QkBaseChangeSt : Prop :=
+  ∀ (R R' : Type) [CommRing R] [IsDomain R] [CommRing R'] [IsDomain R'] (I : Ideal R)
+    (I' : Ideal R'), AdmBase R I → AdmBase R' I' → ∀ (φ : R →+* R') (D : DegData R I)
+    (A : PolAV (Spec (CommRingCat.of (FractionRing R))))
+    (G : Over (Spec (CommRingCat.of R))) [GrpObj G] [IsCommMonObj G] (U : Unif I D A G)
+    (G' : Over (Spec (CommRingCat.of R'))) [GrpObj G'] [IsCommMonObj G']
+    (bc : G' ≅ (Over.pullback (specOf φ)).obj G), IsMonHom bc.hom →
+    ∀ (A' : PolAV (Spec (CommRingCat.of (FractionRing R')))) (D' : DegData R' I')
+    (hD : IsPullDeg φ D.toPre D'.toPre) (U' : Unif I' D' A' G'), IsPullUnif φ hD bc U U' →
+    ∀ (F : Type) [Field F] [Algebra (FractionRing R) F] [Algebra (FractionRing R') F],
+      (∀ r : R, algebraMap (FractionRing R) F (algebraMap R (FractionRing R) r) =
+        algebraMap (FractionRing R') F (algebraMap R' (FractionRing R') (φ r))) →
+    ∀ (k : ℕ), 1 ≤ k → ∀ (p : QkPt D.toPre F k) (x : TFK (R := R) F ⟶ A.A)
+      (p' : QkPt D'.toPre F k) (x' : TFK (R := R') F ⟶ A'.A),
+      p'.y = hD.xe.symm p.y → IsPullGtF φ hD F p.g p'.g →
+      x'.left ≫ U'.gen.inv.left ≫ pullback.fst G'.hom (jK R') ≫ bc.hom.left ≫
+          pullback.fst G.hom (specOf φ) =
+        x.left ≫ U.gen.inv.left ≫ pullback.fst G.hom (jK R) →
+      QkToAkU U.toUnifPre F k p x → QkToAkU U'.toUnifPre F k p' x'
+
+`ReciprocityTheory.ChartRestriction.G.Out.PsiOnExistsSt` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.PsiOnExistsSt : Prop
+As written:
+def PsiOnExistsSt : Prop :=
+  ∀ (R : Type) [CommRing R] [IsDomain R] (I : Ideal R), AdmBase R I → ∀ D : DegData R I,
+    ∃ W : (Spec (CommRingCat.of R)).Opens, genericPoint (Spec (CommRingCat.of R)) ∈ W ∧
+      Nonempty (PsiOn D.toPre W)
+
+--- File 10 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Out.RelAmple` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.RelAmple {S : AlgebraicGeometry.Scheme}
+  (A : CategoryTheory.Over S) (L : ReciprocityTheory.ChartRestriction.G.Semi.LB A.left) : Prop
+As written:
+def RelAmple (L : LB A.left) : Prop :=
+  ∀ U : S.Opens, IsAffineOpen U →
+    ∃ N : ℕ, 1 ≤ N ∧ ∃ M : ℕ, ∃ s : Fin (M + 1) → LB.Sec (powOver A L U N),
+      (⨆ i, nonzeroLocus (s i) = ⊤) ∧
+      ∀ i, IsAffineOpen (nonzeroLocus (s i)) ∧
+        ∃ r : Fin (M + 1) → Γ((A.hom ⁻¹ᵁ U).toScheme, nonzeroLocus (s i)),
+          (∀ j k, ((A.hom ⁻¹ᵁ U).toScheme.presheaf.map (homOfLE (inf_le_right :
+              nonzeroLocus (s i) ⊓ (powOver A L U N).U k ≤ (powOver A L U N).U k)).op).hom
+                ((s j).f k) =
+            ((A.hom ⁻¹ᵁ U).toScheme.presheaf.map (homOfLE (inf_le_left :
+              nonzeroLocus (s i) ⊓ (powOver A L U N).U k ≤ nonzeroLocus (s i))).op).hom (r j) *
+            ((A.hom ⁻¹ᵁ U).toScheme.presheaf.map (homOfLE (inf_le_right :
+              nonzeroLocus (s i) ⊓ (powOver A L U N).U k ≤ (powOver A L U N).U k)).op).hom
+                ((s i).f k)) ∧
+          Function.Surjective (MvPolynomial.eval₂Hom
+            ((A.hom ∣_ U).appLE ⊤ (nonzeroLocus (s i)) le_top).hom r)
+
+`ReciprocityTheory.ChartRestriction.G.Out.translDiff` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.translDiff {S : AlgebraicGeometry.Scheme}
+  (A : CategoryTheory.Over S) [CategoryTheory.GrpObj A]
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB A.left) {T : CategoryTheory.Over S}
+  (x : T ⟶ A) :
+  ReciprocityTheory.ChartRestriction.G.Semi.LB
+    (CategoryTheory.MonoidalCategoryStruct.tensorObj T A).left
+As written:
+def translDiff (L : LB A.left) {T : Over S} (x : T ⟶ A) : LB (T ⊗ A).left :=
+  LB.LinComb L (K := Fin 2) ![(lift (fst T A ≫ x) (snd T A) ≫ μ[A]).left, (snd T A).left] ![1, -1]
+
+`ReciprocityTheory.ChartRestriction.G.Out.KTriv` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.KTriv {S : AlgebraicGeometry.Scheme}
+  (A : CategoryTheory.Over S) [CategoryTheory.GrpObj A]
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB A.left) : Prop
+As written:
+def KTriv (L : LB A.left) : Prop :=
+  ∀ (R : Type) [CommRing R] (t : Spec (CommRingCat.of R) ⟶ S) (x : Over.mk t ⟶ A),
+    (∀ p : Spec (CommRingCat.of R), ∃ V : (Spec (CommRingCat.of R)).Opens, p ∈ V ∧
+      ∃ c : LB.Gen ((translDiff A L x).pull ((fst (Over.mk t) A).left ⁻¹ᵁ V).ι), c.IsGen) →
+    x = toUnit _ ≫ η[A]
+
+`ReciprocityTheory.ChartRestriction.G.Out.PolAV` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.PolAV (S : AlgebraicGeometry.Scheme) : Type 1
+As written:
+structure PolAV (S : Scheme.{0}) where
+
+  A : Over S
+  [grp : GrpObj A]
+  isAb : IsAbelianScheme A
+
+  g : ℕ
+  smoothDim : SmoothOfRelativeDimension g A.hom
+
+  L : LB A.left
+  isLB : L.IsLB
+  rigid : Rigidified A L
+  sym : Sym A L
+  ample : RelAmple A L
+  ktriv : KTriv A L
+
+--- File 11 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Out.RingAct` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.RingAct {S : AlgebraicGeometry.Scheme}
+  (A : CategoryTheory.Over S) [CategoryTheory.GrpObj A] (O : Type) [Ring O] : Type
+As written:
+structure RingAct (O : Type) [Ring O] where
+
+  act : O → (A ⟶ A)
+  hom : ∀ a, IsMonHom (act a)
+  map_one : act 1 = 𝟙 A
+  map_mul : ∀ a b, act (a * b) = act b ≫ act a
+  map_add : ∀ a b, act (a + b) = padd A (act a) (act b)
+
+`ReciprocityTheory.ChartRestriction.G.Out.rosatiφ` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.rosatiφ {S : AlgebraicGeometry.Scheme}
+  (A : CategoryTheory.Over S) [CategoryTheory.GrpObj A] (f g : A ⟶ A) :
+  Fin 6 → ((CategoryTheory.MonoidalCategoryStruct.tensorObj A A).left ⟶ A.left)
+As written:
+def rosatiφ (f g : A ⟶ A) : Fin 6 → ((A ⊗ A).left ⟶ A.left) :=
+  ![(padd A (fst A A ≫ f) (snd A A)).left, (fst A A ≫ f).left, (snd A A).left,
+    (padd A (fst A A) (snd A A ≫ g)).left, (fst A A).left, (snd A A ≫ g).left]
+
+`ReciprocityTheory.ChartRestriction.G.Out.rosatiε` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.rosatiε : Fin 6 → ℤ
+As written:
+def rosatiε : Fin 6 → ℤ := ![1, -1, -1, -1, 1, 1]
+
+`ReciprocityTheory.ChartRestriction.G.Out.RosatiAdj` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.RosatiAdj {S : AlgebraicGeometry.Scheme}
+  (A : CategoryTheory.Over S) [CategoryTheory.GrpObj A]
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB A.left) (f g : A ⟶ A) : Prop
+As written:
+def RosatiAdj (L : LB A.left) (f g : A ⟶ A) : Prop :=
+  ∀ s : S, ∃ U : S.Opens, s ∈ U ∧
+    ∃ t : LB.Gen (LB.LinComb L (K := Fin 6)
+        (fun i => ((A ⊗ A).hom ⁻¹ᵁ U).ι ≫ rosatiφ A f g i) rosatiε), t.IsGen
+
+`ReciprocityTheory.ChartRestriction.G.Out.zero2` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.zero2 {S : AlgebraicGeometry.Scheme}
+  (A : CategoryTheory.Over S) [CategoryTheory.GrpObj A] :
+  (CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over S)).left ⟶
+    (CategoryTheory.MonoidalCategoryStruct.tensorObj A A).left
+As written:
+abbrev zero2 : (𝟙_ (Over S)).left ⟶ (A ⊗ A).left := (lift η[A] η[A]).left
+
+`ReciprocityTheory.ChartRestriction.G.Out.PolAV.OAct` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.PolAV.OAct (O : Type) [Ring O] [StarRing O]
+  {S : AlgebraicGeometry.Scheme} (P : ReciprocityTheory.ChartRestriction.G.Out.PolAV S) : Type
+As written:
+structure PolAV.OAct (O : Type) [Ring O] [StarRing O] {S : Scheme.{0}} (P : PolAV S)
+    extends RingAct P.A O where
+  rosati : ∀ a : O, RosatiAdj P.A P.L (act a) (act (star a))
+
+`ReciprocityTheory.ChartRestriction.G.Out.DegPre.pt2` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.DegPre.pt2 {R : Type} [CommRing R] [IsDomain R]
+  (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R) (y y' : D.X) :
+  (ReciprocityTheory.ChartRestriction.G.Out.TK R).left ⟶
+    (CategoryTheory.MonoidalCategoryStruct.tensorObj D.P.A D.P.A).left
+As written:
+def pt2 (D : DegPre R) (y y' : D.X) : (TK R).left ⟶ (D.P.A ⊗ D.P.A).left :=
+  (lift (toUnit (TK R) ≫ D.c y) (toUnit (TK R) ≫ D.c y')).left
+
+`ReciprocityTheory.ChartRestriction.G.Out.DegPre.TauBal` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.DegPre.TauBal {R : Type} [CommRing R] [IsDomain R]
+  (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R) (f g : D.P.A ⟶ D.P.A) (a a' : D.X → D.X) :
+  Prop
+As written:
+def TauBal (D : DegPre R) (f g : D.P.A ⟶ D.P.A) (a a' : D.X → D.X) : Prop :=
+  ∀ (u : LB.Gen (LB.LinComb D.P.L (rosatiφ D.P.A f g) rosatiε)), u.IsGen →
+    LB.Gen.Corr D.P.L _ _ _ _ (LB.pullGen D.P.L _ _ u (zero2 D.P.A)) (LB.oneGen D.P.L) →
+    ∀ y y' : D.X, LB.Gen.Corr D.P.L _ _ _ _
+      (LB.mulGen D.P.L _ _ _ _ (D.tau (a y) y') (LB.pullGen D.P.L _ _ u (D.pt2 y y')))
+      (D.tau y (a' y'))
+
+--- File 12 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Out.specOf` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.specOf {R R' : Type} [CommRing R] [CommRing R']
+  (φ : R →+* R') :
+  AlgebraicGeometry.Spec (CommRingCat.of R') ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)
+As written:
+abbrev specOf (φ : R →+* R') : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R) :=
+  Spec.map (CommRingCat.ofHom φ)
+
+`ReciprocityTheory.ChartRestriction.G.Out.IsPullDeg` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.IsPullDeg {R R' : Type} [CommRing R] [IsDomain R]
+  [CommRing R'] [IsDomain R'] (φ : R →+* R') (D : ReciprocityTheory.ChartRestriction.G.Out.DegPre R)
+  (D' : ReciprocityTheory.ChartRestriction.G.Out.DegPre R') : Type
+As written:
+structure IsPullDeg (φ : R →+* R') (D : DegPre R) (D' : DegPre R') where
+  e : D'.P.A ≅ (Over.pullback (specOf φ)).obj D.P.A
+  e_hom : IsMonHom e.hom
+  w : LB.Iso D'.P.L (D.P.L.pull (e.hom.left ≫ pullback.fst D.P.A.hom (specOf φ)))
+  w_gen : w.IsGen
+  he : eSec D'.P.A ≫ e.hom.left ≫ pullback.fst D.P.A.hom (specOf φ) = specOf φ ≫ eSec D.P.A
+  w_rig : LB.Gen.Maps (LB.linCombIso w (K := PUnit) (fun _ => eSec D'.P.A) (fun _ => 1)) D'.rig
+    (rigPullOf (e.hom.left ≫ pullback.fst D.P.A.hom (specOf φ)) (specOf φ) he D.P.L D.rig)
+  xe : D'.X ≃+ D.X
+  c_pr : ∀ x : D'.X, (D'.c x).left ≫ e.hom.left ≫ pullback.fst D.P.A.hom (specOf φ) =
+    specOf φ ≫ (D.c (xe x)).left
+  W : (Spec (CommRingCat.of R)).Opens
+  psiW : PsiOn D W
+  g : (TK R').left ⟶ (TW W).left
+  g_comm : g ≫ W.ι = jK R' ≫ specOf φ
+  psi_pr : ∀ x : D'.X, ∃ b : LB.Gen (LB.LinComb D.P.L (K := PUnit)
+      (fun _ => D'.xK x ≫ e.hom.left ≫ pullback.fst D.P.A.hom (specOf φ)) (fun _ => -1)),
+    GeneratorPullback.MapsAt D.P.L D'.P.L (J := PUnit)
+      (fun _ => e.hom.left ≫ pullback.fst D.P.A.hom (specOf φ)) w (D'.xK x) (-1) (D'.psi x) b ∧
+    LB.Gen.Corr D.P.L _ _ _ _ b (LB.pullGen D.P.L _ _ (psiW.psi (xe x)) g)
+
+`ReciprocityTheory.ChartRestriction.G.Out.IsPullUnif` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.IsPullUnif {R R' : Type} [CommRing R] [IsDomain R]
+  [CommRing R'] [IsDomain R'] {I : Ideal R} {I' : Ideal R'} (φ : R →+* R')
+  {D : ReciprocityTheory.ChartRestriction.G.Out.DegData R I}
+  {D' : ReciprocityTheory.ChartRestriction.G.Out.DegData R' I'}
+  (hD : ReciprocityTheory.ChartRestriction.G.Out.IsPullDeg φ D.toPre D'.toPre)
+  {A :
+    ReciprocityTheory.ChartRestriction.G.Out.PolAV
+      (AlgebraicGeometry.Spec (CommRingCat.of (FractionRing R)))}
+  {A' :
+    ReciprocityTheory.ChartRestriction.G.Out.PolAV
+      (AlgebraicGeometry.Spec (CommRingCat.of (FractionRing R')))}
+  {G : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of R))} [CategoryTheory.GrpObj G]
+  [CategoryTheory.IsCommMonObj G]
+  {G' : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of R'))} [CategoryTheory.GrpObj G']
+  [CategoryTheory.IsCommMonObj G']
+  (bc :
+    G' ≅ (CategoryTheory.Over.pullback (ReciprocityTheory.ChartRestriction.G.Out.specOf φ)).obj G)
+  (U : ReciprocityTheory.ChartRestriction.G.Out.Unif I D A G)
+  (U' : ReciprocityTheory.ChartRestriction.G.Out.Unif I' D' A' G') : Prop
+As written:
+structure IsPullUnif {I : Ideal R} {I' : Ideal R'} (φ : R →+* R') {D : DegData R I}
+    {D' : DegData R' I'} (hD : IsPullDeg φ D.toPre D'.toPre)
+    {A : PolAV (Spec (CommRingCat.of (FractionRing R)))}
+    {A' : PolAV (Spec (CommRingCat.of (FractionRing R')))}
+    {G : Over (Spec (CommRingCat.of R))} [GrpObj G] [IsCommMonObj G]
+    {G' : Over (Spec (CommRingCat.of R'))} [GrpObj G'] [IsCommMonObj G']
+    (bc : G' ≅ (Over.pullback (specOf φ)).obj G)
+    (U : Unif I D A G) (U' : Unif I' D' A' G') : Prop where
+  lg : ∃ wL : LB.Iso U'.LG.L (U.LG.L.pull (bc.hom.left ≫ pullback.fst G.hom (specOf φ))),
+    wL.IsGen ∧
+    ∃ he : eSec G' ≫ bc.hom.left ≫ pullback.fst G.hom (specOf φ) = specOf φ ≫ eSec G,
+      LB.Gen.Maps (LB.linCombIso wL (K := PUnit) (fun _ => eSec G') (fun _ => 1)) U'.LG.rig
+        (rigPullOf (bc.hom.left ≫ pullback.fst G.hom (specOf φ)) (specOf φ) he U.LG.L U.LG.rig) ∧
+    ∀ e : ℕ, ∃ h : (thickObj R' I' e G').left ⟶ (thickObj R I e G).left,
+      h ≫ (fstG I e G).left =
+        (fstG I' e G').left ≫ bc.hom.left ≫ pullback.fst G.hom (specOf φ) ∧
+      (U'.gt e).pG.left ≫ hD.e.hom.left ≫ pullback.fst D.toPre.P.A.hom (specOf φ) =
+        h ≫ (U.gt e).pG.left ∧
+      (∀ x : D'.toPre.X, ∃ hψ : ∀ k : Fin 4,
+          D'.toPre.Oφ ((U'.gt e).pG) x k ≫ hD.e.hom.left ≫ pullback.fst D.toPre.P.A.hom (specOf φ) =
+            h ≫ D.toPre.Oφ ((U.gt e).pG) (hD.xe x) k,
+        LB.Gen.Maps (LB.linCombIso hD.w _ Oinvε) ((U'.gt e).t x)
+          (GeneratorPullback.pullAlong D.toPre.P.L (hD.e.hom.left ≫ pullback.fst D.toPre.P.A.hom (specOf φ)) h _
+            Oinvε _ hψ ((U.gt e).t (hD.xe x)))) ∧
+      ∀ (jM : PUnit → D.toPre.P.L.ι) (jM' : D'.toPre.P.L.ι) (jL' : U'.LG.L.ι)
+        (jL : PUnit → U.LG.L.ι),
+        res (X := (thickObj R' I' e G').left) (inf_le_left.trans (inf_le_left.trans inf_le_left) :
+            (U'.gt e).pG.left ⁻¹ᵁ (LB.div (D.toPre.P.L.pull (hD.e.hom.left ≫
+                pullback.fst D.toPre.P.A.hom (specOf φ))) D'.toPre.P.L).U (jM, jM') ⊓
+              (LB.div (D'.toPre.P.L.pull (U'.gt e).pG.left) (U'.LG.L.pull (fstG I' e G').left)).U
+                (fun _ => jM', fun _ => jL') ⊓
+              h ⁻¹ᵁ (LB.div (D.toPre.P.L.pull (U.gt e).pG.left) (U.LG.L.pull (fstG I e G).left)).U
+                (jM, jL) ⊓
+              (fstG I' e G').left ⁻¹ᵁ (LB.div (U.LG.L.pull (bc.hom.left ≫
+                pullback.fst G.hom (specOf φ))) U'.LG.L).U (jL, jL') ≤
+            (U'.gt e).pG.left ⁻¹ᵁ (LB.div (D.toPre.P.L.pull (hD.e.hom.left ≫
+                pullback.fst D.toPre.P.A.hom (specOf φ))) D'.toPre.P.L).U (jM, jM'))
+          (pullU (U'.gt e).pG.left _ (hD.w.s (jM, jM'))) *
+        res (X := (thickObj R' I' e G').left) (inf_le_left.trans (inf_le_left.trans inf_le_right))
+          ((U'.w e).s (fun _ => jM', fun _ => jL')) =
+        res (X := (thickObj R' I' e G').left) (inf_le_left.trans inf_le_right)
+          (pullU h _ ((U.w e).s (jM, jL))) *
+        res (X := (thickObj R' I' e G').left) inf_le_right
+          (pullU (fstG I' e G').left _ (wL.s (jL, jL')))
+
+`ReciprocityTheory.ChartRestriction.G.Out.UnifBaseChangeSt` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Out.UnifBaseChangeSt : Prop
+As written:
+def UnifBaseChangeSt : Prop :=
+  ∀ (R R' : Type) [CommRing R] [IsDomain R] [CommRing R'] [IsDomain R'] (I : Ideal R)
+    (I' : Ideal R'), AdmBase R I → AdmBase R' I' → ∀ φ : R →+* R', I.map φ ≤ I' →
+    ∀ (D : DegData R I) (A : PolAV (Spec (CommRingCat.of (FractionRing R))))
+      (G : Over (Spec (CommRingCat.of R))) [GrpObj G] [IsCommMonObj G], IsSemiAbelian G →
+    ∀ (U : Unif I D A G) (W : (Spec (CommRingCat.of R)).Opens), Nonempty (PsiOn D.toPre W) →
+      (specOf φ).base (genericPoint (Spec (CommRingCat.of R'))) ∈ W →
+    ∀ (G' : Over (Spec (CommRingCat.of R'))) [GrpObj G'] [IsCommMonObj G']
+      (bc : G' ≅ (Over.pullback (specOf φ)).obj G), IsMonHom bc.hom →
+    ∀ A' : PolAV (Spec (CommRingCat.of (FractionRing R'))), A'.g = A.g →
+    ∀ eA : (Over.pullback (jK R')).obj G' ≅ A'.A, IsMonHom eA.hom →
+      (∃ wA : LB.Iso (A'.L.pull eA.hom.left)
+          (U.LG.L.pull (pullback.fst G'.hom (jK R') ≫ bc.hom.left ≫ pullback.fst G.hom (specOf φ))),
+          wA.IsGen) →
+    ∀ (L' : RigLB G') (wL : LB.Iso L'.L (U.LG.L.pull (bc.hom.left ≫ pullback.fst G.hom (specOf φ))))
+      (he : eSec G' ≫ bc.hom.left ≫ pullback.fst G.hom (specOf φ) = specOf φ ≫ eSec G),
+      wL.IsGen →
+      LB.Gen.Maps (LB.linCombIso wL (K := PUnit) (fun _ => eSec G') (fun _ => 1)) L'.rig
+        (rigPullOf (bc.hom.left ≫ pullback.fst G.hom (specOf φ)) (specOf φ) he U.LG.L U.LG.rig) →
+    ∃ (D' : DegData R' I') (hD : IsPullDeg φ D.toPre D'.toPre) (U' : Unif I' D' A' G'),
+      U'.LG = L' ∧ U'.gen = eA ∧ IsPullUnif φ hD bc U U'
+
+--- File 13 of 13 ---
+
+`ReciprocityTheory.ChartRestriction.G.Semi.res` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.res.{u} {X : AlgebraicGeometry.Scheme} {U V : X.Opens}
+  (h : V ≤ U) : (↑(X.presheaf.obj (Opposite.op U)))ˣ →* (↑(X.presheaf.obj (Opposite.op V)))ˣ
+As written:
+def res {X : Scheme.{u}} {U V : X.Opens} (h : V ≤ U) : Γ(X, U)ˣ →* Γ(X, V)ˣ :=
+  Units.map (X.presheaf.map (homOfLE h).op).hom
+
+`ReciprocityTheory.ChartRestriction.G.Semi.pullU` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.pullU.{u} {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X)
+  (U : X.Opens) :
+  (↑(X.presheaf.obj (Opposite.op U)))ˣ →*
+    (↑(Y.presheaf.obj (Opposite.op ((TopologicalSpace.Opens.map f.base).obj U))))ˣ
+As written:
+def pullU {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) : Γ(X, U)ˣ →* Γ(Y, f ⁻¹ᵁ U)ˣ :=
+  Units.map (f.app U).hom
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.{u} (X : AlgebraicGeometry.Scheme) : Type (u + 1)
+As written:
+structure LB (X : Scheme.{u}) where
+  ι : Type u
+  U : ι → X.Opens
+  g : ∀ i j, Γ(X, U i ⊓ U j)ˣ
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.IsLB` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.IsLB.{u} {X : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) : Prop
+As written:
+structure LB.IsLB {X : Scheme.{u}} (L : LB X) : Prop where
+  cover : ⨆ i, L.U i = ⊤
+  g_self : ∀ i, res (le_inf le_rfl le_rfl : L.U i ≤ L.U i ⊓ L.U i) (L.g i i) = 1
+  cocycle : ∀ i j k,
+    res (inf_le_left : L.U i ⊓ L.U j ⊓ L.U k ≤ L.U i ⊓ L.U j) (L.g i j) *
+    res (le_inf (inf_le_left.trans inf_le_right) inf_le_right :
+      L.U i ⊓ L.U j ⊓ L.U k ≤ L.U j ⊓ L.U k) (L.g j k) =
+    res (le_inf (inf_le_left.trans inf_le_left) inf_le_right :
+      L.U i ⊓ L.U j ⊓ L.U k ≤ L.U i ⊓ L.U k) (L.g i k)
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.Gen` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.Gen.{u} {X : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) : Type u
+As written:
+structure Gen (L : LB X) where
+  s : ∀ i, Γ(X, L.U i)ˣ
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.Gen.IsGen` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.Gen.IsGen.{u} {X : AlgebraicGeometry.Scheme}
+  {L : ReciprocityTheory.ChartRestriction.G.Semi.LB X} (t : L.Gen) : Prop
+As written:
+def Gen.IsGen {L : LB X} (t : Gen L) : Prop :=
+  ∀ i j, res (inf_le_left : L.U i ⊓ L.U j ≤ L.U i) (t.s i) =
+    L.g i j * res (inf_le_right : L.U i ⊓ L.U j ≤ L.U j) (t.s j)
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.Sec` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.Sec.{u} {X : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) : Type u
+As written:
+structure Sec (L : LB X) where
+  f : ∀ i, Γ(X, L.U i)
+  compat : ∀ i j, (X.presheaf.map (homOfLE (inf_le_left : L.U i ⊓ L.U j ≤ L.U i)).op).hom (f i) =
+    (L.g i j : Γ(X, L.U i ⊓ L.U j)) *
+      (X.presheaf.map (homOfLE (inf_le_right : L.U i ⊓ L.U j ≤ L.U j)).op).hom (f j)
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.div` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.div.{u} {X : AlgebraicGeometry.Scheme}
+  (M L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) :
+  ReciprocityTheory.ChartRestriction.G.Semi.LB X
+As written:
+def div (M L : LB X) : LB X where
+  ι := M.ι × L.ι
+  U := fun p => M.U p.1 ⊓ L.U p.2
+  g := fun p q =>
+    res (le_inf (inf_le_left.trans inf_le_left) (inf_le_right.trans inf_le_left) :
+      M.U p.1 ⊓ L.U p.2 ⊓ (M.U q.1 ⊓ L.U q.2) ≤ M.U p.1 ⊓ M.U q.1) (M.g p.1 q.1) *
+    (res (le_inf (inf_le_left.trans inf_le_right) (inf_le_right.trans inf_le_right) :
+      M.U p.1 ⊓ L.U p.2 ⊓ (M.U q.1 ⊓ L.U q.2) ≤ L.U p.2 ⊓ L.U q.2) (L.g p.2 q.2))⁻¹
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.Iso` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.Iso.{u} {X : AlgebraicGeometry.Scheme}
+  (L M : ReciprocityTheory.ChartRestriction.G.Semi.LB X) : Type u
+As written:
+abbrev Iso (L M : LB X) := Gen (div M L)
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.wchart` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.wchart.{u} {X Y : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) {K : Type u} [Fintype K] (φ : K → (Y ⟶ X))
+  (j : K → L.ι) : Y.Opens
+As written:
+def wchart (L : LB X) {K : Type u} [Fintype K] (φ : K → (Y ⟶ X)) (j : K → L.ι) : Y.Opens :=
+  ⟨⋂ k, (φ k).base ⁻¹' (L.U (j k) : Set X),
+    isOpen_iInter_of_finite fun k => (L.U (j k)).isOpen.preimage (φ k).base.hom.continuous⟩
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.wchart_le` (theorem)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.wchart_le.{u} {X Y : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) {K : Type u} [Fintype K] (φ : K → (Y ⟶ X))
+  (j : K → L.ι) (k : K) : L.wchart φ j ≤ (TopologicalSpace.Opens.map (φ k).base).obj (L.U (j k))
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.LinComb` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.LinComb.{u} {X Y : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) {K : Type u} [Fintype K] (φ : K → (Y ⟶ X))
+  (ε : K → ℤ) : ReciprocityTheory.ChartRestriction.G.Semi.LB Y
+As written:
+def LinComb (L : LB X) {K : Type u} [Fintype K] (φ : K → (Y ⟶ X)) (ε : K → ℤ) : LB Y where
+  ι := K → L.ι
+  U := wchart L φ
+  g := fun j j' => ∏ k, (res (le_inf (inf_le_left.trans (wchart_le L φ j k))
+      (inf_le_right.trans (wchart_le L φ j' k)) :
+        wchart L φ j ⊓ wchart L φ j' ≤ φ k ⁻¹ᵁ (L.U (j k) ⊓ L.U (j' k)))
+      (pullU (φ k) _ (L.g (j k) (j' k)))) ^ (ε k)
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.pull` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.pull.{u} {X Y : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) (f : Y ⟶ X) :
+  ReciprocityTheory.ChartRestriction.G.Semi.LB Y
+As written:
+abbrev pull (L : LB X) (f : Y ⟶ X) : LB Y := LinComb L (K := PUnit) (fun _ => f) (fun _ => 1)
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.pullGen` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.pullGen.{u} {X Y Z : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) {K : Type u} [Fintype K] (φ : K → (Y ⟶ X))
+  (ε : K → ℤ) (c : (L.LinComb φ ε).Gen) (h : Z ⟶ Y) :
+  (L.LinComb (fun k => CategoryTheory.CategoryStruct.comp h (φ k)) ε).Gen
+As written:
+def pullGen (φ : K → (Y ⟶ X)) (ε : K → ℤ) (c : Gen (LinComb L φ ε)) (h : Z ⟶ Y) :
+    Gen (LinComb L (fun k => h ≫ φ k) ε) where
+  s := fun j => res ((fun _ hy => Set.mem_iInter.2 fun k => Set.mem_iInter.1 hy k) :
+    wchart L (fun k => h ≫ φ k) j ≤ h ⁻¹ᵁ wchart L φ j)
+    (pullU h _ (c.s j))
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.mulGen` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.mulGen.{u} {X Y : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) {K K' : Type u} [Fintype K] [Fintype K']
+  (φ : K → (Y ⟶ X)) (ε : K → ℤ) (φ' : K' → (Y ⟶ X)) (ε' : K' → ℤ) (t : (L.LinComb φ ε).Gen)
+  (t' : (L.LinComb φ' ε').Gen) : (L.LinComb (Sum.elim φ φ') (Sum.elim ε ε')).Gen
+As written:
+def mulGen (φ : K → (Y ⟶ X)) (ε : K → ℤ) (φ' : K' → (Y ⟶ X)) (ε' : K' → ℤ)
+    (t : Gen (LinComb L φ ε)) (t' : Gen (LinComb L φ' ε')) :
+    Gen (LinComb L (K := K ⊕ K') (Sum.elim φ φ') (Sum.elim ε ε')) where
+  s := fun j => res ((fun _ hy => Set.mem_iInter.2 fun k => Set.mem_iInter.1 hy (Sum.inl k)) :
+      wchart L (Sum.elim φ φ') j ≤ wchart L φ (j ∘ Sum.inl)) (t.s _) *
+    res ((fun _ hy => Set.mem_iInter.2 fun k => Set.mem_iInter.1 hy (Sum.inr k)) :
+      wchart L (Sum.elim φ φ') j ≤ wchart L φ' (j ∘ Sum.inr)) (t'.s _)
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.invGen` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.invGen.{u} {X Y : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) {K : Type u} [Fintype K] (φ : K → (Y ⟶ X))
+  (ε : K → ℤ) (t : (L.LinComb φ ε).Gen) : (L.LinComb φ fun k => -ε k).Gen
+As written:
+def invGen (φ : K → (Y ⟶ X)) (ε : K → ℤ) (t : Gen (LinComb L φ ε)) :
+    Gen (LinComb L φ (fun k => - ε k)) where
+  s := fun j => (t.s j)⁻¹
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.Coh` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.Coh.{u} {X Y : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) {K : Type u} (φ : K → (Y ⟶ X))
+  (j : K → L.ι) : Prop
+As written:
+def Coh (φ : K → (Y ⟶ X)) (j : K → L.ι) : Prop :=
+  ∀ k₁ k₂, φ k₁ = φ k₂ → j k₁ = j k₂
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.SameSum` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.SameSum.{u} {X Y : AlgebraicGeometry.Scheme}
+  {K K' : Type u} [Fintype K] [Fintype K'] (φ : K → (Y ⟶ X)) (ε : K → ℤ) (φ' : K' → (Y ⟶ X))
+  (ε' : K' → ℤ) : Prop
+As written:
+def SameSum (φ : K → (Y ⟶ X)) (ε : K → ℤ) (φ' : K' → (Y ⟶ X)) (ε' : K' → ℤ) : Prop :=
+  ∀ ψ : Y ⟶ X, (∑ k, if φ k = ψ then ε k else 0) = ∑ k', if φ' k' = ψ then ε' k' else 0
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.Gen.Corr` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.Gen.Corr.{u} {X Y : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) {K K' : Type u} [Fintype K] [Fintype K']
+  (φ : K → (Y ⟶ X)) (ε : K → ℤ) (φ' : K' → (Y ⟶ X)) (ε' : K' → ℤ) (t : (L.LinComb φ ε).Gen)
+  (t' : (L.LinComb φ' ε').Gen) : Prop
+As written:
+def Gen.Corr (φ : K → (Y ⟶ X)) (ε : K → ℤ) (φ' : K' → (Y ⟶ X)) (ε' : K' → ℤ)
+    (t : Gen (LinComb L φ ε)) (t' : Gen (LinComb L φ' ε')) : Prop :=
+  ∀ (j : K → L.ι) (j' : K' → L.ι), Coh L φ j → Coh L φ' j' →
+    (∀ k k', φ k = φ' k' → j k = j' k') →
+    res (inf_le_left : wchart L φ j ⊓ wchart L φ' j' ≤ wchart L φ j) (t.s j) =
+    res (inf_le_right : wchart L φ j ⊓ wchart L φ' j' ≤ wchart L φ' j') (t'.s j')
+
+`ReciprocityTheory.ChartRestriction.G.Semi.LB.oneGen` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.LB.oneGen.{u} {X Y : AlgebraicGeometry.Scheme}
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB X) : (L.LinComb PEmpty.elim PEmpty.elim).Gen
+As written:
+def oneGen : Gen (LinComb L (Y := Y) (K := PEmpty) PEmpty.elim PEmpty.elim) where
+  s := fun _ => 1
+
+`ReciprocityTheory.ChartRestriction.G.Semi.padd` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.padd.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] {T : CategoryTheory.Over S} (a b : T ⟶ G) :
+  T ⟶ G
+As written:
+def padd {T : Over S} (a b : T ⟶ G) : T ⟶ G := lift a b ≫ μ[G]
+
+`ReciprocityTheory.ChartRestriction.G.Semi.pzero` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.pzero.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] (T : CategoryTheory.Over S) : T ⟶ G
+As written:
+def pzero (T : Over S) : T ⟶ G := toUnit T ≫ η[G]
+
+`ReciprocityTheory.ChartRestriction.G.Semi.psum` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.psum.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] {T : CategoryTheory.Over S} {n : ℕ}
+  (x : Fin n → (T ⟶ G)) (I : Finset (Fin n)) : T ⟶ G
+As written:
+def psum {T : Over S} {n : ℕ} (x : Fin n → (T ⟶ G)) (I : Finset (Fin n)) : T ⟶ G :=
+  ((List.finRange n).filter (· ∈ I)).foldr (fun k acc => padd G (x k) acc) (pzero G T)
+
+`ReciprocityTheory.ChartRestriction.G.Semi.G2` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.G2.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) : CategoryTheory.Over S
+As written:
+abbrev G2 : Over S := G ⊗ G
+
+`ReciprocityTheory.ChartRestriction.G.Semi.G3` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.G3.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) : CategoryTheory.Over S
+As written:
+abbrev G3 : Over S := G ⊗ G ⊗ G
+
+`ReciprocityTheory.ChartRestriction.G.Semi.G4` (abbrev)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.G4.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) : CategoryTheory.Over S
+As written:
+abbrev G4 : Over S := G ⊗ G ⊗ G ⊗ G
+
+`ReciprocityTheory.ChartRestriction.G.Semi.x2` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.x2.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) : Fin 2 → (ReciprocityTheory.ChartRestriction.G.Semi.G2 G ⟶ G)
+As written:
+def x2 : Fin 2 → (G2 G ⟶ G) := ![fst G G, snd G G]
+
+`ReciprocityTheory.ChartRestriction.G.Semi.x3` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.x3.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) : Fin 3 → (ReciprocityTheory.ChartRestriction.G.Semi.G3 G ⟶ G)
+As written:
+def x3 : Fin 3 → (G3 G ⟶ G) := ![fst _ _, snd _ _ ≫ fst _ _, snd _ _ ≫ snd _ _]
+
+`ReciprocityTheory.ChartRestriction.G.Semi.x4` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.x4.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) : Fin 4 → (ReciprocityTheory.ChartRestriction.G.Semi.G4 G ⟶ G)
+As written:
+def x4 : Fin 4 → (G4 G ⟶ G) :=
+  ![fst _ _, snd _ _ ≫ fst _ _, snd _ _ ≫ snd _ _ ≫ fst _ _, snd _ _ ≫ snd _ _ ≫ snd _ _]
+
+`ReciprocityTheory.ChartRestriction.G.Semi.eSec` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.eSec.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] :
+  (CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over S)).left ⟶ G.left
+As written:
+def eSec : (𝟙_ (Over S)).left ⟶ G.left := η[G].left
+
+`ReciprocityTheory.ChartRestriction.G.Semi.RigLB` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.RigLB.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] : Type (u + 1)
+As written:
+structure RigLB where
+  L : LB G.left
+  rig : LB.Gen (L.pull (eSec G))
+  isLB : L.IsLB
+  rigGen : rig.IsGen
+
+`ReciprocityTheory.ChartRestriction.G.Semi.cubeLB` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.cubeLB.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] {T : CategoryTheory.Over S} {n : ℕ}
+  (x : Fin n → (T ⟶ G)) (L : ReciprocityTheory.ChartRestriction.G.Semi.LB G.left) :
+  ReciprocityTheory.ChartRestriction.G.Semi.LB T.left
+As written:
+def cubeLB {T : Over S} {n : ℕ} (x : Fin n → (T ⟶ G)) (L : LB G.left) : LB T.left :=
+  LB.LinComb L (K := ULift.{u} (Finset (Fin n))) (fun I => (psum G x I.down).left)
+    (fun I => (-1) ^ (n - I.down.card))
+
+`ReciprocityTheory.ChartRestriction.G.Semi.abelian₂` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.abelian₂.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G]
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB G.left) :
+  ReciprocityTheory.ChartRestriction.G.Semi.LB (ReciprocityTheory.ChartRestriction.G.Semi.G2 G).left
+As written:
+def abelian₂ (L : LB G.left) : LB (G2 G).left := cubeLB G (x2 G) L
+
+`ReciprocityTheory.ChartRestriction.G.Semi.Theta` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.Theta.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G]
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.LB G.left) :
+  ReciprocityTheory.ChartRestriction.G.Semi.LB (ReciprocityTheory.ChartRestriction.G.Semi.G3 G).left
+As written:
+def Theta (L : LB G.left) : LB (G3 G).left := cubeLB G (x3 G) L
+
+`ReciprocityTheory.ChartRestriction.G.Semi.thK` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.thK.{u} : Type u
+As written:
+def thK := ULift.{u} (Finset (Fin 3))
+
+`ReciprocityTheory.ChartRestriction.G.Semi.instFintypeThK` (instance)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.instFintypeThK.{u_1} :
+  Fintype ReciprocityTheory.ChartRestriction.G.Semi.thK
+As written:
+instance : Fintype (thK) := inferInstanceAs (Fintype (ULift (Finset (Fin 3))))
+
+`ReciprocityTheory.ChartRestriction.G.Semi.thφ` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.thφ.{u, u_1} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] {T : CategoryTheory.Over S}
+  (x : Fin 3 → (T ⟶ G)) : ReciprocityTheory.ChartRestriction.G.Semi.thK → (T.left ⟶ G.left)
+As written:
+def thφ {T : Over S} (x : Fin 3 → (T ⟶ G)) : thK → (T.left ⟶ G.left) := fun I => (psum G x I.down).left
+
+`ReciprocityTheory.ChartRestriction.G.Semi.thε` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.thε.{u_1} :
+  ReciprocityTheory.ChartRestriction.G.Semi.thK → ℤ
+As written:
+def thε : thK → ℤ := fun I => (-1) ^ (3 - I.down.card)
+
+`ReciprocityTheory.ChartRestriction.G.Semi.faceMap` (def)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.faceMap.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G] (i : Fin 3) :
+  ReciprocityTheory.ChartRestriction.G.Semi.G2 G ⟶ ReciprocityTheory.ChartRestriction.G.Semi.G3 G
+As written:
+def faceMap (i : Fin 3) : G2 G ⟶ G3 G :=
+  ![lift (pzero G _) (lift (x2 G 0) (x2 G 1)), lift (x2 G 0) (lift (pzero G _) (x2 G 1)),
+    lift (x2 G 0) (lift (x2 G 1) (pzero G _))] i
+
+`ReciprocityTheory.ChartRestriction.G.Semi.CubicalStr` (structure)
+Signature:
+ReciprocityTheory.ChartRestriction.G.Semi.CubicalStr.{u} {S : AlgebraicGeometry.Scheme}
+  (G : CategoryTheory.Over S) [CategoryTheory.GrpObj G]
+  (L : ReciprocityTheory.ChartRestriction.G.Semi.RigLB G) : Type u
+As written:
+structure CubicalStr (L : RigLB G) where
+  t : LB.Gen (Theta G L.L)
+  isGen : t.IsGen
+  face : ∀ i : Fin 3,
+    LB.Gen.Corr L.L _ _ (Y := (G2 G).left) _ _
+      (LB.pullGen L.L (thφ G (x3 G)) thε t (faceMap G i).left)
+      (LB.oneGen L.L)
+  cubeSymmetric_swap_first : LB.Gen.Corr L.L _ _ _ _ t
+    (LB.pullGen L.L (thφ G (x3 G)) thε t (lift (x3 G 1) (lift (x3 G 0) (x3 G 2))).left)
+  cubeSymmetric_swap_last : LB.Gen.Corr L.L _ _ _ _ t
+    (LB.pullGen L.L (thφ G (x3 G)) thε t (lift (x3 G 0) (lift (x3 G 2) (x3 G 1))).left)
+  cocycle : LB.Gen.Corr L.L _ _ _ _
+    (LB.mulGen L.L _ _ _ _
+      (LB.pullGen L.L (thφ G (x3 G)) thε t
+        (lift (padd G (x4 G 0) (x4 G 1)) (lift (x4 G 2) (x4 G 3))).left)
+      (LB.pullGen L.L (thφ G (x3 G)) thε t (lift (x4 G 0) (lift (x4 G 1) (x4 G 3))).left))
+    (LB.mulGen L.L _ _ _ _
+      (LB.pullGen L.L (thφ G (x3 G)) thε t
+        (lift (x4 G 0) (lift (padd G (x4 G 1) (x4 G 2)) (x4 G 3))).left)
+      (LB.pullGen L.L (thφ G (x3 G)) thε t (lift (x4 G 1) (lift (x4 G 2) (x4 G 3))).left))

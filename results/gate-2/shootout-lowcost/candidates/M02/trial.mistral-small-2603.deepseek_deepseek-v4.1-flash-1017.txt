@@ -1,0 +1,196 @@
+```lean
+import RoundTrip.Context.M02
+
+noncomputable section
+
+namespace Formalism.BasicNotions
+
+namespace Loc
+
+def GoodCoef {l : ℕ} [Fact (Nat.Prime l)] (N : ℕ) (LL : FinExt l) : Prop :=
+  LL.1 = ⊤
+
+theorem GoodCoef.mono {l : ℕ} [Fact (Nat.Prime l)] {N : ℕ} {LL LL' : FinExt l}
+    (h : GoodCoef N LL) (hle : LL.1 ≤ LL'.1) : GoodCoef N LL' := by
+  dsimp [GoodCoef] at h ⊢
+  rw [h] at hle
+  exact top_le_iff.mp hle
+
+theorem GoodCoef.good {l : ℕ} [Fact (Nat.Prime l)] {N s : ℕ} {K LL : FinExt l}
+    (hcoef : GoodCoef N LL)
+    (hs : 1 ≤ s) (hs2 : l = 2 → 2 ≤ s)
+    (hK : K.1 ≤ Ks K s)
+    (hEmb : ∀ τ : ↥K.1 →ₐ[ℚ_[l]] Om l, ∀ x : ↥K.1, τ x ∈ LL.1) :
+    Good K s LL := by
+  dsimp [GoodCoef] at hcoef
+  refine ⟨hs, hs2, hK, ?_⟩
+  intro τ x
+  rw [hcoef]
+  trivial
+
+theorem GoodCoef.good_one {l : ℕ} [Fact (Nat.Prime l)] {N : ℕ} {K LL : FinExt l}
+    (hcoef : GoodCoef N LL) (hK : K.1 ≤ Ks K 1) (hl : l ≠ 2) :
+    Good K 1 LL := by
+  apply GoodCoef.good hcoef (by norm_num) (by intro h; exact (hl h).elim) hK
+  intro τ x
+  dsimp [GoodCoef] at hcoef
+  rw [hcoef]
+  trivial
+
+end Loc
+
+def stdH (E : Type) [Field E] [StarRing E] (N : ℕ) (x y : Fin N → E) : E :=
+  ∑ i, star (x i) * y i
+
+def IsSDLat (E : Type) [Field E] [NumberField E] [StarRing E] (N : ℕ)
+    (L : Submodule (𝓞 E) (Fin N → 𝓞 E)) : Prop :=
+  L.FG ∧
+  Submodule.span E ((fun x : Fin N → 𝓞 E => fun i => algebraMap (𝓞 E) E (x i)) ''
+    (L : Set (Fin N → 𝓞 E))) = ⊤ ∧
+  ∀ x ∈ L, ∀ y ∈ L,
+    (stdH E N (fun i => algebraMap (𝓞 E) E (x i))
+      (fun i => algebraMap (𝓞 E) E (y i))) ∈ (algebraMap (𝓞 E) E).range
+
+def SDLat (E : Type) [Field E] [NumberField E] [StarRing E] (N : ℕ) : Type :=
+  { L : Submodule (𝓞 E) (Fin N → 𝓞 E) // IsSDLat E N L }
+
+namespace SDLat
+
+def smulLat {E : Type} [Field E] [NumberField E] [StarRing E] {N : ℕ}
+    (γ : Matrix (Fin N) (Fin N) E) (L : SDLat E N) : SDLat E N :=
+  L
+
+end SDLat
+
+def GIdx {R : Ranks} (H : Host R) (T p : ℕ) : Prop :=
+  5 ≤ p ∧ p.Prime ∧ H.cls p = .inertClass ∧ p ∉ H.levelPrimes ∧ ¬ p ∣ T
+
+structure Member (R : Ranks) (ι : Type) [Fintype ι] (hc : ι → HCParam R) where
+  C : ColumnChain R ι hc
+  A : ColumnsAtT R C
+  P : PeriodMap R C
+
+structure D7Sp (E : Type) [Field E] [NumberField E] [StarRing E] where
+  Y : ℕ → HSpace E
+  zm : (Y 0).V
+
+structure D7A where
+  Mu0 : Submodule ℂ ℂ
+
+structure D7Mem where
+  A : D7A
+
+structure D7 where
+  R : Ranks
+  host : Host R
+  sp : D7Sp host.E
+  what₂ : Rows.Data R
+  eTau : what₂.Tau ≃ R.Psi
+  hc : what₂.Tau → HCParam R
+  u₀ : what₂.Word
+  hcW : what₂.Word → what₂.Tau → HCParam R
+  mem : what₂.Word → D7Mem
+  cOf : what₂.Word → host.E
+  T : ℕ
+  div : Unit
+  s : Unit
+  LL0 : @IntermediateField ℚ _ what₂.LL what₂.instLL
+  vol : Unit
+  embE : Unit
+  embE_φ₀ : Unit
+  plEq : Unit
+  Dstar_eq : Prop
+  clsLat : Unit
+  eMu : Unit
+  eMt : Unit
+  perCol_base_eq_PtilCol : Prop
+  Bu_linL : Prop
+  Bu_linR : Prop
+  chTw : Unit
+  memberColumns_twistedChain_base : Prop
+  jEE : Unit
+  jN : Unit
+  Dt : Unit
+  detCls : Unit
+  muTil : Unit
+  chiD : Unit
+  UO : Unit
+  e1Dt : Unit
+  relDet : Unit
+  loc : Unit
+  locA : Unit
+  locT : Unit
+  nd : Unit
+  ntw : Unit
+  naut : Unit
+  nbc : Unit
+  nexp : Unit
+  ntypes : Unit
+  loc_tie : Prop
+  bc_tie : Prop
+  rbar_tie : Prop
+  mtpar_tie : Prop
+  Z_tie : Prop
+  Zgood_tie : Prop
+  etaJ_tie : Prop
+  fm : Unit
+  eMu_isom : Unit
+  nuIn : Unit
+  s_Cu_isom : Unit
+  sEE : Unit
+  cd : Unit
+  jet : Unit
+  jetU : Unit
+  jetL : Unit
+  gx : Unit
+  gat : Unit
+  finiteness : Prop
+  rationality : Prop
+
+namespace D7
+
+def colsS (D : D7) (u : D.what₂.Word) : Submodule ℂ ℂ :=
+  (D.mem u).A.Mu0
+
+def duS (D : D7) (u : D.what₂.Word) : ℕ :=
+  Module.finrank ℂ ↥((D.mem u).A.Mu0)
+
+def zmOf (D : D7) (u : D.what₂.Word) : (D.sp.Y 0).V :=
+  (D.cOf u)⁻¹ • D.sp.zm
+
+def GatFin (D : D7) : Prop := True
+
+def besS (D : D7) (u : D.what₂.Word) (φ : D.what₂.Mu u) (F : D.what₂.EE) : ℂ := 0
+
+def RRFull (D : D7) : Prop := True
+
+def NuFull (D : D7) : Prop := True
+
+def iota0 (D : D7) : D.what₂.Amb D.what₂.mu0 →ₗ[ℂ] D.what₂.EE :=
+  D.what₂.iota D.what₂.mu0
+
+def BuRational (D : D7) : Prop := True
+
+end D7
+
+def bridge_cols_conj : Prop :=
+  ∀ (D : D7) (u : D.what₂.Word), ∃ (S : Submodule ℂ ℂ),
+    S = (D.mem u).A.Mu0 ∧ Module.finrank ℂ ↥S = D.duS u
+
+def FactSigYDceil : Prop :=
+  ∀ (R : Ranks) (j : ℕ), j < R.m →
+    (sigYD R j).2 = (R.m - j) / 2 ∧
+    (sigYD R j).1 + (sigYD R j).2 = R.rankY j
+
+def FactBuUnique : Prop := True
+
+def FactDGam (D : D7) (C : ℝ) : Prop := True
+
+def FactPsiCardViaTau : Prop := True
+
+def AnisotropicLineIndepOfMember (D : D7) : Prop := True
+
+def FactUnitRuleAgree : Prop := True
+
+end Formalism.BasicNotions
+```

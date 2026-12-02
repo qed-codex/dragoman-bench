@@ -1,0 +1,162 @@
+{
+  "checks": {
+    "anchor_is_a_target": true,
+    "no_problems": true,
+    "private_declarations": true,
+    "public_declarations": true
+  },
+  "expected": {
+    "private_declarations": 0,
+    "public_declarations": 11
+  },
+  "generated": [],
+  "item": "M10",
+  "module": "Development.AutomorphicArithmetic.Foundations.LocalLanglands.IsRecTOfIsRec",
+  "private": [],
+  "problems": [],
+  "targets": [
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 154,
+      "end_line": 22,
+      "keyword_line": 20,
+      "kind": "def",
+      "label": "D1",
+      "level_params": [],
+      "line": 20,
+      "name": "UpperTheory.Zero.LLC.GoodCusp",
+      "user_name": "UpperTheory.Zero.LLC.GoodCusp"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 78,
+      "end_line": 24,
+      "keyword_line": 24,
+      "kind": "def",
+      "label": "D2",
+      "level_params": [],
+      "line": 24,
+      "name": "UpperTheory.Zero.LLC.Good",
+      "user_name": "UpperTheory.Zero.LLC.Good"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 76,
+      "end_line": 26,
+      "keyword_line": 26,
+      "kind": "def",
+      "label": "D3",
+      "level_params": [],
+      "line": 26,
+      "name": "UpperTheory.Zero.LLC.Toral",
+      "user_name": "UpperTheory.Zero.LLC.Toral"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 66,
+      "end_line": 53,
+      "keyword_line": 35,
+      "kind": "def",
+      "label": "D4",
+      "level_params": [],
+      "line": 35,
+      "name": "UpperTheory.Zero.LLC.TypeLaw",
+      "user_name": "UpperTheory.Zero.LLC.TypeLaw"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "inductive",
+      "end_column": 21,
+      "end_line": 72,
+      "keyword_line": 55,
+      "kind": "structure",
+      "label": "D5",
+      "level_params": [],
+      "line": 55,
+      "name": "UpperTheory.Zero.LLC.LawsT",
+      "user_name": "UpperTheory.Zero.LLC.LawsT"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 92,
+      "end_line": 76,
+      "keyword_line": 76,
+      "kind": "def",
+      "label": "D6",
+      "level_params": [],
+      "line": 76,
+      "name": "UpperTheory.Zero.LLC.IsRecT",
+      "user_name": "UpperTheory.Zero.LLC.IsRecT"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 74,
+      "end_line": 80,
+      "keyword_line": 78,
+      "kind": "def",
+      "label": "D7",
+      "level_params": [],
+      "line": 78,
+      "name": "UpperTheory.Zero.LLC.RecTExists",
+      "user_name": "UpperTheory.Zero.LLC.RecTExists"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 59,
+      "end_line": 85,
+      "keyword_line": 82,
+      "kind": "def",
+      "label": "D8",
+      "level_params": [],
+      "line": 82,
+      "name": "UpperTheory.Zero.LLC.RecTUnique",
+      "user_name": "UpperTheory.Zero.LLC.RecTUnique"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 11,
+      "end_line": 89,
+      "keyword_line": 87,
+      "kind": "def",
+      "label": "D9",
+      "level_params": [],
+      "line": 87,
+      "name": "UpperTheory.Zero.LLC.AbConverse",
+      "user_name": "UpperTheory.Zero.LLC.AbConverse"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 12,
+      "end_line": 104,
+      "keyword_line": 91,
+      "kind": "theorem",
+      "label": "D10",
+      "level_params": [],
+      "line": 91,
+      "name": "UpperTheory.Zero.LLC.lawsT_of_laws",
+      "user_name": "UpperTheory.Zero.LLC.lawsT_of_laws"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 35,
+      "end_line": 112,
+      "keyword_line": 106,
+      "kind": "theorem",
+      "label": "D11",
+      "level_params": [],
+      "line": 106,
+      "name": "UpperTheory.Zero.LLC.isRecT_of_isRec",
+      "user_name": "UpperTheory.Zero.LLC.isRecT_of_isRec"
+    }
+  ]
+}

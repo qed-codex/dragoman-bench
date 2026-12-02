@@ -1,0 +1,1498 @@
+```lean
+import RoundTrip.Context.M02
+
+namespace Formalism.BasicNotions
+open NumberField
+open IsDedekindDomain
+open scoped NumberField
+
+structure Formalism.BasicNotions.CMData (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E]
+    [StarRing E] [Algebra F E] : Prop where
+  cmUnram : Formalism.HermitianLatticesTheory.IsCMUnram E
+  totReal : NumberField.IsTotallyReal F
+  deg2 : Module.finrank F E = 2
+  fixed : ∀ a : E, star a = a ↔ a ∈ (algebraMap F E).range
+
+def Formalism.BasicNotions.CMData.sig {F E : Type} [Field F] [NumberField F] [Field E] [NumberField E]
+    [StarRing E] [Algebra F E] (hc : Formalism.BasicNotions.CMData F E) : E →ₐ[F] E :=
+  { starRingEnd E with
+    commutes' := fun a => (hc.fixed (algebraMap F E a)).2 ⟨a, rfl⟩ }
+
+structure Formalism.BasicNotions.HSpace (E : Type) [Field E] [NumberField E] [StarRing E] : Type 1 where
+  V : Type
+  [acg : AddCommGroup V]
+  [modE : Module E V]
+  [modO : Module (𝓞 E) V]
+  [tower : IsScalarTower (𝓞 E) E V]
+  [fd : FiniteDimensional E V]
+
+  hT : V →ₗ⋆[E] V →ₗ[E] E
+  herm : hT.IsSymm
+  nondeg : hT.Nondegenerate
+  rank : ℕ
+  rank_eq : Module.finrank E V = rank
+
+  frame : Module.Basis (Fin rank) E V
+
+  sig : (E →+* ℂ) → ℕ × ℕ
+
+  L0 : Submodule (𝓞 E) V
+  standardTuple_isLattice : Submodule.IsLattice E L0
+  baseLattice_isUnimodular : Formalism.HermitianLatticesTheory.IsUnimodular hT L0
+
+def Formalism.BasicNotions.HSpace.gram {E : Type} [Field E] [NumberField E] [StarRing E]
+  (S : Formalism.BasicNotions.HSpace E) : Matrix (Fin S.rank) (Fin S.rank) E :=
+  fun i j => S.hT (S.frame i) (S.frame j)
+
+def Formalism.BasicNotions.HSpace.hD {E : Type} [Field E] [NumberField E] [StarRing E]
+  (S : Formalism.BasicNotions.HSpace E) (x y : S.V) : E := S.hT y x
+
+def Formalism.BasicNotions.HSpace.SigOK {E : Type} [Field E] [NumberField E] [StarRing E]
+  (S : Formalism.BasicNotions.HSpace E) : Prop :=
+  ∀ τ : E →+* ℂ, Formalism.UG.HasSignature (S.gram.map τ) (S.sig τ).1 (S.sig τ).2
+
+def Formalism.BasicNotions.HSpace.IsDefOneSign {E : Type} [Field E] [NumberField E] [StarRing E]
+  (S : Formalism.BasicNotions.HSpace E) : Prop :=
+  (∀ τ : E →+* ℂ, S.sig τ = (S.rank, 0)) ∨ (∀ τ : E →+* ℂ, S.sig τ = (0, S.rank))
+
+def Formalism.BasicNotions.HSpace.IsIsomEmb {E : Type} [Field E] [NumberField E] [StarRing E]
+  (S S' : Formalism.BasicNotions.HSpace E) (ι : S.V →ₗ[E] S'.V) : Prop :=
+  ∀ x y, S'.hT (ι x) (ι y) = S.hT x y
+
+def Formalism.BasicNotions.sigYD (R : Formalism.BasicNotions.Ranks) (j : ℕ) : ℕ × ℕ := (R.rankY j - (R.m - j) / 2, (R.m - j) / 2)
+
+structure Formalism.BasicNotions.Spaces (R : Formalism.BasicNotions.Ranks) (F E : Type) [Field F]
+  [NumberField F] [Field E] [NumberField E] [StarRing E] [Algebra F E] : Type 1 where
+  cm : CMData F E
+
+  T : ℕ
+  T_prime : T.Prime
+
+  X : ℕ → HSpace E
+  X_sig : ∀ j, (X j).SigOK
+  X_rank : ∀ j, j ≤ R.m → (X j).rank = R.N j
+  X_def : ∀ j, j ≤ R.m → (X j).IsDefinite
+
+  X' : HSpace E
+  X'_sig : X'.SigOK
+  X'_rank : X'.rank = R.rankX'
+  iX' : X'.V →ₗ[E] (X R.m).V
+  iX'_isom : HSpace.IsIsomEmb X' (X R.m) iX'
+  z : (X R.m).V
+  z_anis : (X R.m).hT z z ≠ 0
+  z_orth : ∀ x, (X R.m).hT (iX' x) z = 0
+
+  Y : ℕ → HSpace E
+  Y_sig : ∀ j, (Y j).SigOK
+  Y_rank : ∀ j, j ≤ R.m → (Y j).rank = R.rankY j
+
+  iXY : ∀ j, (X j).V →ₗ[E] (Y j).V
+  iXY_isom : ∀ j, j < R.m → HSpace.IsIsomEmb (X j) (Y j) (iXY j)
+
+  eYm : X'.V ≃ₗ[E] (Y R.m).V
+  eYm_isom : HSpace.IsIsomEmb X' (Y R.m) eYm.toLinearMap
+
+  zm : (Y 0).V
+  zm_norm : (Y 0).hT zm zm = -(T : E)
+  zm_orth : ∀ x, (Y 0).hT (iXY 0 x) zm = 0
+  hypE : Fin R.rS → (Y 0).V
+  hypF : Fin R.rS → (Y 0).V
+  hyp_ee : ∀ i i', (Y 0).hT (hypE i) (hypE i') = 0
+  hyp_ff : ∀ i i', (Y 0).hT (hypF i) (hypF i') = 0
+  hyp_ef : ∀ i i', (Y 0).hT (hypE i) (hypF i') = if i = i' then 1 else 0
+  hyp_orthX : ∀ i x, (Y 0).hT (iXY 0 x) (hypE i) = 0 ∧ (Y 0).hT (iXY 0 x) (hypF i) = 0
+  hyp_orthz : ∀ i, (Y 0).hT zm (hypE i) = 0 ∧ (Y 0).hT zm (hypF i) = 0
+
+  baseSpace_signature_eq : ∀ τ : E →+* ℂ, (Y 0).sig τ = R.sigY0
+
+  W : ℕ → HSpace E
+  W_sig : ∀ j, (W j).SigOK
+  W_rank : ∀ j, 1 ≤ j → j ≤ R.m → (W j).rank = R.r
+  W_sigval : ∀ j, 1 ≤ j → j ≤ R.m → ∀ τ : E →+* ℂ, (W j).sig τ = R.sigW j
+
+  baseSpace_isometric_graded : ∀ j, 1 ≤ j → j ≤ R.m → ∃ e : Fin (Y 0).rank ≃ Fin (W j).rank,
+    ∃ g : GL (Fin (W j).rank) (E ⊗[F] FiniteAdeleRing (𝓞 F) F),
+      Formalism.UG.cT (Formalism.UG.sigR cm.sig (FiniteAdeleRing (𝓞 F) F))
+                (g : Matrix (Fin (W j).rank) (Fin (W j).rank) (E ⊗[F] FiniteAdeleRing (𝓞 F) F)) *
+        (((Y 0).gram.reindex e e).map (Formalism.UG.inclE (FiniteAdeleRing (𝓞 F) F))) *
+        (g : Matrix (Fin (W j).rank) (Fin (W j).rank) (E ⊗[F] FiniteAdeleRing (𝓞 F) F)) =
+      (W j).gram.map (Formalism.UG.inclE (FiniteAdeleRing (𝓞 F) F))
+
+  V : ℕ → HSpace E
+  V_sig : ∀ j, (V j).SigOK
+  V_rank : ∀ j, 1 ≤ j → j ≤ R.m → (V j).rank = R.nV
+  Vneg : ℕ → Bool
+  V_std : ∀ j, 1 ≤ j → j ≤ R.m →
+    Formalism.HermitianLatticesTheory.IsOrthoLattice (if Vneg j then -(V j).hT else (V j).hT) (V j).L0 R.nV
+
+def Formalism.BasicNotions.Spaces.bridge_hD : Prop := ∀ (E : Type) [Field E] [NumberField E] [StarRing E]
+  (S : HSpace E) (x y : S.V), S.hD x y = star (S.hT x y)
+
+def Formalism.BasicNotions.Spaces.bridge_sigRank : Prop := ∀ (E : Type) [Field E] [NumberField E] [StarRing E]
+  (S : HSpace E), S.SigOK → ∀ τ : E →+* ℂ, (S.sig τ).1 + (S.sig τ).2 = S.rank
+
+def Formalism.BasicNotions.JetTdeg {σ : Type*} (m : σ →₀ ℕ) : ℕ := m.sum (fun _ k => k)
+
+def Formalism.BasicNotions.jetLogG (l d : ℕ) [Fact (Nat.Prime l)] {β : Type*} (v : ZMod d × β) : MvPowerSeries (ZMod d × β) ℂ_[l] :=
+  fun m => ∑ e ∈ Finset.range (JetTdeg m + 1),
+    if m = Finsupp.single (v.1 - 2 * (e : ZMod d), v.2) ((l ^ 2) ^ e) then (((l : ℂ_[l]) ^ e)⁻¹) else 0
+
+structure Formalism.BasicNotions.JetLoc where
+
+  l : ℕ
+  [hl : Fact l.Prime]
+
+  five_le_l : 5 ≤ l
+
+  d : ℕ
+  [hd : NeZero d]
+  d_even : Even d
+  two_le_d : 2 ≤ d
+
+  N0 : ℕ
+  N1 : ℕ
+
+  Th : MvPowerSeries (ZMod d × Fin N0 × Fin N1) ℂ_[l]
+
+structure Formalism.BasicNotions.JetLoc1 where
+  l : ℕ
+  [hl : Fact l.Prime]
+
+  five_le_l : 5 ≤ l
+  N0 : ℕ
+  N1 : ℕ
+
+  Th : MvPowerSeries (ZMod 1 × Fin N0 × Fin N1) ℂ_[l]
+
+structure Formalism.BasicNotions.ThetaJet (R : Formalism.BasicNotions.Ranks)
+  (host : Formalism.BasicNotions.Host R) : Type 1 where
+  Sit : Type
+  loc : Sit → JetLoc
+
+  l_inert : ∀ i, host.cls (loc i).l = .signal ∨ host.cls (loc i).l = .inertClass
+  jOf : Sit → ℕ
+  j_mem : ∀ i, 1 ≤ jOf i ∧ jOf i ≤ R.m
+  N0_eq : ∀ i, (loc i).N0 = R.N (jOf i - 1)
+  N1_eq_exponentN1 : ∀ i, (loc i).N1 = R.N (jOf i)
+  Sit1 : Type
+  loc1 : Sit1 → JetLoc1
+  l_inert1 : ∀ i, host.cls (loc1 i).l = .inertClass ∧ ¬ HNeZero host (loc1 i).l
+  j1Of : Sit1 → ℕ
+  firstJetIndex_mem_range : ∀ i, 1 ≤ j1Of i ∧ j1Of i ≤ R.m
+  firstJet_lowerRank_eq : ∀ i, (loc1 i).N0 = R.N (j1Of i - 1)
+  firstJet_upperRank_eq : ∀ i, (loc1 i).N1 = R.N (j1Of i)
+
+def Formalism.BasicNotions.LocWach.wachCocyclesDelta {G : Type} [Group G] [TopologicalSpace G]
+  {Qp K₀ K : Type} [Field Qp] [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K]
+  [IsScalarTower Qp K₀ K] {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B]
+  [IsScalarTower Qp K₀ B] [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  {PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR} {LL O : Type} [Field LL]
+  [Algebra Qp LL] [CommRing O] [Algebra O LL] [TopologicalSpace LL]
+  {v : AddValuation LL (WithTop ℚ)} {n : ℕ} (W : Formalism.BasicNotions.LocWach PD LL O v n)
+  (T : Formalism.BasicNotions.LocLat G Qp LL O) : Submodule O (W.DD T × W.DD T) :=
+  herrZ1Δ (W.γD T W.gamK) (W.φD T) W.DelF (W.γD T)
+
+def Formalism.BasicNotions.LocWach.ClNat {G : Type} [Group G] [TopologicalSpace G] {Qp K₀ K : Type}
+  [Field Qp] [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K]
+  [IsScalarTower Qp K₀ K] {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B]
+  [IsScalarTower Qp K₀ B] [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  {PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR} {LL O : Type} [Field LL]
+  [Algebra Qp LL] [CommRing O] [Algebra O LL] [TopologicalSpace LL]
+  {v : AddValuation LL (WithTop ℚ)} {n : ℕ} (W : Formalism.BasicNotions.LocWach PD LL O v n) : Prop :=
+  ∀ {T T' : LocLat G Qp LL O} (f : LatHom T.L T'.L) (pr : ↥(W.divisibleCocycles T)) (pr' : ↥(W.divisibleCocycles T')),
+    (pr' : W.DD T' × W.DD T') = (W.map f (pr : W.DD T × W.DD T).1, W.map f (pr : W.DD T × W.DD T).2) →
+      (LatHom.H1map (resHom f W.GKs) (W.cl T pr) : LatticeCohomology (resLat T' W.GKs)) = W.cl T' pr'
+
+def Formalism.BasicNotions.LocWach.ClKNat {G : Type} [Group G] [TopologicalSpace G] {Qp K₀ K : Type}
+  [Field Qp] [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K]
+  [IsScalarTower Qp K₀ K] {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B]
+  [IsScalarTower Qp K₀ B] [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  {PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR} {LL O : Type} [Field LL]
+  [Algebra Qp LL] [CommRing O] [Algebra O LL] [TopologicalSpace LL]
+  {v : AddValuation LL (WithTop ℚ)} {n : ℕ} (W : Formalism.BasicNotions.LocWach PD LL O v n) : Prop :=
+  ∀ {T T' : LocLat G Qp LL O} (f : LatHom T.L T'.L) (pr : ↥(W.wachCocyclesDelta T)) (pr' : ↥(W.wachCocyclesDelta T')),
+    (pr' : W.DD T' × W.DD T') = (W.map f (pr : W.DD T × W.DD T).1, W.map f (pr : W.DD T × W.DD T).2) →
+      (LatHom.H1map f (W.clK T pr) : LatticeCohomology T'.L) = W.clK T' pr'
+
+def Formalism.BasicNotions.LocWach.wachOf {G : Type} [Group G] [TopologicalSpace G] {Qp K₀ K : Type}
+  [Field Qp] [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K]
+  [IsScalarTower Qp K₀ K] {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B]
+  [IsScalarTower Qp K₀ B] [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  {PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR} {LL O : Type} [Field LL]
+  [Algebra Qp LL] [CommRing O] [Algebra O LL] [TopologicalSpace LL]
+  {v : AddValuation LL (WithTop ℚ)} {n : ℕ} (W : Formalism.BasicNotions.LocWach PD LL O v n)
+  (T : Formalism.BasicNotions.LocLat G Qp LL O) (M : ℕ) (hX : ∀ (x : W.DD T), W.X • x = 0 → x = 0)
+  (hQ : Function.Bijective fun x => W.Q • x) (hφN : ∀ x ∈ W.N T, W.Q ^ M • (W.φD T) x ∈ W.N T)
+  (hγN : ∀ x ∈ W.N T, ∃ x' ∈ W.N T, (W.γ T) x - x = W.X • x')
+  (hγQN :
+    ∀ (y : W.DD T), W.Q ^ M • y ∈ W.N T → ∃ y', W.Q ^ M • y' ∈ W.N T ∧ (W.γ T) y - y = W.X • y') :
+  Formalism.CoboundaryTransfers.WachMod W.base M (W.DD T) where
+  N := W.N T
+  φ := W.φD T
+  γ := W.γ T
+  φ_smul := fun a x => by
+    have := W.φD_smul T (algebraMap (LetA O n) W.EE a) x
+    rw [algebraMap_smul, W.φE_ext, algebraMap_smul] at this
+    exact this
+  γ_smul := fun a x => by
+    have := W.γD_smul T W.gam (algebraMap (LetA O n) W.EE a) x
+    rw [algebraMap_smul, W.γE_ext, algebraMap_smul] at this
+    exact this
+  comm := fun x => W.φγ_comm T W.gam x
+  X_inj := hX
+  Q_bij := hQ
+  φ_N := hφN
+  γ_N := hγN
+  γ_QN := hγQN
+
+abbrev Formalism.BasicNotions.Loc.Om (l : ℕ) [Fact (Nat.Prime l)] : Type := PadicAlgCl l
+
+abbrev Formalism.BasicNotions.Loc.GQ (l : ℕ) [Fact (Nat.Prime l)] : Type := Om l ≃ₐ[ℚ_[l]] Om l
+
+def Formalism.BasicNotions.Loc.MaximalUnramifiedExtension (l : ℕ) [Fact (Nat.Prime l)] :
+  IntermediateField ℚ_[l] (Formalism.BasicNotions.Loc.Om l) :=
+  IntermediateField.adjoin ℚ_[l] {x | ∃ m : ℕ, 0 < m ∧ ¬ l ∣ m ∧ x ^ m = 1}
+
+abbrev Formalism.BasicNotions.Loc.FinExt (l : ℕ) [Fact (Nat.Prime l)] : Type := {K : IntermediateField ℚ_[l] (Om l) // FiniteDimensional ℚ_[l] K}
+
+def Formalism.BasicNotions.Loc.K0 {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) :
+  IntermediateField ℚ_[l] (Formalism.BasicNotions.Loc.Om l) := K.1 ⊓ MaximalUnramifiedExtension l
+
+def Formalism.BasicNotions.Loc.GK {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) : Subgroup (Formalism.BasicNotions.Loc.GQ l) := K.1.fixingSubgroup
+
+def Formalism.BasicNotions.Loc.IK {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) : Subgroup ↥(Formalism.BasicNotions.Loc.GK K) :=
+  Subgroup.closure {σ | ∀ x : Om l, ‖x‖ ≤ 1 → ‖(σ : GQ l) x - x‖ < 1}
+
+def Formalism.BasicNotions.Loc.Ks {l : ℕ} [Fact (Nat.Prime l)] (K : Formalism.BasicNotions.Loc.FinExt l)
+  (s : ℕ) : IntermediateField ℚ_[l] (Formalism.BasicNotions.Loc.Om l) :=
+  K0 K ⊔ IntermediateField.adjoin ℚ_[l] {x | x ^ (l ^ s) = 1}
+
+def Formalism.BasicNotions.Loc.OL {l : ℕ} [Fact (Nat.Prime l)]
+  (LL : Formalism.BasicNotions.Loc.FinExt l) : Subalgebra ℤ_[l] ↥↑LL := integralClosure ℤ_[l] ↥LL.1
+
+def Formalism.BasicNotions.Loc.Good {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) (s : ℕ) (LL : Formalism.BasicNotions.Loc.FinExt l) :
+  Prop :=
+  1 ≤ s ∧ (l = 2 → 2 ≤ s) ∧ K.1 ≤ Ks K s ∧
+    ∀ τ : ↥(Ks K s) →ₐ[ℚ_[l]] Om l, ∀ x, τ x ∈ LL.1
+
+def Formalism.BasicNotions.Loc.CaseA {l : ℕ} [Fact (Nat.Prime l)]
+  (K LL : Formalism.BasicNotions.Loc.FinExt l) : Prop := K.1 ≤ MaximalUnramifiedExtension l ∧ l ≠ 2 ∧ Good K 1 LL
+
+instance Formalism.BasicNotions.Loc.maxUnramifiedAlgebra {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) : Algebra ↥(Formalism.BasicNotions.Loc.K0 K) ↥↑K :=
+  (IntermediateField.inclusion (inf_le_left : K0 K ≤ K.1)).toAlgebra
+
+instance Formalism.BasicNotions.Loc.maxUnramifiedScalarTower {l : ℕ} [Fact (Nat.Prime l)]
+  (K : Formalism.BasicNotions.Loc.FinExt l) :
+  IsScalarTower ℚ_[l] ↥(Formalism.BasicNotions.Loc.K0 K) ↥↑K :=
+  IsScalarTower.of_algebraMap_eq fun x => by
+    apply Subtype.ext
+    rfl
+
+instance Formalism.BasicNotions.maxUnramifiedCrisAlgebra {l : ℕ} [Fact (Nat.Prime l)]
+  (R : Formalism.BasicNotions.LocRings l) (K : Formalism.BasicNotions.Loc.FinExt l) : Algebra (↥(Formalism.BasicNotions.Loc.K0 K)) R.B :=
+  ((algebraMap ↥(MaximalUnramifiedExtension l) R.B).comp
+    (IntermediateField.inclusion (inf_le_right : K0 K ≤ MaximalUnramifiedExtension l)).toRingHom).toAlgebra
+
+instance Formalism.BasicNotions.maxUnramifiedCrisTower {l : ℕ} [Fact (Nat.Prime l)]
+  (R : Formalism.BasicNotions.LocRings l) (K : Formalism.BasicNotions.Loc.FinExt l) :
+  IsScalarTower ℚ_[l] (↥(Formalism.BasicNotions.Loc.K0 K)) R.B :=
+  IsScalarTower.of_algebraMap_eq fun x => by
+    change algebraMap ℚ_[l] R.B x = algebraMap ↥(MaximalUnramifiedExtension l) R.B (algebraMap ℚ_[l] ↥(MaximalUnramifiedExtension l) x)
+    exact IsScalarTower.algebraMap_apply ℚ_[l] ↥(MaximalUnramifiedExtension l) R.B x
+
+instance Formalism.BasicNotions.maxUnramifiedDeRhamTower {l : ℕ} [Fact (Nat.Prime l)]
+  (R : Formalism.BasicNotions.LocRings l) (K : Formalism.BasicNotions.Loc.FinExt l) :
+  IsScalarTower (↥(Formalism.BasicNotions.Loc.K0 K)) (↥↑K) R.BdR :=
+  IsScalarTower.of_algebraMap_eq fun _ => rfl
+
+structure Formalism.BasicNotions.LocPrime (l : ℕ) [Fact (Nat.Prime l)] : Type 1 where
+  R : LocRings l
+  PD : ∀ K : FinExt l, PeriodData ↥(GK K) ℚ_[l] ↥(K0 K) ↥K.1 R.B R.BdR
+  actQ : GQ l →* (R.B ≃ₐ[ℚ_[l]] R.B)
+  actQdR : GQ l →* (R.BdR ≃ₐ[ℚ_[l]] R.BdR)
+  φB : R.B →ₐ[ℚ_[l]] R.B
+  ιB : R.B →ₐ[ℚ_[l]] R.BdR
+  tB : R.B
+  χQ : GQ l →* ℚ_[l]ˣ
+  PD_p : ∀ K : FinExt l, (PD K).p = l
+  PD_actB : ∀ (K : FinExt l) (g : ↥(GK K)) b, (PD K).actB g b = actQ (g : GQ l) b
+  PD_actdR : ∀ (K : FinExt l) (g : ↥(GK K)) b, (PD K).actdR g b = actQdR (g : GQ l) b
+  PD_φ : ∀ (K : FinExt l) b, (PD K).φ b = φB b
+  PD_ι : ∀ (K : FinExt l) b, (PD K).ι b = ιB b
+  period_datum_t_eq : ∀ K : FinExt l, (PD K).t = tB
+  PD_χ : ∀ (K : FinExt l) (g : ↥(GK K)), (((PD K).χ g : ℚ_[l]ˣ) : ℚ_[l]) = χQ (g : GQ l)
+  PD_Fil : ∀ (K K' : FinExt l) a, (((PD K).Fil a : Submodule ↥K.1 R.BdR) : Set R.BdR) = ((PD K').Fil a : Set R.BdR)
+
+  actQ_Kur : ∀ (g : GQ l) (c c' : ↥(MaximalUnramifiedExtension l)), g (c : Om l) = (c' : Om l) →
+    actQ g (algebraMap ↥(MaximalUnramifiedExtension l) R.B c) = algebraMap ↥(MaximalUnramifiedExtension l) R.B c'
+  actQdR_Om : ∀ (g : GQ l) (x : Om l), actQdR g (algebraMap (Om l) R.BdR x) = algebraMap (Om l) R.BdR (g x)
+
+  PD_σ : ∀ (K : FinExt l) (x : ↥(K0 K)), ‖((x : ↥(K0 K)) : Om l)‖ ≤ 1 →
+    ‖((((PD K).σ x : ↥(K0 K))) : Om l) - ((x : ↥(K0 K)) : Om l) ^ l‖ < 1
+
+  χQ_cyc : ∀ (g : GQ l) (m : ℕ) (ζ : Om l), ζ ^ (l ^ m) = 1 →
+    ∃ a : ℕ, ‖(χQ g : ℚ_[l]) - (a : ℚ_[l])‖ ≤ (l : ℝ) ^ (-(m : ℤ)) ∧ g ζ = ζ ^ a
+
+  ζQ : ℕ → Om l
+  ζQ_zero : ζQ 0 = 1
+  ζQ_succ : ∀ m, ζQ (m + 1) ^ l = ζQ m
+  ζQ_one : ζQ 1 ≠ 1
+
+  v : ∀ LL : FinExt l, AddValuation ↥LL.1 (WithTop ℚ)
+  v_l : ∀ LL : FinExt l, v LL (l : ↥LL.1) = 1
+  v_O : ∀ (LL : FinExt l) (x : ↥LL.1), 0 ≤ v LL x ↔ x ∈ OL LL
+
+abbrev Formalism.BasicNotions.LocTheory : Type 1 := ∀ (l : ℕ) [Fact l.Prime], LocPrime l
+
+structure Formalism.BasicNotions.LocBridge (l : ℕ) [Fact (Nat.Prime l)] (E Ω : Type) [Field E] [Field Ω]
+  [Algebra E Ω] (Gw : Subgroup Gal(Ω/E)) (O : Type) [CommRing O] [Algebra ℤ_[l] O]
+  [TopologicalSpace O] where
+  Kw : FinExt l
+  j : Ω →+* Om l
+  j_E : ∀ x : E, j (algebraMap E Ω x) ∈ Kw.1
+  j_dense : (Kw.1 : Set (Om l)) ⊆ closure (Set.range fun x : E => j (algebraMap E Ω x))
+  e : ↥Gw ≃* ↥(GK Kw)
+  e_cont : Continuous e
+  e_symm_cont : Continuous e.symm
+  e_comm : ∀ (g : ↥Gw) (x : Ω), ((e g : ↥(GK Kw)) : GQ l) (j x) = j ((g : Ω ≃ₐ[E] Ω) x)
+  LL : FinExt l
+
+  LL_split : ∀ (τ : ↥Kw.1 →ₐ[ℚ_[l]] Om l) (x : ↥Kw.1), τ x ∈ LL.1
+  eO : O ≃+* ↥(OL LL)
+
+  eO_alg : ∀ z : ℤ_[l], eO (algebraMap ℤ_[l] O z) = algebraMap ℤ_[l] ↥(OL LL) z
+  eO_cont : Continuous eO
+  eO_symm_cont : Continuous eO.symm
+
+def Formalism.BasicNotions.pullPD {G H : Type} [Group G] [Group H] {Qp K₀ K : Type} [Field Qp]
+  [Field K₀] [Field K] [Algebra Qp K₀] [Algebra Qp K] [Algebra K₀ K] [IsScalarTower Qp K₀ K]
+  {B BdR : Type} [CommRing B] [CommRing BdR] [Algebra Qp B] [Algebra K₀ B] [IsScalarTower Qp K₀ B]
+  [Algebra Qp BdR] [Algebra K₀ BdR] [Algebra K BdR] [IsScalarTower Qp K BdR]
+  [IsScalarTower K₀ K BdR] [IsScalarTower Qp K₀ BdR]
+  (PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR) (f : H →* G)
+  (hf : Function.Surjective ⇑f) : Formalism.WeaklyAdmissibleFiltrations.PeriodData H Qp K₀ K B BdR where
+  p := PD.p
+  hp := PD.hp
+  finK₀ := PD.finK₀
+  finK := PD.finK
+  σ := PD.σ
+  σ_bij := PD.σ_bij
+  actB := PD.actB.comp f
+  invB := fun b hb => PD.invB b fun g => by
+    obtain ⟨h, rfl⟩ := hf g
+    exact hb h
+  φ := PD.φ
+  φ_inj := PD.φ_inj
+  φ_K₀ := PD.φ_K₀
+  φ_comm := fun h b => PD.φ_comm (f h) b
+  actdR := PD.actdR.comp f
+  invdR := fun b hb => PD.invdR b fun g => by
+    obtain ⟨h, rfl⟩ := hf g
+    exact hb h
+  ι := PD.ι
+  ι_inj := PD.ι_inj
+  ι_comm := fun h b => PD.ι_comm (f h) b
+  Fil := PD.Fil
+  Fil_anti := PD.Fil_anti
+  one_mem := PD.one_mem
+  Fil_mul := PD.Fil_mul
+  Fil_exh := PD.Fil_exh
+  Fil_sep := PD.Fil_sep
+  Fil_G := fun h a x hx => PD.Fil_G (f h) a x hx
+  χ := PD.χ.comp f
+  t := PD.t
+  t_unit := PD.t_unit
+  t_act := fun h => PD.t_act (f h)
+  t_φ := PD.t_φ
+  mem_filtration_one := PD.mem_filtration_one
+  not_mem_filtration_two := PD.not_mem_filtration_two
+  fund := PD.fund
+
+def Formalism.BasicNotions.GKin {l : ℕ} [Fact (Nat.Prime l)]
+  {K K' : Formalism.BasicNotions.Loc.FinExt l} (_h : ↑K ≤ ↑K') :
+  Subgroup ↥(Formalism.BasicNotions.Loc.GK K) := (GK K').subgroupOf (GK K)
+
+def Formalism.BasicNotions.GKinEquiv {l : ℕ} [Fact (Nat.Prime l)]
+  {K K' : FinExt l} (h : K.1 ≤ K'.1) : ↥(GKin h) ≃* ↥(GK K') :=
+  Subgroup.subgroupOfEquivOfLe (fun g hg => by
+    intro x
+    exact hg ⟨x.1, h x.2⟩)
+
+def Formalism.BasicNotions.pc {l : ℕ} [Fact (Nat.Prime l)] (P : Formalism.BasicNotions.LocPrime l)
+  {K K' : Formalism.BasicNotions.Loc.FinExt l} (h : ↑K ≤ ↑K')
+  (hN : (Formalism.BasicNotions.GKin h).Normal) (hF : (Formalism.BasicNotions.GKin h).FiniteIndex)
+  (hS :
+    ∀ (g : ↥(Formalism.BasicNotions.Loc.GK K)) (c : ↥(Formalism.BasicNotions.Loc.K0 K')),
+      ∃ c',
+        ((P.PD K).actB g) ((algebraMap (↥(Formalism.BasicNotions.Loc.K0 K')) P.R.B) c) =
+          (algebraMap (↥(Formalism.BasicNotions.Loc.K0 K')) P.R.B) c') :
+  Formalism.WeaklyAdmissibleFiltrations.PotCrysData ↥(Formalism.BasicNotions.Loc.GK K) ℚ_[l]
+    (↥(Formalism.BasicNotions.Loc.K0 K)) (↥↑K) (↥(Formalism.BasicNotions.Loc.K0 K')) (↥↑K') P.R.B
+    P.R.BdR where
+  H := GKin h
+  normal := hN
+  finiteIndex := hF
+  PD := P.PD K
+  PD' := pullPD (P.PD K') (GKinEquiv h).toMonoidHom (GKinEquiv h).surjective
+  actB_eq := fun x b => by
+    change (P.PD K').actB (GKinEquiv h x) b = (P.PD K).actB (x : ↥(GK K)) b
+    rw [P.PD_actB, P.PD_actB]
+    rfl
+  actdR_eq := fun x b => by
+    change (P.PD K').actdR (GKinEquiv h x) b = (P.PD K).actdR (x : ↥(GK K)) b
+    rw [P.PD_actdR, P.PD_actdR]
+    rfl
+  φ_eq := fun b => by
+    change (P.PD K').φ b = (P.PD K).φ b
+    rw [P.PD_φ, P.PD_φ]
+  ι_eq := fun b => by
+    change (P.PD K').ι b = (P.PD K).ι b
+    rw [P.PD_ι, P.PD_ι]
+  Fil_eq := fun a => P.PD_Fil K' K a
+  p_eq := by
+    change (P.PD K').p = (P.PD K).p
+    rw [P.PD_p, P.PD_p]
+  t_eq := by
+    change (P.PD K').t = (P.PD K).t
+    rw [P.period_datum_t_eq, P.period_datum_t_eq]
+  χ_eq := fun x => by
+    apply Units.ext
+    change (((P.PD K').χ (GKinEquiv h x) : ℚ_[l]ˣ) : ℚ_[l]) = (((P.PD K).χ (x : ↥(GK K)) : ℚ_[l]ˣ) : ℚ_[l])
+    rw [P.PD_χ, P.PD_χ]
+    rfl
+  stableK₀' := hS
+
+instance Formalism.BasicNotions.Loc.charCb (l : ℕ) [Fact (Nat.Prime l)] :
+  CharP (Formalism.BasicNotions.Loc.Cb l) l := charP_of_injective_algebraMap' (OCb l) l
+
+abbrev Formalism.BasicNotions.Loc.WCb (l : ℕ) [Fact (Nat.Prime l)] : Type := WittVector l (Cb l)
+
+def Formalism.BasicNotions.Loc.inclW (l : ℕ) [Fact (Nat.Prime l)] :
+  Formalism.BasicNotions.Loc.Ainf l →+* Formalism.BasicNotions.Loc.WCb l := WittVector.map (algebraMap (OCb l) (Cb l))
+
+def Formalism.BasicNotions.Loc.autCb (l : ℕ) [Fact (Nat.Prime l)]
+  (g : Formalism.BasicNotions.Loc.OCb l ≃+* Formalism.BasicNotions.Loc.OCb l) :
+  Formalism.BasicNotions.Loc.Cb l ≃+* Formalism.BasicNotions.Loc.Cb l :=
+  IsLocalization.ringEquivOfRingEquiv (M := nonZeroDivisors (OCb l)) (T := nonZeroDivisors (OCb l))
+    (Cb l) (Cb l) g (MulEquivClass.map_nonZeroDivisors g)
+
+structure Formalism.BasicNotions.LocAinf (l : ℕ) [Fact l.Prime] (P : Formalism.BasicNotions.LocPrime l) : Type where
+
+  actC : GQ l →* (PadicComplex l ≃+* PadicComplex l)
+  actC_ext : ∀ (g : GQ l) (x : Om l), actC g (x : PadicComplex l) = ((g x : Om l) : PadicComplex l)
+  actC_norm : ∀ (g : GQ l) (y : PadicComplex l), ‖actC g y‖ = ‖y‖
+
+  actT : GQ l →* (OCb l ≃+* OCb l)
+  actT_coeff : ∀ (g : GQ l) (x : OCb l) (n : ℕ) (y : OC l),
+    PreTilt.coeff n x = Ideal.Quotient.mk (Ideal.span {((l : ℕ) : OC l)}) y →
+      ∃ y' : OC l, (y' : PadicComplex l) = actC g (y : PadicComplex l) ∧
+        PreTilt.coeff n (actT g x) = Ideal.Quotient.mk (Ideal.span {((l : ℕ) : OC l)}) y'
+
+  ζ : ℕ → OC l
+  ζ_zero : ζ 0 = 1
+  ζ_succ : ∀ n, ζ (n + 1) ^ l = ζ n
+  ζ_one : ζ 1 ≠ 1
+
+  ε : OCb l
+  ε_coeff : ∀ n, PreTilt.coeff n ε = Ideal.Quotient.mk (Ideal.span {((l : ℕ) : OC l)}) (ζ n)
+
+  ιA : Ainf l →+* P.R.B
+  ιA_inj : Function.Injective ιA
+  ιA_act : ∀ (g : GQ l) (a : Ainf l),
+    ιA (WittVector.map (actT g : OCb l ≃+* OCb l).toRingHom a) = P.actQ g (ιA a)
+  ιA_φ : ∀ a : Ainf l, ιA (WittVector.frobenius a) = P.φB (ιA a)
+
+  ζ_eq : ∀ m, ((ζ m : OC l) : PadicComplex l) = ((P.ζQ m : Om l) : PadicComplex l)
+
+  ainf_image_mem_filtration_zero : ∀ (K : FinExt l) (a : Ainf l), P.ιB (ιA a) ∈ (P.PD K).Fil 0
+  ainf_image_mem_filtration_one_iff : ∀ (K : FinExt l) (a : Ainf l), P.ιB (ιA a) ∈ (P.PD K).Fil 1 ↔
+    ∃ b : Ainf l, a = (∑ i ∈ Finset.range l,
+      (WittVector.teichmuller l ((frobeniusEquiv (OCb l) l).symm ε)) ^ i) * b
+
+  ιA_teich : ∀ (c : ↥(MaximalUnramifiedExtension l)) (m : ℕ), 0 < m → ¬ l ∣ m → (c : Om l) ^ m = 1 → ∀ xb : OCb l,
+    (∀ k : ℕ, ∃ y : OC l, (y : PadicComplex l) ^ (l ^ k) = ((c : Om l) : PadicComplex l) ∧ y ^ m = 1 ∧
+      PreTilt.coeff k xb = Ideal.Quotient.mk (Ideal.span {((l : ℕ) : OC l)}) y) →
+    ιA (WittVector.teichmuller l xb) = algebraMap ↥(MaximalUnramifiedExtension l) P.R.B c
+
+def Formalism.BasicNotions.LocAinf.actW {l : ℕ} [Fact (Nat.Prime l)]
+  {P : Formalism.BasicNotions.LocPrime l} (AI : Formalism.BasicNotions.LocAinf l P)
+  (g : Formalism.BasicNotions.Loc.GQ l) :
+  Formalism.BasicNotions.Loc.Ainf l →+* Formalism.BasicNotions.Loc.Ainf l := WittVector.map (AI.actT g).toRingHom
+
+def Formalism.BasicNotions.LocAinf.actWCb {l : ℕ} [Fact (Nat.Prime l)]
+  {P : Formalism.BasicNotions.LocPrime l} (AI : Formalism.BasicNotions.LocAinf l P)
+  (g : Formalism.BasicNotions.Loc.GQ l) :
+  Formalism.BasicNotions.Loc.WCb l →+* Formalism.BasicNotions.Loc.WCb l := WittVector.map (autCb l (AI.actT g)).toRingHom
+
+def Formalism.BasicNotions.LocAinf.εroot {l : ℕ} [Fact (Nat.Prime l)]
+  {P : Formalism.BasicNotions.LocPrime l} (AI : Formalism.BasicNotions.LocAinf l P) (s : ℕ) :
+  Formalism.BasicNotions.Loc.OCb l := ((frobeniusEquiv (OCb l) l).symm)^[s] AI.ε
+
+structure Formalism.BasicNotions.LocTied (l : ℕ) [Fact (Nat.Prime l)] (P : Formalism.BasicNotions.LocPrime l)
+  (AI : Formalism.BasicNotions.LocAinf l P) where
+
+  eB : P.R.B ≃+* Per.Bcris l
+
+  eD : P.R.BdR ≃+* Per.BdR l
+
+  zB : ∀ z : ℤ_[l], eB (algebraMap ℚ_[l] P.R.B (z : ℚ_[l])) = Per.zB l z
+
+  zD : ∀ z : ℤ_[l], eD (algebraMap ℚ_[l] P.R.BdR (z : ℚ_[l])) = Per.zD l z
+
+  om : ∀ x : Om l, ∃ y : Per.BdRp l, eD (algebraMap (Om l) P.R.BdR x) = algebraMap (Per.BdRp l) (Per.BdR l) y ∧
+    Per.θD l y = ((x : Om l) : ℂ_[l])
+
+  actB : ∀ (g : GQ l) (b : P.R.B), eB (P.actQ g b) = Per.σB g (eB b)
+
+  actD : ∀ (g : GQ l) (b : P.R.BdR), eD (P.actQdR g b) = Per.σD g (eD b)
+
+  frob : ∀ b : P.R.B, eB (P.φB b) = Per.φB l (eB b)
+
+  incl : Per.IsCrisDR l ((eD.toRingHom.comp (P.ιB : P.R.B →+* P.R.BdR)).comp eB.symm.toRingHom)
+
+  fil : ∀ (K : FinExt l) (a : ℤ) (x : P.R.BdR), x ∈ (P.PD K).Fil a ↔ eD x ∈ Per.FilD l a
+
+  t : ∃ y : Per.BdRp l, Per.IsLog l AI.ε y ∧ eD (P.ιB P.tB) = algebraMap (Per.BdRp l) (Per.BdR l) y
+
+  ιA : ∀ a : Ainf l, eB (AI.ιA a) = Per.aB l a
+
+structure Formalism.BasicNotions.Ranks extends Formalism.HC.Frame where
+  k : ℕ
+  m : ℕ
+  t : ℕ
+  k_even : Even k
+  m_even : Even m
+  t_odd : Odd t
+  two_le_m : 2 ≤ m
+  m_add_three_le_k : m + 3 ≤ k
+
+  rank_add_five_le : k + m - 1 + 5 ≤ t
+  three_m_lt_t : 3 * m < t
+
+  m_le_f : m ≤ 2 * ord
+  f_le_k : 2 * ord ≤ k
+
+  m_sq_le_N : m ^ 2 ≤ k + m * (t + 1)
+
+def Formalism.BasicNotions.Ranks.n (R : Formalism.BasicNotions.Ranks) : ℕ := R.ord
+
+def Formalism.BasicNotions.Ranks.f (R : Formalism.BasicNotions.Ranks) : ℕ := 2 * R.n
+
+def Formalism.BasicNotions.Ranks.r (R : Formalism.BasicNotions.Ranks) : ℕ := R.k + R.m - 1
+
+def Formalism.BasicNotions.Ranks.nV (R : Formalism.BasicNotions.Ranks) : ℕ := R.r + R.t
+
+def Formalism.BasicNotions.Ranks.N (R : Formalism.BasicNotions.Ranks) (j : ℕ) : ℕ := R.k + j * (R.t + 1)
+
+def Formalism.BasicNotions.Ranks.rS (R : Formalism.BasicNotions.Ranks) : ℕ := R.m / 2 - 1
+
+def Formalism.BasicNotions.Ranks.rankY (R : Formalism.BasicNotions.Ranks) (j : ℕ) : ℕ := R.r + j * R.t
+
+def Formalism.BasicNotions.Ranks.rankX' (R : Formalism.BasicNotions.Ranks) : ℕ := R.r + R.m * R.t
+
+def Formalism.BasicNotions.Ranks.sigY0 (R : Formalism.BasicNotions.Ranks) : ℕ × ℕ := (R.k + R.rS, R.rS + 1)
+
+def Formalism.BasicNotions.Ranks.sigW (R : Formalism.BasicNotions.Ranks) (j : ℕ) : ℕ × ℕ := (R.k + j - 1, R.m - j)
+
+structure Formalism.BasicNotions.HCParam (R : Ranks) where
+  u : Fin R.k → ℚ
+  v : Fin (R.k - 1) → ℚ
+  b : Fin R.m → ℚ
+  e : Fin R.m → ℚ
+
+  u_gt_v : ∀ i : Fin (R.k - 1), v i < u ⟨i.1, by omega⟩
+  v_gt_u : ∀ i : Fin (R.k - 1), u ⟨i.1 + 1, by omega⟩ < v i
+
+  u_last_gt : ∀ (h : 0 < R.k) (h' : 0 < R.m), -b ⟨0, h'⟩ < u ⟨R.k - 1, by omega⟩
+
+  gap_be : ∀ j : Fin R.m, ((R.t : ℚ) + 3) / 2 ≤ e j - b j
+
+  gap_eb : ∀ j : Fin R.m, ∀ h : j.1 + 1 < R.m, ((R.t : ℚ) + 3) / 2 ≤ b ⟨j.1 + 1, h⟩ - e j
+
+  e_int : ∀ j : Fin R.m, ∃ z : ℤ, e j = z
+
+  u_half : ∀ i : Fin R.k, ∃ z : ℤ, u i = z + 1 / 2
+  v_int : ∀ i : Fin (R.k - 1), ∃ z : ℤ, v i = z
+  b_int : ∀ j : Fin R.m, ∃ z : ℤ, b j = z
+
+def Formalism.BasicNotions.sExp (R : Ranks) (ej : ℚ) (j : ℕ) : ℚ := ej - (R.N (j - 1) : ℚ) / 2
+
+def Formalism.BasicNotions.sExp' (R : Ranks) (ej : ℚ) (j : ℕ) : ℚ := ej - (R.N j : ℚ) / 2
+
+def Formalism.BasicNotions.wG (R : Ranks) (ej : ℚ) (j : ℕ) : ℚ := ej - (R.k : ℚ) / 2 - (2 * (j : ℚ) - 1) * ((R.t : ℚ) + 1) / 2
+
+def Formalism.BasicNotions.RankBaseSpaceEq : Prop := ∀ R : Ranks, R.N 0 + 1 + 2 * R.rS = R.r
+
+def Formalism.BasicNotions.SignatureBaseSpaceSum : Prop := ∀ R : Ranks, R.sigY0.1 + R.sigY0.2 = R.r
+
+def Formalism.BasicNotions.FactSigW : Prop := ∀ R : Ranks, ∀ j, 1 ≤ j → j ≤ R.m → (R.sigW j).1 + (R.sigW j).2 = R.r
+
+def Formalism.BasicNotions.SignatureBaseMiddleEq : Prop := ∀ R : Ranks, R.sigY0 = R.sigW (R.m / 2)
+
+def Formalism.BasicNotions.FactWmDef : Prop := ∀ R : Ranks, (R.sigW R.m).2 = 0 ∧ (R.sigW R.m).1 = R.r
+
+structure Formalism.BasicNotions.Rows.OLat (O : Type) [CommRing O] (φ : O →+* ℂ) (V : Type) [AddCommGroup V]
+  [Module ℂ V] : Type where
+  gen : Finset V
+  span_top : Submodule.span ℂ (gen : Set V) = ⊤
+
+def Formalism.BasicNotions.Rows.OLat.carrier {O : Type} [CommRing O] {φ : O →+* ℂ} {V : Type}
+  [AddCommGroup V] [Module ℂ V] (L : Formalism.BasicNotions.Rows.OLat O φ V) : Set V :=
+  {x | ∃ c : V → O, x = ∑ v ∈ L.gen, φ (c v) • v}
+
+structure Formalism.BasicNotions.Rows.Places (LL : Type) [Field LL] : Type 1 where
+  Pl : Type
+  val : Pl → AddValuation LL (WithTop ℤ)
+  conj : Pl → Pl
+  conj_conj : ∀ w, conj (conj w) = w
+  resChar : Pl → ℕ
+  resChar_prime : ∀ w, (resChar w).Prime
+  ramIdx : Pl → ℕ
+  ramIdx_pos : ∀ w, 0 < ramIdx w
+
+  val_surj : ∀ w (n : ℤ), ∃ x : LL, val w x = ((n : ℤ) : WithTop ℤ)
+
+  val_resChar : ∀ w, val w ((resChar w : ℕ) : LL) = (((ramIdx w : ℕ) : ℤ) : WithTop ℤ)
+
+def Formalism.BasicNotions.Rows.unitRule {LL : Type} [Field LL]
+  (P : Formalism.BasicNotions.Rows.Places LL) (w : P.Pl) (x : ℚ) : ℚ :=
+  (P.ramIdx w : ℚ) * x
+
+structure Formalism.BasicNotions.Rows.Data (R : Ranks) : Type 1 where
+
+  LL : Type
+  [instLL : Field LL]
+  embLL : LL →+* ℂ
+  places : Places LL
+
+  O : Type
+  [instO : CommRing O]
+  OtoLL : O →+* LL
+
+  Tau : Type
+  [instTau : Fintype Tau]
+  card_Tau : Fintype.card Tau = R.f
+
+  Tup : Type
+  mu0 : Tup
+  muStar : Tup
+  muStar' : Tup
+  muAt : places.Pl → Tup
+  muAt_conj : ∀ w, muAt (places.conj w) = muAt w
+
+  muTw : places.Pl → Tup
+  muTw_conj : ∀ w, muTw (places.conj w) = muTw w
+  muAt_or : ∀ w, muAt w = mu0 ∨ muAt w = muTw w
+
+  EE : Type
+  [instEE : NormedAddCommGroup EE]
+  [instEEi : InnerProductSpace ℂ EE]
+  [instEEf : FiniteDimensional ℂ EE]
+  Drows : ℕ
+  onb : OrthonormalBasis (Fin Drows) ℂ EE
+  Dall : ℕ
+  delp : ℝ
+  delp_le_one : delp ≤ 1
+  D_eq : (Drows : ℝ) = (1 - delp) * Dall
+
+  EE0 : Type
+  [instEE0 : NormedAddCommGroup EE0]
+  [instEE0i : InnerProductSpace ℂ EE0]
+  [instEE0f : FiniteDimensional ℂ EE0]
+  D0 : ℕ
+  onb0 : OrthonormalBasis (Fin D0) ℂ EE0
+
+  FT : Type
+  [instFT : Fintype FT]
+  [instFTd : DecidableEq FT]
+  ft : Fin Drows → FT
+  ft0 : Fin D0 → FT
+  Dstar : ℝ
+
+  Amb : Tup → Type
+  [instAmb : ∀ μ, NormedAddCommGroup (Amb μ)]
+  [instAmbi : ∀ μ, InnerProductSpace ℂ (Amb μ)]
+  [instAmbf : ∀ μ, FiniteDimensional ℂ (Amb μ)]
+
+  Mult : Tup → ℕ → Type
+  [instMult : ∀ μ j, NormedAddCommGroup (Mult μ j)]
+  [instMulti : ∀ μ j, InnerProductSpace ℂ (Mult μ j)]
+  [instMultf : ∀ μ j, FiniteDimensional ℂ (Mult μ j)]
+  multZero : ∀ μ, Mult μ 0 ≃ₗᵢ[ℂ] EE
+  multTop : ∀ μ, Mult μ R.m ≃ₗᵢ[ℂ] Amb μ
+
+  io : ∀ μ j, Mult μ (j + 1) →ₗ[ℂ] Mult μ j
+
+  Mtilde : ∀ μ, OLat O (embLL.comp OtoLL) (Amb μ)
+
+  eOp : ∀ μ, Amb μ →ₗ[ℂ] Amb μ
+  eOp_idem : ∀ μ, eOp μ ∘ₗ eOp μ = eOp μ
+
+  eOp_sa : ∀ μ, (eOp μ).IsSymmetric
+  restRowsFiniteGroupCard : ℕ
+  restRowsFiniteGroupCard_pos : 0 < restRowsFiniteGroupCard
+
+  Word : Type
+
+  Mu : Word → Type
+  [instMu : ∀ u, NormedAddCommGroup (Mu u)]
+  [instMui : ∀ u, InnerProductSpace ℂ (Mu u)]
+  [instMuf : ∀ u, FiniteDimensional ℂ (Mu u)]
+  perCol : ∀ u (μ : Tup), Mu u → Amb μ → ℂ
+
+  Bu : ∀ u, Mu u → EE → ℂ
+
+  ze : Word → Tup → LLˣ
+  rowsRest_wordColumnUnit_baseTuple : ∀ u, ze u mu0 = 1
+
+  Mj : ℕ → Type
+  [instMj : ∀ j, NormedAddCommGroup (Mj j)]
+  [instMji : ∀ j, InnerProductSpace ℂ (Mj j)]
+  [instMjf : ∀ j, FiniteDimensional ℂ (Mj j)]
+
+  MjLat : ∀ j, OLat O (embLL.comp OtoLL) (Mj j)
+
+  kaBig : ∀ j, Tau → Fin (R.sigW j).1 → ℤ
+  kaSmall : ∀ j, Tau → Fin (R.sigW j).2 → ℤ
+
+  Mt : Tup → ℕ → Type
+  [instMt : ∀ μ j, NormedAddCommGroup (Mt μ j)]
+  [instMti : ∀ μ j, InnerProductSpace ℂ (Mt μ j)]
+  [instMtf : ∀ μ j, FiniteDimensional ℂ (Mt μ j)]
+  MtLat : ∀ μ j, OLat O (embLL.comp OtoLL) (Mt μ j)
+
+  MtL : Tup → ℕ → Type
+  [instMtL : ∀ μ j, AddCommGroup (MtL μ j)]
+  [instMtLm : ∀ μ j, Module LL (MtL μ j)]
+  jMt : ∀ μ j, MtL μ j →ₛₗ[embLL] Mt μ j
+  jMt_basis : ∀ μ j, ∀ b : Module.Basis (Module.Free.ChooseBasisIndex LL (MtL μ j)) LL (MtL μ j),
+    LinearIndependent ℂ (fun i => jMt μ j (b i)) ∧ Submodule.span ℂ (Set.range (fun i => jMt μ j (b i))) = ⊤
+  MtLat_sub : ∀ μ j, ∀ x ∈ (MtLat μ j).gen, x ∈ Set.range (jMt μ j)
+
+  eMt : ∀ μ j, Mt μ j →ₗ[ℂ] Mt μ j
+  eMt_idem : ∀ μ j, eMt μ j ∘ₗ eMt μ j = eMt μ j
+  eMt_sa : ∀ μ j, (eMt μ j).IsSymmetric
+
+  eMt_LL : ∀ μ j (x : MtL μ j), ∃ y : MtL μ j, jMt μ j y = eMt μ j (jMt μ j x)
+
+  thetaP : ∀ μ j, Mt μ j →ₗ[ℂ] Mj j
+
+  isot : ∀ j, FT → Submodule ℂ (Mj j)
+
+  lamP : Tup → ℕ → FT → ℝ
+
+  Ij : Tup → ℕ → places.Pl → ℤ
+  jw : Tup → ℕ → places.Pl → ℤ
+
+  etaJ : ℕ → places.Pl → ℚ
+
+  etaJ_nonneg : ∀ j w, 0 ≤ etaJ j w
+
+  shaLen : ℕ → ℕ → ℚ
+
+  shaLen_nonneg : ∀ l e, 0 ≤ shaLen l e
+
+def Formalism.BasicNotions.Rows.Data.phiO {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) : D.O →+* ℂ := D.embLL.comp D.OtoLL
+
+def Formalism.BasicNotions.Rows.Data.downTo {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) (j : ℕ) : D.Mult μ j →ₗ[ℂ] D.Mult μ 0
+  | 0 => LinearMap.id
+  | j + 1 => (downTo μ j).comp (D.io μ j)
+
+noncomputable def Formalism.BasicNotions.Rows.Data.iota {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : D.Amb μ →ₗ[ℂ] D.EE :=
+  (D.multZero μ).toLinearEquiv.toLinearMap ∘ₗ D.downTo μ R.m ∘ₗ
+    (D.multTop μ).symm.toLinearEquiv.toLinearMap
+
+noncomputable def Formalism.BasicNotions.Rows.Data.thetaUp {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : D.EE →ₗ[ℂ] D.Amb μ := LinearMap.adjoint (D.iota μ)
+
+def Formalism.BasicNotions.Rows.Data.V0 {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : Submodule ℂ (D.Amb μ) := LinearMap.range (D.eOp μ)
+
+noncomputable def Formalism.BasicNotions.Rows.Data.Usp {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : Submodule ℂ (D.Amb μ) := D.V0 μ ⊓ LinearMap.ker (D.iota μ)
+
+noncomputable def Formalism.BasicNotions.Rows.Data.Qsp {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : Submodule ℂ (D.Amb μ) := D.V0 μ ⊓ (D.Usp μ)ᗮ
+
+noncomputable def Formalism.BasicNotions.Rows.Data.LamSet {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : Set (D.Amb μ) :=
+  (fun x => (D.Qsp μ).starProjection x) '' ((D.Mtilde μ).carrier ∩ (D.V0 μ : Set (D.Amb μ)))
+
+noncomputable def Formalism.BasicNotions.Rows.Data.RRset {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) : Set D.EE := D.iota μ '' D.LamSet μ
+
+noncomputable def Formalism.BasicNotions.Rows.Data.thetaT {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (μ : D.Tup) (j : ℕ) : D.Mj j →ₗ[ℂ] D.Mt μ j :=
+  LinearMap.adjoint (D.thetaP μ j)
+
+def Formalism.BasicNotions.Rows.Data.IsotypicPart {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (π : D.FT) : Submodule ℂ D.EE0 :=
+  Submodule.span ℂ (D.onb0 '' {σ | D.ft0 σ = π})
+
+def Formalism.BasicNotions.Rows.Data.zeC {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (u : D.Word) (μ : D.Tup) : ℂ := D.embLL (D.ze u μ : D.LL)
+
+def Formalism.BasicNotions.Rows.Data.Aj {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (j : ℕ) (w : D.places.Pl) : ℤ :=
+  D.Ij (D.muAt w) j w + D.Ij (D.muAt w) j (D.places.conj w) + D.jw (D.muAt w) j w
+
+def Formalism.BasicNotions.Rows.Data.VV {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) (l : ℕ) : ℚ := ∑ e ∈ Finset.Ico 1 R.t, D.shaLen l e
+
+def Formalism.BasicNotions.Rows.BuDef {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) : Prop :=
+  ∀ u (φ : D.Mu u) (F : D.Amb D.mu0), F ∈ D.V0 D.mu0 → D.perCol u D.mu0 φ F = D.Bu u φ (D.iota D.mu0 F)
+
+def Formalism.BasicNotions.Rows.LamPDef {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) : Prop :=
+  ∀ μ j, 1 ≤ j → j ≤ R.m → ∀ σ, ∀ x ∈ D.isot j σ, D.thetaP μ j (D.thetaT μ j x) = ((D.lamP μ j σ : ℝ) : ℂ) • x
+
+def Formalism.BasicNotions.Rows.DelpNonneg {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) : Prop := 0 ≤ D.delp
+
+def Formalism.BasicNotions.Rows.AIntegral {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) : Prop :=
+  ∀ μ x, x ∈ (D.Mtilde μ).carrier → ((D.restRowsFiniteGroupCard : ℂ) • D.eOp μ x) ∈ (D.Mtilde μ).carrier
+
+def Formalism.BasicNotions.Rows.ZeUnit {R : Formalism.BasicNotions.Ranks}
+  (D : Formalism.BasicNotions.Rows.Data R) : Prop :=
+  ∀ u w, D.places.val w (D.ze u (D.muAt w) : D.LL) = 0 ∧
+    D.places.val (D.places.conj w) (D.ze u (D.muAt w) : D.LL) = 0
+
+def Formalism.BasicNotions.IsOmegaLeb {P Q : ℕ}
+  (lam : MeasureTheory.Measure ↥(Formalism.BasicNotions.lieU P Q)) : Prop :=
+  lam.IsAddHaarMeasure ∧
+    ((lam.prod lam).map (fun ab : lieU P Q × lieU P Q =>
+      entries ((ab.1 : Matrix (Fin P ⊕ Fin Q) (Fin P ⊕ Fin Q) ℂ) +
+        Complex.I • (ab.2 : Matrix (Fin P ⊕ Fin Q) (Fin P ⊕ Fin Q) ℂ)))) = volume
+
+def Formalism.BasicNotions.ballU (P Q : ℕ) (r : ℝ) : Set ↥(Formalism.BasicNotions.lieU P Q) :=
+  {X | ∑ i, ∑ j, ‖(X : Matrix (Fin P ⊕ Fin Q) (Fin P ⊕ Fin Q) ℂ) i j‖ < r}
+
+def Formalism.BasicNotions.OmegaDensity {P Q : ℕ}
+  (μ : MeasureTheory.Measure (Formalism.BasicNotions.UpqT P Q)) (c : ENNReal) : Prop :=
+  ∃ lam : Measure (lieU P Q), IsOmegaLeb lam ∧
+    Tendsto (fun r : ℝ => μ {g | ∃ X ∈ ballU P Q r, UpqT.mat g =
+      NormedSpace.exp (X : Matrix (Fin P ⊕ Fin Q) (Fin P ⊕ Fin Q) ℂ)} /
+      lam (ballU P Q r)) (𝓝[>] 0) (𝓝 c)
+
+structure Formalism.BasicNotions.CDHaar where
+  cd : ∀ P Q : ℕ, Measure (UpqT P Q)
+  haar : ∀ P Q, (cd P Q).IsHaarMeasure
+  prob : ∀ N, IsProbabilityMeasure (cd N 0)
+  trick : ∀ P Q, ∃ c : ENNReal, c ≠ 0 ∧ c ≠ ⊤ ∧ OmegaDensity (cd P Q) c ∧ OmegaDensity (cd (P + Q) 0) c
+
+def Formalism.BasicNotions.ccIdeal {O X : Type} [CommRing O] (T : Subalgebra O (X → O)) (Z : Finset X) :
+  Ideal ↥T :=
+  RingHom.ker ((RingHom.pi (fun y : {x // x ∉ Z} => Pi.evalRingHom (fun _ : X => O) y.1)).comp
+    T.val.toRingHom)
+
+def Formalism.BasicNotions.ccAt {O X : Type} [CommRing O] (T : Subalgebra O (X → O)) (Z : Finset X)
+  (π : X) : Ideal O :=
+  Ideal.map ((Pi.evalRingHom (fun _ : X => O) π).comp T.val.toRingHom) (ccIdeal T Z)
+
+def Formalism.BasicNotions.lenUnit {O : Type} [CommRing O] (l : ℕ) (M : Type) [AddCommGroup M]
+  [Module O M] : ℚ :=
+  ((Module.length O M).toNat : ℚ) / ((Module.length O (O ⧸ Ideal.span {(l : O)})).toNat : ℚ)
+
+def Formalism.BasicNotions.placesOver (E : Type) [Field E] [NumberField E] (p : ℕ) :
+  Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)) :=
+  {v | ((p : ℕ) : 𝓞 E) ∈ v.asIdeal}
+
+abbrev Formalism.BasicNotions.KmodO (O : Type) [CommRing O] [IsDomain O] : Type :=
+  FractionRing O ⧸ LinearMap.range (Algebra.linearMap O (FractionRing O))
+
+def Formalism.BasicNotions.IsConjPl {R : Formalism.BasicNotions.Ranks}
+  (H : Formalism.BasicNotions.Host R)
+  (w w' : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers H.E)) : Prop :=
+  ∀ x y : 𝓞 H.E, (y : H.E) = H.conj (x : H.E) → (x ∈ w.asIdeal ↔ y ∈ w'.asIdeal)
+
+def Formalism.BasicNotions.TameGenAt {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  (A : ValuationSubring Ω) (γ : Formalism.ConjugateSelfDual.G E Ω) : Prop :=
+  γ ∈ Ine (F := E) A ∧ ((Ine (F := E) A : Subgroup (G E Ω)) : Set (G E Ω)) ⊆
+    closure ((Subgroup.closure (insert γ {σ : G E Ω | ∀ y : Ω, y ≠ 0 → A.valuation (σ y / y - 1) < 1}) :
+      Subgroup (G E Ω)) : Set (G E Ω))
+
+def Formalism.BasicNotions.IsSplitPl {R : Formalism.BasicNotions.Ranks}
+  (H : Formalism.BasicNotions.Host R)
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers H.E)) : Prop :=
+  ∃ x : 𝓞 H.E, x ∈ v.asIdeal ∧ ∀ y : 𝓞 H.E, (y : H.E) = H.conj (x : H.E) → y ∉ v.asIdeal
+
+structure Formalism.BasicNotions.NData (R : Formalism.BasicNotions.Ranks) (H : Formalism.BasicNotions.Host R)
+  (what₂ : Formalism.BasicNotions.Rows.Data R) : Type 1 where
+
+  Om : Type
+  [instOm : Field Om]
+  [algOm : Algebra H.E Om]
+  [acOm : IsAlgClosure H.E Om]
+
+  plOm : Formalism.GaloisCohomology.Places H.E Om
+
+  ldat : ∀ (p : ℕ) [Fact p.Prime], Formalism.GaloisCohomology.LData H.E Om p
+
+  sha_eq : ∀ (p : ℕ) [Fact p.Prime] (e : ℕ), 0 < e → e < R.t → ∀ n : ℕ,
+    Formalism.GaloisCohomology.shaLen (ldat p) (e : ℤ) = (n : ℕ∞) → what₂.shaLen p e = (n : ℚ)
+
+  Loc : Type
+  l : Loc → ℕ
+  [lPrime : ∀ i, Fact (l i).Prime]
+  j : Loc → ℕ
+  j_range : ∀ i, 1 ≤ j i ∧ j i ≤ R.m
+  mu : Loc → what₂.Tup
+  w : Loc → what₂.places.Pl
+  w_l : ∀ i, what₂.places.resChar (w i) = l i
+
+  mu_w : ∀ i, mu i = what₂.muTw (w i)
+
+  w_tw : ∀ i, what₂.muAt (w i) ≠ what₂.mu0
+
+  locs : ℕ → what₂.places.Pl → Finset Loc
+  locs_mem : ∀ j' w' i, i ∈ locs j' w' ↔ j i = j' ∧ w i = w'
+
+  O : Loc → Type
+  [instO : ∀ i, CommRing (O i)]
+  [domO : ∀ i, IsDomain (O i)]
+  [dvrO : ∀ i, IsDiscreteValuationRing (O i)]
+  [algO : ∀ i, Algebra ℤ_[l i] (O i)]
+  [finO : ∀ i, Module.Finite ℤ_[l i] (O i)]
+  [topO : ∀ i, TopologicalSpace (O i)]
+  [trO : ∀ i, IsTopologicalRing (O i)]
+  O_adic : ∀ i, IsAdic (IsLocalRing.maximalIdeal (O i))
+  O_complete : ∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (O i)) (O i)
+
+  embK : ∀ i, what₂.LL →+* FractionRing (O i)
+  embK_w : ∀ i (x : what₂.LL), 0 ≤ what₂.places.val (w i) x ↔
+    embK i x ∈ (algebraMap (O i) (FractionRing (O i))).range
+
+  X : Loc → Type
+  [finX : ∀ i, Fintype (X i)]
+  [neX : ∀ i, Nonempty (X i)]
+  T : ∀ i, Subalgebra (O i) (X i → O i)
+  T_local : ∀ i, IsLocalRing (T i)
+  T_sep : ∀ i (x y : X i), x ≠ y → ∃ f ∈ T i, (f : X i → O i) x ≠ (f : X i → O i) y
+
+  Mt : Loc → Type
+  [acgMt : ∀ i, AddCommGroup (Mt i)]
+  [modMt : ∀ i, Module (O i) (Mt i)]
+  [freeMt : ∀ i, Module.Free (O i) (Mt i)]
+  [finMt : ∀ i, Module.Finite (O i) (Mt i)]
+  act : ∀ i, T i →ₐ[O i] Module.End (O i) (Mt i)
+  act_inj : ∀ i, Function.Injective (act i)
+
+  prMt : ∀ i, what₂.MtL (mu i) (j i) →ₛₗ[embK i] TensorProduct (O i) (FractionRing (O i)) (Mt i)
+  prMt_span : ∀ i, Submodule.span (FractionRing (O i)) (Set.range (prMt i)) = ⊤
+  prMt_lat : ∀ i, Submodule.span (O i)
+      (prMt i '' {x | what₂.jMt (mu i) (j i) x ∈ (what₂.MtLat (mu i) (j i)).gen}) =
+    LinearMap.range (TensorProduct.mk (O i) (FractionRing (O i)) (Mt i) 1)
+
+  eig_ne : ∀ i x, heckeEig (T i) (act i) x ≠ ⊥
+
+  chi : ∀ i, ℕ → (G H.E Om →* (O i)ˣ)
+  chi_cont : ∀ i c, Continuous (fun g => ((chi i c g : (O i)ˣ) : O i))
+
+  chi_def : ∀ i c, 1 ≤ c → c ≤ R.t → chi i c = chi i 1 *
+    ((Units.map (algebraMap ℤ_[l i] (O i)).toMonoidHom).comp
+      (cycZ (F := H.E) (Ω := Om) (l i))) ^ (-((c : ℤ) - 1))
+
+  Z : ∀ i, Finset (X i)
+  Zgood : ∀ i, Finset (X i)
+
+  s0 : Loc → ℕ
+  restNLevelExponent_of_odd : ∀ i, l i ≠ 2 → s0 i = max 1 (H.QS.factorization (l i))
+  restNLevelExponent_of_two : ∀ i, l i = 2 → s0 i = H.QS.factorization 2
+
+  S : Loc → Finset (HeightOneSpectrum (𝓞 H.E))
+  Q : Loc → Finset (HeightOneSpectrum (𝓞 H.E))
+
+  SQ_split : ∀ i v, v ∈ S i ∨ v ∈ Q i → IsSplitPl H v
+  SQ_disj : ∀ i, Disjoint (S i) (Q i)
+  SQ_l : ∀ i v, v ∈ S i ∨ v ∈ Q i → v ∉ placesOver H.E (l i)
+
+  S_def : ∀ i v, v ∈ S i ↔ (v ∈ placesOver H.E (H.g 0) ∨ v ∈ placesOver H.E (H.g 1) ∨
+      v ∈ placesOver H.E (if l i = H.pde then H.pde' else H.pde)) ∧ v ∉ placesOver H.E (l i)
+
+  hT : ∀ i, HeightOneSpectrum (𝓞 H.E) → ℕ → T i
+  T_gen : ∀ i, Algebra.adjoin (O i) {f : X i → O i | ∃ v k, IsSplitPl H v ∧
+      v ∉ placesOver H.E (l i) ∧ v ∉ S i ∧ v ∉ Q i ∧ 1 ≤ k ∧ k ≤ R.nV ∧ f = (hT i v k : X i → O i)} =
+    T i
+
+  gam0 : Loc → HeightOneSpectrum (𝓞 H.E) → G H.E Om
+  locNd_chebotarevPlace_mem : ∀ i v, gam0 i v ∈ Ine (F := H.E) (plOm.1 v)
+
+  restN_tameGenerator_generates : ∀ i v, v ∈ S i ∨ v ∈ Q i → TameGenAt (plOm.1 v) (gam0 i v)
+
+  chi_ram_Q : ∀ i, ∀ v ∈ Q i, ∃ g ∈ Ine (F := H.E) (plOm.1 v), chi i 1 g ≠ 1
+
+  Bj : Loc → Type
+  [acgBj : ∀ i, AddCommGroup (Bj i)]
+  [modBj : ∀ i, Module (O i) (Bj i)]
+  [freeBj : ∀ i, Module.Free (O i) (Bj i)]
+  [finBj : ∀ i, Module.Finite (O i) (Bj i)]
+
+  g_split : ∀ k, (placesOver H.E (H.g k)).ncard = Module.finrank ℚ H.E
+
+  PlG : Fin 2 → Type
+  [finPlG : ∀ k, Fintype (PlG k)]
+  card_PlG : ∀ k, Fintype.card (PlG k) = R.f
+
+  lab : ∀ k, what₂.FT → PlG k → Polynomial (ZMod (H.g k))
+  lab_monic : ∀ k σ v, (lab k σ v).Monic ∧ (lab k σ v).natDegree = R.r
+
+  chiT : ∀ k, PlG k → Fin R.m → (ZMod (H.g k))ˣ
+
+def Formalism.BasicNotions.NData.Bj_rank {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) : Prop := ∀ i, Module.finrank (N.O i) (N.Bj i) = Module.finrank ℂ (what₂.Mj (N.j i))
+
+def Formalism.BasicNotions.NData.ShaFin {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) : Prop := ∀ (p : ℕ) [Fact p.Prime] (e : ℕ), 0 < e → e < R.t →
+  Formalism.GaloisCohomology.shaLen (N.ldat p) (e : ℤ) ≠ ⊤
+
+def Formalism.BasicNotions.NData.ShaFinOdd {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) : Prop := ∀ (p : ℕ) [Fact p.Prime] (e : ℕ), p ≠ 2 → 0 < e → e < R.t →
+  Formalism.GaloisCohomology.shaLen (N.ldat p) (e : ℤ) ≠ ⊤
+
+def Formalism.BasicNotions.NData.eigSum {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) (i : N.Loc) (Y : Set (N.X i)) :
+  Submodule (FractionRing (N.O i)) (TensorProduct (N.O i) (FractionRing (N.O i)) (N.Mt i)) :=
+  ⨆ x ∈ Y, heckeEig (N.T i) (N.act i) x
+
+def Formalism.BasicNotions.NData.MtUp {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) (i : N.Loc) :
+  Submodule (N.O i) (TensorProduct (N.O i) (FractionRing (N.O i)) (N.Mt i)) :=
+  (N.eigSum i ↑(N.Zgood i)).restrictScalars (N.O i) ⊓
+    (N.MtIn i ⊔ (N.eigSum i (↑(N.Zgood i))ᶜ).restrictScalars (N.O i))
+
+def Formalism.BasicNotions.NData.MtLow {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) (i : N.Loc) :
+  Submodule (N.O i) (TensorProduct (N.O i) (FractionRing (N.O i)) (N.Mt i)) :=
+  N.MtIn i ⊓ (N.eigSum i ↑(N.Zgood i)).restrictScalars (N.O i)
+
+def Formalism.BasicNotions.NData.etaLoc {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) (i : N.Loc) : ℚ :=
+  lenUnit (O := N.O i) (N.l i) (↥(N.MtUp i) ⧸ (N.MtLow i).comap (N.MtUp i).subtype)
+
+def Formalism.BasicNotions.NData.cc {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) (i : N.Loc) : Ideal ↥(N.T i) := ccIdeal (N.T i) (N.Z i)
+
+def Formalism.BasicNotions.NData.vcc {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) (i : N.Loc) (π : N.X i) : ℚ :=
+  lenUnit (O := N.O i) (N.l i) (N.O i ⧸ ccAt (N.T i) (N.Z i) π)
+
+def Formalism.BasicNotions.NData.mult {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) (i : N.Loc) (π : N.X i) : ℕ := heckeMult (N.T i) (N.act i) π
+
+def Formalism.BasicNotions.IsCMConjOm (E Ω : Type) [Field E] [Field Ω] [Algebra E Ω] (c : Ω ≃+* Ω) :
+  Prop :=
+  (∃ j : Ω →+* ℂ, ∀ x, j (c x) = starRingEnd ℂ (j x)) ∧
+    ∀ x : E, ∃ y : E, c (algebraMap E Ω x) = algebraMap E Ω y
+
+def Formalism.BasicNotions.AntiHom {E Ω : Type} [Field E] [Field Ω] [Algebra E Ω] {A : Type}
+  [CommGroup A] (c : Ω ≃+* Ω) (φ : Formalism.ConjugateSelfDual.G E Ω →* A) : Prop :=
+  ∀ g g' : G E Ω, (∀ x, g' x = c (g (c.symm x))) → φ g' = (φ g)⁻¹
+
+def Formalism.BasicNotions.RamExactly {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  {A : Type} [Group A] (φ : Formalism.ConjugateSelfDual.G E Ω →* A)
+  (Q : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E))) : Prop :=
+  ∀ v : HeightOneSpectrum (𝓞 E), ∀ A : ValuationSubring Ω, IsPlaceOver A v →
+    ((∃ σ ∈ Ine (F := E) A, φ σ ≠ 1) ↔ v ∈ Q)
+
+structure Formalism.BasicNotions.NTw (R : Formalism.BasicNotions.Ranks) (H : Formalism.BasicNotions.Host R)
+  (what₂ : Formalism.BasicNotions.Rows.Data R) [NumberField what₂.LL] [StarRing what₂.LL]
+  (LL0 : IntermediateField ℚ what₂.LL) (N : Formalism.BasicNotions.NData R H what₂) : Type 1 where
+
+  cc : N.Om ≃+* N.Om
+  cc_cm : IsCMConjOm H.E N.Om cc
+
+  Tw : Type
+  l : Tw → ℕ
+  [lPrime : ∀ i, Fact (l i).Prime]
+
+  O0 : Tw → Type
+  [crO0 : ∀ i, CommRing (O0 i)]
+  [twistBaseCoefficientRing_isDomain : ∀ i, IsDomain (O0 i)]
+  [twistBaseCoefficientRing_isDVR : ∀ i, IsDiscreteValuationRing (O0 i)]
+  [algO0 : ∀ i, Algebra ℤ_[l i] (O0 i)]
+  [twistBaseCoefficientRing_finite_padic : ∀ i, Module.Finite ℤ_[l i] (O0 i)]
+  twistBaseCoefficientRing_residueField_finite : ∀ i, Finite (IsLocalRing.ResidueField (O0 i))
+  [topO0 : ∀ i, TopologicalSpace (O0 i)]
+  [twistBaseCoefficientRing_topologicalRing : ∀ i, IsTopologicalRing (O0 i)]
+  twistBaseCoefficientRing_isAdic : ∀ i, IsAdic (IsLocalRing.maximalIdeal (O0 i))
+
+  emb0 : ∀ i, LL0 →+* FractionRing (O0 i)
+  emb0b : ∀ i, LL0 →+* FractionRing (O0 i)
+  restX_coefficientEmbedding_conj : ∀ i (x y : LL0), (y : what₂.LL) = star (x : what₂.LL) → emb0b i x = emb0 i y
+
+  O : Tw → Type
+  [crO : ∀ i, CommRing (O i)]
+  [domO : ∀ i, IsDomain (O i)]
+  [dvrO : ∀ i, IsDiscreteValuationRing (O i)]
+  [algO : ∀ i, Algebra (O0 i) (O i)]
+  O_inj : ∀ i, Function.Injective (algebraMap (O0 i) (O i))
+
+  O_l : ∀ i, ((l i : ℕ) : O i) ∈ IsLocalRing.maximalIdeal (O i)
+  [topO : ∀ i, TopologicalSpace (O i)]
+  [trO : ∀ i, IsTopologicalRing (O i)]
+  O_adic : ∀ i, IsAdic (IsLocalRing.maximalIdeal (O i))
+  resO_ac : ∀ i, IsAlgClosed (IsLocalRing.ResidueField (O i))
+  O_complete : ∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (O i)) (O i)
+
+  Ok : Tw → ℕ → Type
+  [crOk : ∀ i k, CommRing (Ok i k)]
+  [domOk : ∀ i k, IsDomain (Ok i k)]
+  [dvrOk : ∀ i k, IsDiscreteValuationRing (Ok i k)]
+  [algOk : ∀ i k, Algebra (O i) (Ok i k)]
+  Ok_inj : ∀ i k, Function.Injective (algebraMap (O i) (Ok i k))
+  Ok_fin : ∀ i k, Module.Finite (O i) (Ok i k)
+  zk : ∀ i k, (Ok i k)ˣ
+  zk_prim : ∀ i k, IsPrimitiveRoot ((zk i k : Ok i k)) (l i ^ k)
+
+  Ok_gen : ∀ i k (x : FractionRing (Ok i k)), ∃ p : Polynomial (O i), ∃ d : O i, d ≠ 0 ∧
+    x * algebraMap (Ok i k) (FractionRing (Ok i k)) (algebraMap (O i) (Ok i k) d) =
+      algebraMap (Ok i k) (FractionRing (Ok i k)) (Polynomial.aeval (zk i k : Ok i k) p)
+
+  pD : Tw → Finset (HeightOneSpectrum (𝓞 H.E))
+  pD_eq : ∀ i, (pD i : Set (HeightOneSpectrum (𝓞 H.E))) =
+    placesOver H.E (if l i = H.pde then H.pde' else H.pde)
+  delta : ∀ i, G H.E N.Om →* (O0 i)ˣ
+
+  delta_open : ∀ i, IsOpen ((delta i).ker : Set (G H.E N.Om))
+  delta_anti : ∀ i, AntiHom cc (delta i)
+  delta_ram : ∀ i, RamExactly (delta i) ↑(pD i)
+  delta_15 : ∀ i, ∀ v ∈ pD i, ∀ A : ValuationSubring N.Om, IsPlaceOver A v →
+    Nat.card ((Ine (F := H.E) A).map (delta i)) = 15
+  delta_tame : ∀ i, ∀ v ∈ pD i, Ideal.absNorm v.asIdeal % 15 = 1
+
+  chi1 : ∀ i, ℕ → Bool → (G H.E N.Om →* (O0 i)ˣ)
+  twistCharacterFamily_continuous : ∀ i j b, Continuous (fun g => ((chi1 i j b g : (O0 i)ˣ) : O0 i))
+
+  twistCharacterFamily_unramified : ∀ i j b v, v ∉ placesOver H.E (l i) → (∀ k, v ∉ placesOver H.E (H.g k)) → v ∉ pD i →
+    ∀ A : ValuationSubring N.Om, IsPlaceOver A v → ∀ σ ∈ Ine (F := H.E) A, chi1 i j b σ = 1
+  twistCharacterFamily_at_auxiliaryPlaces : ∀ i j b, ∀ v ∈ pD i, ∀ A : ValuationSubring N.Om, IsPlaceOver A v →
+    ∀ σ ∈ Ine (F := H.E) A, chi1 i j b σ = if b then delta i σ else (delta i σ)⁻¹
+  twistCharacterFamily_tame : ∀ i j b k v, v ∈ placesOver H.E (H.g k) → v ∉ placesOver H.E (l i) →
+    ∀ A : ValuationSubring N.Om, IsPlaceOver A v → ∀ σ ∈ Ine (F := H.E) A,
+      chi1 i j b σ ^ (H.g k - 1) = 1
+
+  Sig : Tw → Type
+  [finSig : ∀ i, Fintype (Sig i)]
+  jS : ∀ i, Sig i → ℕ
+  jS_range : ∀ i s, 1 ≤ jS i s ∧ jS i s ≤ R.m
+  side : ∀ i, Sig i → Bool
+  rhoS : ∀ i, Sig i → (G H.E N.Om →* GL (Fin R.r) (O0 i))
+  rhoS_cont : ∀ i s, Continuous (fun g => ((rhoS i s g : GL (Fin R.r) (O0 i)) :
+    Matrix (Fin R.r) (Fin R.r) (O0 i)))
+
+  S0 : Tw → Finset (HeightOneSpectrum (𝓞 H.E))
+  twistExcludedPlaces_contains_residueChar : ∀ i, placesOver H.E (l i) ⊆ ↑(S0 i)
+  placesOver_subset_exceptional : ∀ i k, placesOver H.E (H.g k) ⊆ ↑(S0 i)
+  primes_subset_exceptional : ∀ i, pD i ⊆ S0 i
+
+  B : Tw → ℕ → Bool → Type
+  [acgB : ∀ i j b, AddCommGroup (B i j b)]
+  [modB : ∀ i j b, Module (O i) (B i j b)]
+  [freeB : ∀ i j b, Module.Free (O i) (B i j b)]
+  [finB : ∀ i j b, Module.Finite (O i) (B i j b)]
+  Theta : ∀ i j b, Submodule (O i) (B i j b)
+
+  ThetaPsi : ∀ i j b k, Finset (HeightOneSpectrum (𝓞 H.E)) → (G H.E N.Om →* (Ok i k)ˣ) →
+    Submodule (Ok i k) (TensorProduct (O i) (Ok i k) (B i j b))
+  ThetaPsi_one : ∀ i j b k, ThetaPsi i j b k ∅ 1 = (Theta i j b).baseChange (Ok i k)
+
+  hk : ∀ i j b, ℕ → HeightOneSpectrum (𝓞 H.E) → Module.End (O i) (B i j b)
+
+  hk_zero : ∀ i j b P, hk i j b 0 P = 1
+  hEig : ∀ i, Sig i → ℕ → HeightOneSpectrum (𝓞 H.E) → O i
+
+  abelian₂ : Tw → Type
+  [finLam : ∀ i, Fintype (abelian₂ i)]
+  jL : ∀ i, abelian₂ i → ℕ
+  sideL : ∀ i, abelian₂ i → Bool
+  s2 : ∀ i, abelian₂ i → ℤ
+  jL_range : ∀ i lam, 1 ≤ jL i lam ∧ jL i lam ≤ R.m
+
+  lamG : ∀ i, abelian₂ i → (G H.E N.Om →* (O i)ˣ)
+  lamG_cont : ∀ i lam, Continuous (fun g => ((lamG i lam g : (O i)ˣ) : O i))
+  lamG_unr : ∀ i lam v, v ∉ S0 i → ∀ A : ValuationSubring N.Om, IsPlaceOver A v →
+    ∀ σ ∈ Ine (F := H.E) A, lamG i lam σ = 1
+  lamG_pD : ∀ i lam, ∀ v ∈ pD i, ∀ A : ValuationSubring N.Om, IsPlaceOver A v →
+    ∀ σ ∈ Ine (F := H.E) A, ∃ n : ℕ,
+      (lamG i lam σ * (Units.map (algebraMap (O0 i) (O i)).toMonoidHom
+        (if sideL i lam then delta i σ else (delta i σ)⁻¹))⁻¹) ^ (Ideal.absNorm v.asIdeal ^ n) = 1
+
+  lamG_anti : ∀ i lam, AntiHom cc (lamG i lam)
+  Xv : ∀ i, abelian₂ i → HeightOneSpectrum (𝓞 H.E) → O i
+
+  Xv_def : ∀ i lam P, P ∉ S0 i → ∀ σ : G H.E N.Om, IsFrob (F := H.E) (N.plOm.1 P) (normV P) σ →
+    Xv i lam P = ((lamG i lam σ : (O i)ˣ) : O i)
+  qs : ∀ i, abelian₂ i → HeightOneSpectrum (𝓞 H.E) → FractionRing (O i)
+  qs_sq : ∀ i lam P, P ∉ S0 i → qs i lam P ^ 2 = ((Ideal.absNorm P.asIdeal : ℕ) : FractionRing (O i)) ^ (-(s2 i lam))
+
+  qs_conj : ∀ i lam P P', IsConjPl H P P' → qs i lam P = qs i lam P'
+
+  RCG : Tw → Finset (HeightOneSpectrum (𝓞 H.E)) → Type
+  [grpRCG : ∀ i Q, CommGroup (RCG i Q)]
+  [finRCG : ∀ i Q, Fintype (RCG i Q)]
+  RCG_l : ∀ i Q (x : RCG i Q), ∃ n : ℕ, x ^ (l i ^ n) = 1
+  art : ∀ i Q, G H.E N.Om →* RCG i Q
+  art_surj : ∀ i Q, Function.Surjective (art i Q)
+  art_cont : ∀ i Q, IsOpen ((art i Q).ker : Set (G H.E N.Om))
+  art_anti : ∀ i Q, AntiHom cc (art i Q)
+  art_unr : ∀ i Q v, v ∉ Q → ∀ A : ValuationSubring N.Om, IsPlaceOver A v →
+    ∀ σ ∈ Ine (F := H.E) A, art i Q σ = 1
+
+  art_univ : ∀ i Q, (∀ v ∈ Q, v ∉ placesOver H.E (l i)) → ∀ (A' : Type) [CommGroup A'] [Finite A'],
+    (∀ x : A', ∃ n : ℕ, x ^ (l i ^ n) = 1) → ∀ φ : G H.E N.Om →* A',
+    IsOpen (φ.ker : Set (G H.E N.Om)) → AntiHom cc φ →
+    (∀ v, v ∉ Q → ∀ A : ValuationSubring N.Om, IsPlaceOver A v → ∀ σ ∈ Ine (F := H.E) A, φ σ = 1) →
+    ∃ f : RCG i Q →* A', f.comp (art i Q) = φ
+  res : ∀ i (Q Q' : Finset (HeightOneSpectrum (𝓞 H.E))), Q' ⊆ Q → (RCG i Q →* RCG i Q')
+  res_art : ∀ i Q Q' (h : Q' ⊆ Q), (res i Q Q' h).comp (art i Q) = art i Q'
+
+  th : ∀ i Q, abelian₂ i → RCG i Q → FractionRing (O i)
+
+  twOf : N.Loc → Tw
+  twSide : N.Loc → Bool
+  twOf_l : ∀ a, l (twOf a) = N.l a
+  twist₂ : ∀ a, O0 (twOf a) →+* N.O a
+  twO_emb : ∀ a (x : LL0) (y : O0 (twOf a)),
+    algebraMap (O0 (twOf a)) (FractionRing (O0 (twOf a))) y =
+      (if twSide a then emb0 (twOf a) else emb0b (twOf a)) x →
+    N.embK a (x : what₂.LL) = algebraMap (N.O a) (FractionRank (N.O a)) (twist₂ a y)
+
+  psiL : ∀ a : N.Loc, G H.E N.Om →* (N.O a)ˣ
+  psiL_ord : ∀ a g, ∃ n : ℕ, psiL a g ^ (N.l a ^ n) = 1
+  psiL_open : ∀ a, IsOpen ((psiL a).ker : Set (G H.E N.Om))
+  psiL_anti : ∀ a, AntiHom cc (psiL a)
+  psiL_ram : ∀ a, RamExactly (psiL a) ↑(N.Q a)
+  psiL_l : ∀ a v, v ∈ placesOver H.E (N.l a) → ∀ A : ValuationSubring N.Om, IsPlaceOver A v →
+    ∀ σ ∈ Dec (F := H.E) A, psiL a σ = 1
+
+  chi_tw : ∀ a, N.chi a 1 =
+    (Units.map (twist₂ a).toMonoidHom).comp (chi1 (twOf a) (N.j a) (twSide a)) * psiL a
+
+def Formalism.BasicNotions.NTw.sig_eig {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  [NumberField what₂.LL] [StarRing what₂.LL] {LL0 : IntermediateField ℚ what₂.LL}
+  {N : Formalism.BasicNotions.NData R H what₂} (X : Formalism.BasicNotions.NTw R H what₂ LL0 N) :
+  Prop := ∀ i s, ∃ x : TensorProduct (X.O i) (FractionRank (X.O i)) (X.B i (X.jS i s) (X.side i s)), x ≠ 0 ∧
+    ∀ k P, 1 ≤ k → k ≤ R.r → IsSplitPl H P → P ∉ X.S0 i →
+      ((X.hk i (X.jS i s) (X.side i s) k P).lTensor (FractionRank (X.O i))) x =
+      algebraMap (X.O i) (FractionRank (X.O i)) (X.hEig i s k P) • x
+
+def Formalism.BasicNotions.NTw.sig_allB {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  [NumberField what₂.LL] [StarRing what₂.LL] {LL0 : IntermediateField ℚ what₂.LL}
+  {N : Formalism.BasicNotions.NData R H what₂} (X : Formalism.BasicNotions.NTw R H what₂ LL0 N) :
+  Prop := ∀ i j b (x : TensorProduct (X.O i) (FractionRank (X.O i)) (X.B i j b))
+      (ev : ℕ → HeightOneSpectrum (𝓞 H.E) → FractionRank (X.O i)), x ≠ 0 →
+    (∀ k P, 1 ≤ k → k ≤ R.r → IsSplitPl H P → P ∉ X.S0 i → ((X.hk i j b k P).lTensor (FractionRank (X.O i))) x = ev k P • x) →
+    ∃ s : X.Sig i, X.jS i s = j ∧ X.side i s = b ∧
+      ∀ k P, 1 ≤ k → k ≤ R.r → IsSplitPl H P → P ∉ X.S0 i →
+        algebraMap (X.O i) (FractionRank (X.O i)) (X.hEig i s k P) = ev k P
+
+def Formalism.BasicNotions.NTw.TwCover {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  [NumberField what₂.LL] [StarRing what₂.LL] {LL0 : IntermediateField ℚ what₂.LL}
+  {N : Formalism.BasicNotions.NData R H what₂} (X : Formalism.BasicNotions.NTw R H what₂ LL0 N) :
+  Prop := ∀ p : ℕ, p.Prime → ∀ w : HeightOneSpectrum (𝓞 ↥LL0), ((p : ℕ) : 𝓞 ↥LL0) ∈ w.asIdeal →
+  ∃ i, X.l i = p ∧ ∀ x : 𝓞 ↥LL0, x ∈ w.asIdeal ↔
+    ∃ y ∈ IsLocalRing.maximalIdeal (X.O0 i),
+      algebraMap (X.O0 i) (FractionRank (X.O0 i)) y = X.emb0 i (x : ↥LL0)
+
+structure Formalism.BasicNotions.Part (CG : ℕ → Type) where
+  a : ℕ
+  π : CG a
+  d : ℕ
+
+def Formalism.BasicNotions.heckePol {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) (i : N.Loc) (x : N.X i)
+  (w : Formalism.BasicNotions.PlE H) : Polynomial (N.O i) :=
+  X ^ R.nV + ∑ k ∈ Finset.Icc 1 R.nV,
+    C ((-1 : N.O i) ^ k * ((normV w : ℕ) : N.O i) ^ (k * (k - 1) / 2) *
+      ((N.hT i w k : N.X i → N.O i) x)) * X ^ (R.nV - k)
+
+def Formalism.BasicNotions.SplitOut {R : Formalism.BasicNotions.Ranks}
+  {H : Formalism.BasicNotions.Host R} {what₂ : Formalism.BasicNotions.Rows.Data R}
+  (N : Formalism.BasicNotions.NData R H what₂) (i : N.Loc) (w : Formalism.BasicNotions.PlE H) : Prop :=
+  IsSplitPl H w ∧ w ∉ placesOver H.E (N.l i) ∧ w ∉ N.S i ∧ w ∉ N.Q i
+
+structure Formalism.BasicNotions.NAut {R : Formalism.BasicNotions.Ranks} {H : Formalism.BasicNotions.Host R}
+  {what₂ : Formalism.BasicNotions.Rows.Data R} (N : Formalism.BasicNotions.NData R H what₂) where
+
+  iotaQ : ∀ i, FractionRank (N.O i) →+* Qbar (N.l i)
+  iotaQC : ∀ i, Qbar (N.l i) ≃+* ℂ
+  iota_LL : ∀ i x, iotaQC i (iotaQ i (N.embK i x)) = what₂.embLL x
+
+  iotaQ_alg : ∀ i (z : ℤ_[N.l i]), iotaQ i (algebraMap (N.O i) (FractionRank (N.O i))
+    (algebraMap ℤ_[N.l i] (N.O i) z)) = algebraMap ℚ_[N.l i] (Qbar (N.l i)) (z : ℚ_[N.l i])
+
+  LP : PlE H → Type
+  lpDim : ∀ {w}, LP w → ℕ
+  lpZero : ∀ w, LP w
+  lpSum : ∀ {w}, LP w → LP w → LP w
+
+  lpTw : ∀ {w}, LP w → ℝ → LP w
+
+  lpChar : ∀ {w}, LP w → LP w → LP w
+
+  lpUnr : ∀ w, Multiset ℂ → LP w
+
+  mono0 : ∀ {w}, LP w → Prop
+
+  unr : ∀ {w}, LP w → Prop
+
+  frobEig : ∀ {w}, LP w → Multiset ℂ
+  tempered : ∀ {w}, LP w → Prop
+
+  inePol : ∀ {w}, LP w → G H.E N.Om → Polynomial ℂ
+
+  items₂ : ∀ (k : Fin 2) (w : PlE H), LP w → Polynomial (ZMod (H.g k))
+  lpDim_zero : ∀ w, lpDim (lpZero w) = 0
+  lpDim_sum : ∀ {w} (a b : LP w), lpDim (lpSum a b) = lpDim a + lpDim b
+  lpDim_tw : ∀ {w} (a : LP w) (s : ℝ), lpDim (lpTw a s) = lpDim a
+  lpUnr_spec : ∀ w (m : Multiset ℂ), (0 : ℂ) ∉ m → unr (lpUnr w m) ∧ frobEig (lpUnr w m) = m ∧
+    lpDim (lpUnr w m) = Multiset.card m
+
+  unr_sum : ∀ {w} (a b : LP w), unr (lpSum a b) ↔ unr a ∧ unr b
+  monomial_sum_iff : ∀ {w} (a b : LP w), mono0 (lpSum a b) ↔ mono0 a ∧ mono0 b
+  frobEig_sum : ∀ {w} (a b : LP w), unr a → unr b → frobEig (lpSum a b) = frobEig a + frobEig b
+  unr_tw : ∀ {w} (a : LP w) (s : ℝ), unr (lpTw a s) ↔ unr a
+  monomial_twist_iff : ∀ {w} (a : LP w) (s : ℝ), mono0 (lpTw a s) ↔ mono0 a
+  frobEig_tw : ∀ {w} (a : LP w) (s : ℝ), unr a →
+    frobEig (lpTw a s) = (frobEig a).map (· * ((normV w : ℕ) : ℂ) ^ ((s : ℝ) : ℂ))
+  frobEig_char : ∀ {w} (a χ : LP w) (c : ℂ), unr a → unr χ → lpDim χ = 1 → frobEig χ = {c} →
+    frobEig (lpChar a χ) = (frobEig a).map (· * c)
+
+  lpDim_char : ∀ {w} (a χ : LP w), lpDim χ = 1 → lpDim (lpChar a χ) = lpDim a
+  unr_char : ∀ {w} (a χ : LP w), lpDim χ = 1 → unr a → unr χ → unr (lpChar a χ)
+  monomial_char_iff : ∀ {w} (a χ : LP w), lpDim χ = 1 → (mono0 (lpChar a χ) ↔ mono0 a)
+
+  lpZero_unr : ∀ w, unr (lpZero w)
+  frobEig_zero : ∀ w, frobEig (lpZero w) = 0
+  lpSum_zero : ∀ {w} (a : LP w), lpSum a (lpZero w) = a
+  lpSum_comm : ∀ {w} (a b : LP w), lpSum a b = lpSum b a
+  lpSum_assoc : ∀ {w} (a b c : LP w), lpSum (lpSum a b) c = lpSum a (lpSum b c)
+  lpTw_zero : ∀ {w} (a : LP w), lpTw a 0 = a
+  lpTw_add : ∀ {w} (a : LP w) (s t : ℝ), lpTw (lpTw a s) t = lpTw a (s + t)
+  lpTw_sum : ∀ {w} (a b : LP w) (s : ℝ), lpTw (lpSum a b) s = lpSum (lpTw a s) (lpTw b s)
+  unr_eq_lpUnr : ∀ {w} (a : LP w), unr a → a = lpUnr w (frobEig a)
+  unr_mono0 : ∀ {w} (a : LP w), unr a → mono0 a
+  frobEig_ne_zero : ∀ {w} (a : LP w), unr a → (0 : ℂ) ∉ frobEig a
+  frobEig_card : ∀ {w} (a : LP w), unr a → Multiset.card (frobEig a) = lpDim a
+
+  tempered_unr : ∀ {w} (a : LP w), unr a → (tempered a ↔ ∀ α ∈ frobEig a, ‖α‖ = 1)
+
+  inePol_sum : ∀ {w} (a b : LP w) σ, inePol (lpSum a b) σ = inePol a σ * inePol b σ
+  inePol_tw : ∀ {w} (a : LP w) (s : ℝ), ∀ σ ∈ Ine (F := H.E) (N.plOm.1 w), inePol (lpTw a s) σ = inePol a σ
+  unr_iff_ine : ∀ {w} (a : LP w), unr a ↔ mono0 a ∧
+    ∀ σ ∈ Ine (F := H.E) (N.plOm.1 w), inePol a σ = (X - 1) ^ lpDim a
+
+  inertiaCharpoly_zero : ∀ k w, items₂ k w (lpZero w) = 1
+  inertiaCharpoly_add : ∀ k w (a b : LP w), items₂ k w (lpSum a b) = items₂ k w a * items₂ k w b
+
+  CG : ℕ → Type
+
+  csd : ∀ {a}, CG a → Prop
+
+  ralg : ∀ {a}, CG a → Prop
+
+  locG : ∀ {a}, CG a → ∀ w, LP w
+  locG_dim : ∀ {a} (π : CG a) w, lpDim (locG π w) = a
+
+  locG_unr_ae : ∀ {a} (π : CG a), ∀ᶠ w in Filter.cofinite, unr (locG π w)
+
+  tw : ∀ {a}, CG a → CG 1 → CG a
+  locG_tw : ∀ {a} (π : CG a) (χ : CG 1) w, locG (tw π χ) w = lpChar (locG π w) (locG χ w)
+
+  infG : ∀ {a}, CG a → (H.E →+* ℂ) → Multiset ℂ
+  infG_card : ∀ {a} (π : CG a) τ, Multiset.card (infG π τ) = a
+
+  ralg_def : ∀ {a} (π : CG a), ralg π ↔ ∀ τ, (infG π τ).Nodup ∧
+    ∀ z ∈ infG π τ, ∃ n : ℤ, z = (n : ℂ) + ((a : ℂ) - 1) / 2
+
+  infG_tw : ∀ {a} (π : CG a) (χ : CG 1) τ (s : ℂ), infG χ τ = {s} → infG (tw π χ) τ = (infG π τ).map (· + s)
+  csd_tw : ∀ {a} (π : CG a) (χ : CG 1), csd χ → csd π → csd (tw π χ)
+
+  csd_unr : ∀ {a} (π : CG a) w w', csd π → IsConjPl H w w' → unr (locG π w) →
+    unr (locG π w') ∧ frobEig (locG π w') = (frobEig (locG π w)).map (·⁻¹)
+
+  muC : N.Loc → CG 1
+  etaT : CG 1
+  etaTinv : CG 1
+
+  etaT_unr : ∀ w, unr (locG etaT w)
+  etaT_inert : ∀ w, ¬ IsSplitPl H w → frobEig (locG etaT w) = {-1}
+  etaTinv_def : ∀ w, unr (locG etaTinv w) ∧ frobEig (locG etaTinv w) = (frobEig (locG etaT w)).map (·⁻¹)
+
+  etaT_split : ∀ w w', IsSplitPl H w → IsConjPl H w w' → ∀ a b : ℂ, frobEig (locG etaT w) = {a} →
+    frobEig (locG etaT w') = {b} → a * b = 1
+
+  muC_csd : ∀ i, csd (muC i)
+
+  AV : N.Loc → Type
+  [finAV : ∀ i, Finite (AV i)]
+
+  ptV : ∀ i, AV i → Option (N.X i)
+
+  typeV : ∀ i, AV i → Submodule ℂ (what₂.Mt (N.mu i) (N.j i))
+  typeV_ne : ∀ i P, typeV i P ≠ ⊥
+  typeV_indep : ∀ i, iSupIndep (typeV i)
+  typeV_top : ∀ i, ⨆ P, typeV i P = ⊤
+
+  pt_surj : ∀ i x, ∃ P, ptV i P = some x
+  eig_dim : ∀ i x, N.mult i x = Module.finrank ℂ ↥(⨆ P ∈ {P | ptV i P = some x}, typeV i P)
+
+  locV : ∀ i, AV i → ∀ w, LP w
+  satV : ∀ i, AV i → PlE H → Multiset ℂ
+
+  locV_unr : ∀ i P w, IsSplitPl H w → w ∉ N.Q i → (∀ k, w ∉ placesOver H.E (H.g k)) →
+    w ∉ placesOver H.E (if N.l i = H.pde then H.pde' else H.pde) → unr (locV i P w)
+
+  pt_loc : ∀ i P x, ptV i P = some x → ∀ w, SplitOut N i w →
+    (heckePol N i x w).map (((iotaQC i).toRingHom.comp (iotaQ i)).comp
+      (algebraMap (N.O i) (FractionRank (N.O i)))) =
+    ((frobEig (lpTw (locV i P w) ((1 - (R.nV : ℝ)) / 2))).map fun α => X - C α).prod
+
+  infWt : N.Loc → (H.E →+* ℂ) → Multiset ℂ
+
+  locW : ∀ i : N.Loc, what₂.FT → ∀ w, LP w
+  satW : ∀ i : N.Loc, what₂.FT → PlE H → Multiset ℂ
+
+  plGw : ∀ k, N.PlG k → PlE H
+  plGw_over : ∀ k v, plGw k v ∈ placesOver H.E (H.g k)
+
+  plGw_inj : ∀ k, Function.Injective (plGw k)
+  plGw_nconj : ∀ k v v', ¬ IsConjPl H (plGw k v) (plGw k v')
+
+  lab_loc : ∀ i k σ v, N.lab k σ v = items₂ k (plGw k v) (locW i σ (plGw k v))
+
+  wdOf : ∀ i {a}, (G H.E N.Om →* GL (Fin a) (Qbar (N.l i))) → ∀ w, LP w
+
+  wdOf_dim : ∀ i {a} (r : G H.E N.Om →* GL (Fin a) (Qbar (N.l i))) w, lpDim (wdOf i r w) = a
+  wdOf_unr : ∀ i {a} (r : G H.E N.Om →* GL (Fin a) (Qbar (N.l i))) w, w ∉ placesOver H.E (N.l i) →
+    Continuous (fun g => ((r g : GL (Fin a) (Qbar (N.l i))) : Matrix (Fin a) (Fin a) (Qbar (N.l i)))) →
+    (unr (wdOf i r w) ↔ ∀ σ ∈ Ine (F := H.E) (N.plOm.1 w), r σ = 1)
+  wdOf_frob : ∀ i {a} (r : G H.E

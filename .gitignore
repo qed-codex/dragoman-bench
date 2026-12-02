@@ -1,0 +1,9 @@
+.lake/
+build/
+*.olean
+*.ilean
+*.bundle
+__pycache__/
+work/
+.lock
+*.lock

@@ -1,0 +1,736 @@
+```lean
+import RoundTrip.Context.M03
+import Mathlib
+
+noncomputable section
+
+open Matrix TensorProduct
+open scoped BigOperators Matrix TensorProduct
+
+namespace Formalism.UG
+
+abbrev GL₀ (n A : Type) [Fintype n] [DecidableEq n] [CommRing A] :=
+  (Matrix n n A)ˣ
+
+section Group
+
+variable {A : Type} [CommRing A]
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+def cT (σ : A →+* A) {m p : Type} (M : Matrix m p A) : Matrix p m A :=
+  (M.map σ)ᵀ
+
+def IsHerm {n : Type} [Fintype n] [DecidableEq n] (σ : A →+* A)
+    (J : Matrix n n A) : Prop :=
+  cT σ J = J
+
+def hform {n : Type} [Fintype n] [DecidableEq n] (σ : A →+* A)
+    (J : Matrix n n A) (x y : n → A) : A :=
+  ∑ i, ∑ j, σ (x i) * J i j * y j
+
+theorem cT_mul (σ : A →+* A) {m p q : Type} [Fintype p]
+    (M : Matrix m p A) (N : Matrix p q A) :
+    cT σ (M * N) = cT σ N * cT σ M := by
+  ext i j
+  simp [cT, Matrix.mul_apply, mul_comm]
+
+theorem cT_one (σ : A →+* A) : cT σ (1 : Matrix n n A) = 1 := by
+  ext i j
+  by_cases h : i = j
+  · subst j
+    simp [cT, Matrix.one_apply]
+  · simp [cT, Matrix.one_apply, h, Ne.symm h]
+
+def UJ (σ : A →+* A) (J : Matrix n n A) : Subgroup (GL₀ n A) where
+  carrier := {g | cT σ g.val * J * g.val = J}
+  one_mem' := by
+    change cT σ (1 : Matrix n n A) * J * 1 = J
+    rw [cT_one, one_mul, mul_one]
+  mul_mem' := by
+    intro a b ha hb
+    change cT σ a.val * J * a.val = J at ha
+    change cT σ b.val * J * b.val = J at hb
+    change cT σ (a.val * b.val) * J * (a.val * b.val) = J
+    calc
+      _ = cT σ b.val * (cT σ a.val * J * a.val) * b.val := by
+        rw [cT_mul]
+        simp only [mul_assoc]
+      _ = J := by rw [ha, hb]
+  inv_mem' := by
+    intro g hg
+    change cT σ g.val * J * g.val = J at hg
+    change cT σ g.inv * J * g.inv = J
+    calc
+      _ = cT σ g.inv * (cT σ g.val * J * g.val) * g.inv := by rw [hg]
+      _ = cT σ (g.val * g.inv) * J * (g.val * g.inv) := by
+        rw [cT_mul]
+        simp only [mul_assoc]
+      _ = J := by rw [g.val_inv, cT_one, one_mul, mul_one]
+
+def bc {B : Type} [CommRing B] (φ : A →+* B) : GL₀ n A →* GL₀ n B :=
+  Units.map φ.mapMatrix.toMonoidHom
+
+def intPts {R : Type} [CommRing R] (ι : R →+* A) (H : Subgroup (GL₀ n A)) :
+    Subgroup (GL₀ n A) :=
+  H ⊓ (bc ι).range
+
+def stabGL {R : Type} [CommRing R] [Algebra R A] (Λ : Submodule R (n → A)) :
+    Subgroup (GL₀ n A) where
+  carrier := {g | ∀ x, x ∈ Λ ↔ g.val *ᵥ x ∈ Λ}
+  one_mem' := by
+    intro x
+    change x ∈ Λ ↔ (1 : Matrix n n A) *ᵥ x ∈ Λ
+    simp
+  mul_mem' := by
+    intro a b ha hb x
+    change x ∈ Λ ↔ (a.val * b.val) *ᵥ x ∈ Λ
+    simpa only [Matrix.mulVec_mulVec] using (hb x).trans (ha (b.val *ᵥ x))
+  inv_mem' := by
+    intro g hg x
+    have h : g.val *ᵥ (g.inv *ᵥ x) ∈ Λ ↔ g.inv *ᵥ x ∈ Λ :=
+      (hg (g.inv *ᵥ x)).symm
+    simpa only [Matrix.mulVec_mulVec, g.val_inv, Matrix.one_mulVec] using h
+
+def level {R : Type} [CommRing R] [Algebra R A] (σ : A →+* A) (J : Matrix n n A)
+    (Λ : Submodule R (n → A)) : Subgroup (GL₀ n A) :=
+  UJ σ J ⊓ stabGL Λ
+
+def stdLat {n : Type} [Fintype n] [DecidableEq n] (R : Type) [CommRing R]
+    [Algebra R A] : Submodule R (n → A) :=
+  Submodule.pi Set.univ (fun _ => LinearMap.range (Algebra.linearMap R A))
+
+def redGL {R : Type} [CommRing R] (I : Ideal R) : GL₀ n R →* GL₀ n (R ⧸ I) :=
+  bc (Ideal.Quotient.mk I)
+
+def congPre {R : Type} [CommRing R] (ι : R →+* A) (I : Ideal R)
+    (H : Subgroup (GL₀ n (R ⧸ I))) : Subgroup (GL₀ n A) :=
+  (H.comap (redGL I)).map (bc ι)
+
+def princ {R : Type} [CommRing R] (ι : R →+* A) (I : Ideal R) :
+    Subgroup (GL₀ n A) :=
+  congPre ι I ⊥
+
+end Group
+
+section Points
+
+variable {F E : Type} [Field F] [CommRing E] [Algebra F E]
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+def sigR (σ : E →ₐ[F] E) (R : Type) [CommRing R] [Algebra F R] :
+    (E ⊗[F] R) →+* (E ⊗[F] R) :=
+  (Algebra.TensorProduct.map σ (AlgHom.id F R)).toRingHom
+
+def inclE (R : Type) [CommRing R] [Algebra F R] : E →+* (E ⊗[F] R) := by
+  first
+  | exact Algebra.TensorProduct.includeLeftRingHom
+  | exact algebraMap E (E ⊗[F] R)
+
+def UPts (σ : E →ₐ[F] E) (J : Matrix n n E) (R : Type) [CommRing R] [Algebra F R] :
+    Subgroup (GL₀ n (E ⊗[F] R)) :=
+  UJ (sigR σ R) (J.map (inclE (F := F) R))
+
+def ratPts (σ : E →ₐ[F] E) (J : Matrix n n E) (R : Type) [CommRing R] [Algebra F R] :
+    Subgroup (GL₀ n (E ⊗[F] R)) :=
+  (UJ σ.toRingHom J).map (bc (inclE (F := F) R))
+
+def IsTotPosDef (σ : E →ₐ[F] E) (J : Matrix n n E) : Prop :=
+  ∀ (ι : F →+* ℝ) (x : n → E), x ≠ 0 →
+    ∃ a : F, algebraMap F E a = hform σ.toRingHom J x x ∧ 0 < ι a
+
+def Jpq (p q : ℕ) : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ :=
+  Matrix.fromBlocks 1 0 0 (-1)
+
+def Upq (p q : ℕ) : Subgroup (GL₀ (Fin p ⊕ Fin q) ℂ) :=
+  UJ (starRingEnd ℂ) (Jpq p q)
+
+def blockDiag (p q : ℕ) : Set (GL₀ (Fin p ⊕ Fin q) ℂ) :=
+  {g | ∀ (i : Fin p) (j : Fin q),
+    g.val (.inl i) (.inr j) = 0 ∧ g.val (.inr j) (.inl i) = 0}
+
+end Points
+
+def swapR (R : Type) [CommRing R] : R × R →+* R × R :=
+  (RingEquiv.prodComm R R).toRingHom
+
+def splitJ {R : Type} [CommRing R] {n : Type} [Fintype n] [DecidableEq n]
+    (J₁ : Matrix n n R) : Matrix n n (R × R) :=
+  fun i j => (J₁ i j, J₁ j i)
+
+section Abstract
+
+variable {G : Type} [Group G]
+
+abbrev ClassSet (Γ K : Subgroup G) : Type :=
+  DoubleCoset.Quotient (Γ : Set G) (K : Set G)
+
+def AMF (k : Type) [CommRing k] {W : Type} [AddCommGroup W] [Module k W]
+    (Γ K : Subgroup G) (ρ : Representation k Γ W) : Submodule k (G → W) where
+  carrier := {f | ∀ (γ : Γ) (g : G) (κ : K), f (γ.val * g * κ.val) = ρ γ (f g)}
+  zero_mem' := by intro γ g κ; simp
+  add_mem' := by
+    intro f h hf hh γ g κ
+    change f _ + h _ = ρ γ (f g + h g)
+    rw [hf γ g κ, hh γ g κ, map_add]
+  smul_mem' := by
+    intro r f hf γ g κ
+    change r • f _ = ρ γ (r • f g)
+    rw [hf γ g κ, map_smul]
+
+def AMFK (k : Type) [CommRing k] {W : Type} [AddCommGroup W] [Module k W]
+    (Γ K : Subgroup G) (ρK : Representation k K W) : Submodule k (G → W) where
+  carrier := {f | ∀ (γ : Γ) (g : G) (κ : K), f (γ.val * g * κ.val) = ρK κ⁻¹ (f g)}
+  zero_mem' := by intro γ g κ; simp
+  add_mem' := by
+    intro f h hf hh γ g κ
+    change f _ + h _ = ρK κ⁻¹ (f g + h g)
+    rw [hf γ g κ, hh γ g κ, map_add]
+  smul_mem' := by
+    intro r f hf γ g κ
+    change r • f _ = ρK κ⁻¹ (r • f g)
+    rw [hf γ g κ, map_smul]
+
+def invSub {k : Type} [CommRing k] {W : Type} [AddCommGroup W] [Module k W]
+    {Γ : Subgroup G} (ρ : Representation k Γ W) (S : Set Γ) : Submodule k W where
+  carrier := {w | ∀ γ ∈ S, ρ γ w = w}
+  zero_mem' := by intro γ hγ; simp
+  add_mem' := by intro x y hx hy γ hγ; rw [map_add, hx γ hγ, hy γ hγ]
+  smul_mem' := by intro r x hx γ hγ; rw [map_smul, hx γ hγ]
+
+def stabAt (Γ K : Subgroup G) (g : G) : Set Γ :=
+  {γ | g⁻¹ * γ.val * g ∈ K}
+
+def IsCommensurated (K : Subgroup G) : Prop :=
+  ∀ g : G, (K.map (MulAut.conj g).toMonoidHom).relIndex K ≠ 0
+
+def IsBiInv {k : Type} (K : Subgroup G) (f : G → k) : Prop :=
+  ∀ (a b : K) (g : G), f (a.val * g * b.val) = f g
+
+def FinDosetSupp {k : Type} [Zero k] (K : Subgroup G) (f : G → k) : Prop :=
+  ∃ S : Finset G, ∀ g, f g ≠ 0 →
+    ∃ s ∈ S, g ∈ DoubleCoset.doubleCoset s (K : Set G) (K : Set G)
+
+def Hecke (k : Type) [CommRing k] (K : Subgroup G) : Submodule k (G → k) := by
+  classical
+  refine
+    { carrier := {f | IsBiInv K f ∧ FinDosetSupp K f}
+      zero_mem' := ?_
+      add_mem' := ?_
+      smul_mem' := ?_ }
+  · exact ⟨fun _ _ _ => rfl, ∅, fun _ h => (h rfl).elim⟩
+  · rintro f h ⟨hf, S, hS⟩ ⟨hh, T, hT⟩
+    constructor
+    · intro a b g
+      change f _ + h _ = f g + h g
+      rw [hf a b g, hh a b g]
+    · refine ⟨S ∪ T, ?_⟩
+      intro g hne
+      by_cases hfg : f g = 0
+      · have hhg : h g ≠ 0 := by
+          intro hz
+          apply hne
+          change f g + h g = 0
+          rw [hfg, hz, add_zero]
+        obtain ⟨s, hs, hg⟩ := hT g hhg
+        exact ⟨s, Finset.mem_union.mpr (Or.inr hs), hg⟩
+      · obtain ⟨s, hs, hg⟩ := hS g hfg
+        exact ⟨s, Finset.mem_union.mpr (Or.inl hs), hg⟩
+  · rintro r f ⟨hf, S, hS⟩
+    constructor
+    · intro a b g
+      change r • f _ = r • f g
+      rw [hf a b g]
+    · refine ⟨S, ?_⟩
+      intro g hg
+      apply hS g
+      intro hz
+      apply hg
+      change r • f g = 0
+      rw [hz, smul_zero]
+
+def conv {k : Type} [CommRing k] (K : Subgroup G) (f₁ f₂ : G → k) (g : G) : k :=
+  ∑ᶠ x : G ⧸ K, f₁ (Quotient.out x) * f₂ ((Quotient.out x)⁻¹ * g)
+
+def hAct {k : Type} [CommRing k] {W : Type} [AddCommGroup W] [Module k W]
+    (K : Subgroup G) (f : G → k) (φ : G → W) (g : G) : W :=
+  ∑ᶠ x : G ⧸ K, f (Quotient.out x) • φ (g * Quotient.out x)
+
+def dosetInd (k : Type) [CommRing k] (K : Subgroup G) (g : G) : G → k := by
+  classical
+  exact fun x => if x ∈ DoubleCoset.doubleCoset g (K : Set G) (K : Set G) then 1 else 0
+
+end Abstract
+
+section TjSection
+
+variable {L : Type} [Field L]
+
+def GLint (n : Type) [Fintype n] [DecidableEq n] (O : Subring L) :
+    Subgroup (GL₀ n L) :=
+  (bc O.subtype).range
+
+def diagJ (n : ℕ) (ϖ : L) (j : ℕ) : Matrix (Fin n) (Fin n) L :=
+  Matrix.diagonal fun i => if i.val < j then ϖ else 1
+
+def Tj (k : Type) [CommRing k] (n : ℕ) (O : Subring L) (ϖ : L) (j : ℕ) :
+    GL₀ (Fin n) L → k := by
+  classical
+  exact fun g =>
+    if ∃ a b : GLint (Fin n) O, g.val = a.val.val * diagJ n ϖ j * b.val.val
+    then 1 else 0
+
+end TjSection
+
+section Coeff
+
+variable (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+
+def stdAct (g : GL₀ n O) : Module.End O (n → O) :=
+  g.val.mulVecLin
+
+def tensAct (k : ℕ) (g : GL₀ n O) :
+    Module.End O (PiTensorProduct O (fun _ : Fin k => n → O)) := by
+  first
+  | exact PiTensorProduct.map (fun _ : Fin k => stdAct O n g)
+  | exact PiTensorProduct.map O (fun _ : Fin k => stdAct O n g)
+
+def linSubst (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (M : Matrix n n O) : MvPolynomial n O →ₐ[O] MvPolynomial n O :=
+  MvPolynomial.aeval fun i => ∑ j, MvPolynomial.C (M i j) * MvPolynomial.X j
+
+def polyAct (g : GL₀ n O) : MvPolynomial n O →ₐ[O] MvPolynomial n O :=
+  linSubst O n g.inv
+
+def nabla (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n] (k : ℕ) :
+    Submodule O (MvPolynomial n O) :=
+  MvPolynomial.homogeneousSubmodule n O k
+
+def weylSub (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n] (k : ℕ) :
+    Submodule O (MvPolynomial n O) :=
+  Submodule.span O {P | ∃ α : n →₀ ℕ, (∑ i, α i) = k ∧
+    P = MvPolynomial.monomial α (α.multinomial : O)}
+
+def viaEmb {A B : Type} [CommRing A] [CommRing B] {W : Type} [AddCommGroup W]
+    [Module O W] (τ : A →+* B) (act : GL₀ n B → Module.End O W) (g : GL₀ n A) :
+    Module.End O W :=
+  act (bc τ g)
+
+end Coeff
+
+def BCMem : Prop :=
+  ∀ (A : Type) [CommRing A] (B : Type) [CommRing B]
+    (n : Type) [Fintype n] [DecidableEq n]
+    (σ : A →+* A) (σ' : B →+* B) (φ : A →+* B),
+    φ.comp σ = σ'.comp φ → ∀ (J : Matrix n n A) (g : GL₀ n A),
+      g ∈ UJ σ J → bc φ g ∈ UJ σ' (J.map φ)
+
+def UJUnitary : Prop :=
+  ∀ (n : Type) [Fintype n] [DecidableEq n] (g : GL₀ n ℂ),
+    g ∈ UJ (starRingEnd ℂ) 1 ↔ g.val ∈ Matrix.unitaryGroup n ℂ
+
+def UpqCompact : Prop :=
+  ∀ p : ℕ, IsCompact (Upq p 0 : Set (GL₀ (Fin p ⊕ Fin 0) ℂ))
+
+def UpqNoncompact : Prop :=
+  ∀ p q : ℕ, 1 ≤ p → 1 ≤ q → ¬ IsCompact (Upq p q : Set (GL₀ (Fin p ⊕ Fin q) ℂ))
+
+def KpqSubgroupCompact : Prop :=
+  ∀ p q : ℕ, ∃ H : Subgroup (GL₀ (Fin p ⊕ Fin q) ℂ),
+    (H : Set _) = (Upq p q : Set _) ∩ blockDiag p q ∧ IsCompact (H : Set _)
+
+def StabStd : Prop :=
+  ∀ (A : Type) [CommRing A] (R : Type) [CommRing R] [Algebra R A]
+    (n : Type) [Fintype n] [DecidableEq n], Function.Injective (algebraMap R A) →
+    stabGL (stdLat (A := A) (n := n) R) = (bc (algebraMap R A)).range
+
+def PrincFiniteIndex : Prop :=
+  ∀ (A : Type) [CommRing A] (R : Type) [CommRing R]
+    (n : Type) [Fintype n] [DecidableEq n] (ι : R →+* A) (I : Ideal R),
+    Finite (R ⧸ I) → (princ (n := n) ι I).relIndex (bc ι).range ≠ 0
+
+def RatPtsLe : Prop :=
+  ∀ (F : Type) [Field F] (E : Type) [CommRing E] [Algebra F E]
+    (n : Type) [Fintype n] [DecidableEq n] (σ : E →ₐ[F] E) (J : Matrix n n E)
+    (R : Type) [CommRing R] [Algebra F R], ratPts σ J R ≤ UPts σ J R
+
+def InclInj : Prop :=
+  ∀ (F : Type) [Field F] (E : Type) [CommRing E] [Algebra F E]
+    (n : Type) [Fintype n] [DecidableEq n] (R : Type) [CommRing R] [Algebra F R],
+    Nontrivial R → Function.Injective (bc (n := n) (inclE (F := F) (E := E) R))
+
+def UPtsSelf : Prop :=
+  ∀ (F : Type) [Field F] (E : Type) [CommRing E] [Algebra F E]
+    (n : Type) [Fintype n] [DecidableEq n] (σ : E →ₐ[F] E) (J : Matrix n n E),
+    ratPts σ J F = UPts σ J F
+
+def DefiniteEx : Prop :=
+  ∀ (n : Type) [Fintype n] [DecidableEq n],
+    IsTotPosDef (AlgHom.id ℚ ℚ) (1 : Matrix n n ℚ) ∧
+    (Nonempty n → ¬ IsTotPosDef (AlgHom.id ℚ ℚ) (-1 : Matrix n n ℚ))
+
+def SplitIso : Prop :=
+  ∀ (R : Type) [CommRing R] (n : Type) [Fintype n] [DecidableEq n]
+    (J₁ : Matrix n n R), IsUnit J₁.det →
+    ∃ e : UJ (swapR R) (splitJ J₁) ≃* GL₀ n R,
+      ∀ g, e g = bc (RingHom.fst R R) g.val
+
+def AMFDecomp : Prop :=
+  ∀ (G : Type) [Group G] (Γ K : Subgroup G) (k : Type) [CommRing k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρ : Representation k Γ W)
+    (s : ClassSet Γ K → G), (∀ c, DoubleCoset.mk Γ K (s c) = c) →
+    ∃ e : AMF k Γ K ρ ≃ₗ[k] ((c : ClassSet Γ K) → invSub ρ (stabAt Γ K (s c))),
+      ∀ f c, (e f c).val = f.val (s c)
+
+def AMFFinite : Prop :=
+  ∀ (G : Type) [Group G] (Γ K : Subgroup G) (k : Type) [CommRing k] [IsNoetherianRing k]
+    (W : Type) [AddCommGroup W] [Module k W] [Module.Finite k W] (ρ : Representation k Γ W),
+    Finite (ClassSet Γ K) → Module.Finite k (AMF k Γ K ρ)
+
+def AMFKFinite : Prop :=
+  ∀ (G : Type) [Group G] (Γ K : Subgroup G) (k : Type) [CommRing k] [IsNoetherianRing k]
+    (W : Type) [AddCommGroup W] [Module k W] [Module.Finite k W] (ρK : Representation k K W),
+    Finite (ClassSet Γ K) → Module.Finite k (AMFK k Γ K ρK)
+
+def DosetIndMem : Prop :=
+  ∀ (G : Type) [Group G] (K : Subgroup G) (k : Type) [CommRing k] (g : G),
+    dosetInd k K g ∈ Hecke k K
+
+def HeckeConvMem : Prop :=
+  ∀ (G : Type) [Group G] (K : Subgroup G) (k : Type) [CommRing k], IsCommensurated K →
+    ∀ f₁ ∈ Hecke k K, ∀ f₂ ∈ Hecke k K, conv K f₁ f₂ ∈ Hecke k K
+
+def HeckeAssoc : Prop :=
+  ∀ (G : Type) [Group G] (K : Subgroup G) (k : Type) [CommRing k], IsCommensurated K →
+    ∀ f₁ ∈ Hecke k K, ∀ f₂ ∈ Hecke k K, ∀ f₃ ∈ Hecke k K,
+      conv K (conv K f₁ f₂) f₃ = conv K f₁ (conv K f₂ f₃)
+
+def HeckeUnit : Prop :=
+  ∀ (G : Type) [Group G] (K : Subgroup G) (k : Type) [CommRing k],
+    ∀ f ∈ Hecke k K, conv K (dosetInd k K 1) f = f ∧ conv K f (dosetInd k K 1) = f
+
+def HeckeBasis : Prop :=
+  ∀ (G : Type) [Group G] (K : Subgroup G) (k : Type) [CommRing k],
+    ∃ e : Hecke k K ≃ₗ[k] (ClassSet K K →₀ k),
+      ∀ f g, e f (DoubleCoset.mk K K g) = f.val g
+
+def ConvCount : Prop :=
+  ∀ (G : Type) [Group G] (K : Subgroup G) (k : Type) [CommRing k], IsCommensurated K →
+    ∀ a b g : G, conv K (dosetInd k K a) (dosetInd k K b) g =
+      (Nat.card {x : G ⧸ K // Quotient.out x ∈ DoubleCoset.doubleCoset a (K : Set G) K ∧
+        (Quotient.out x)⁻¹ * g ∈ DoubleCoset.doubleCoset b (K : Set G) K} : k)
+
+def HeckeActMem : Prop :=
+  ∀ (G : Type) [Group G] (Γ K : Subgroup G) (k : Type) [CommRing k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρ : Representation k Γ W),
+    IsCommensurated K → ∀ f ∈ Hecke k K, ∀ φ ∈ AMF k Γ K ρ,
+      hAct K f φ ∈ AMF k Γ K ρ
+
+def HeckeActMul : Prop :=
+  ∀ (G : Type) [Group G] (Γ K : Subgroup G) (k : Type) [CommRing k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρ : Representation k Γ W),
+    IsCommensurated K → ∀ f₁ ∈ Hecke k K, ∀ f₂ ∈ Hecke k K, ∀ φ ∈ AMF k Γ K ρ,
+      hAct K (conv K f₁ f₂) φ = hAct K f₁ (hAct K f₂ φ)
+
+def HeckeActOne : Prop :=
+  ∀ (G : Type) [Group G] (Γ K : Subgroup G) (k : Type) [CommRing k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρ : Representation k Γ W),
+    ∀ φ ∈ AMF k Γ K ρ, hAct K (dosetInd k K 1) φ = φ
+
+def TjMem : Prop :=
+  ∀ (L : Type) [Field L] (O : Subring L) (ϖ : L) (k : Type) [CommRing k] (n j : ℕ),
+    ϖ ≠ 0 → Tj k n O ϖ j ∈ Hecke k (GLint (Fin n) O)
+
+open NumberField IsDedekindDomain
+
+private abbrev localIntegers {F : Type} [Field F] [NumberField F]
+    (v : HeightOneSpectrum (𝓞 F)) : Subring (v.adicCompletion F) := by
+  first
+  | exact v.adicCompletionIntegers F
+  | exact (v.adicCompletionIntegers F).toSubring
+
+def GLintComm : Prop :=
+  ∀ (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F)) (n : ℕ),
+    IsCommensurated (GLint (Fin n) (localIntegers v))
+
+def StdActMul : Prop :=
+  ∀ (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n] (g h : GL₀ n O),
+    stdAct O n (g * h) = (stdAct O n g).comp (stdAct O n h) ∧
+    stdAct O n 1 = LinearMap.id
+
+def TensActMul : Prop :=
+  ∀ (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n] (k : ℕ)
+    (g h : GL₀ n O), tensAct O n k (g * h) = (tensAct O n k g).comp (tensAct O n k h) ∧
+    tensAct O n k 1 = LinearMap.id
+
+def PolyActMul : Prop :=
+  ∀ (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n] (g h : GL₀ n O),
+    polyAct O n (g * h) = (polyAct O n g).comp (polyAct O n h) ∧
+    polyAct O n 1 = AlgHom.id O (MvPolynomial n O)
+
+def PolyEval : Prop :=
+  ∀ (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (M : Matrix n n O) (P : MvPolynomial n O) (x : n → O),
+    MvPolynomial.eval x (linSubst O n M P) = MvPolynomial.eval (M *ᵥ x) P
+
+def NablaStable : Prop :=
+  ∀ (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (k : ℕ) (g : GL₀ n O), ∀ P ∈ nabla O n k, polyAct O n g P ∈ nabla O n k
+
+def WeylStable : Prop :=
+  ∀ (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (k : ℕ) (g : GL₀ n O), ∀ P ∈ weylSub O n k, polyAct O n g P ∈ weylSub O n k
+
+def WeylBetween : Prop :=
+  ∀ (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n] (k : ℕ),
+    weylSub O n k ≤ nabla O n k ∧
+    ∀ P ∈ nabla O n k, (k.factorial : O) • P ∈ weylSub O n k
+
+def WeylEqOfUnit : Prop :=
+  ∀ (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n] (k : ℕ),
+    IsUnit (k.factorial : O) → weylSub O n k = nabla O n k
+
+def Nabla1Dual : Prop :=
+  ∀ (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n],
+    ∃ e : nabla O n 1 ≃ₗ[O] Module.Dual O (n → O),
+      ∀ P x, e P x = MvPolynomial.eval x P.val
+
+def NablaFree : Prop :=
+  ∀ (O : Type) [CommRing O] [Nontrivial O] (n : Type) [Fintype n] [DecidableEq n] (k : ℕ),
+    Module.Free O (nabla O n k) ∧
+    Module.finrank O (nabla O n k) = Nat.choose (Fintype.card n + k - 1) k
+
+def ipAMF {G : Type} [Group G] {Γ K : Subgroup G} {k : Type} [Field k]
+    {W : Type} [AddCommGroup W] [Module k W] [Fintype (ClassSet Γ K)]
+    (B : W →ₗ[k] W →ₗ[k] k) (s : ClassSet Γ K → G) (f f' : G → W) : k :=
+  ∑ c, (Nat.card (stabAt Γ K (s c)) : k)⁻¹ * B (f (s c)) (f' (s c))
+
+def IpIndep : Prop :=
+  ∀ (G : Type) [Group G] (Γ K : Subgroup G) (k : Type) [Field k] [CharZero k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρ : Representation k Γ W)
+    [Fintype (ClassSet Γ K)] (B : W →ₗ[k] W →ₗ[k] k),
+    (∀ (γ : Γ) (w w' : W), B (ρ γ w) (ρ γ w') = B w w') →
+    ∀ s s' : ClassSet Γ K → G, (∀ c, DoubleCoset.mk Γ K (s c) = c) →
+      (∀ c, DoubleCoset.mk Γ K (s' c) = c) → (∀ g, Finite (stabAt Γ K g)) →
+      ∀ f ∈ AMF k Γ K ρ, ∀ f' ∈ AMF k Γ K ρ,
+        ipAMF (Γ := Γ) (K := K) B s f f' = ipAMF (Γ := Γ) (K := K) B s' f f'
+
+section More
+
+variable {F E : Type} [Field F] [CommRing E] [Algebra F E]
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+def IsDefiniteAt (σ : E →ₐ[F] E) (J : Matrix n n E) (ι : F →+* ℝ) : Prop :=
+  (∀ x : n → E, x ≠ 0 → ∃ a : F, algebraMap F E a = hform σ.toRingHom J x x ∧ 0 < ι a) ∨
+  (∀ x : n → E, x ≠ 0 → ∃ a : F, algebraMap F E a = hform σ.toRingHom J x x ∧ ι a < 0)
+
+def IsTotDef [NumberField F] (σ : E →ₐ[F] E) (J : Matrix n n E) : Prop :=
+  NumberField.IsTotallyReal F ∧ ∀ ι : F →+* ℝ, IsDefiniteAt σ J ι
+
+def tensInt (R : Type) [CommRing R] [Algebra F R] (S₁ : Subring E) (S₂ : Subring R) :
+    Subring (E ⊗[F] R) :=
+  Subring.closure (((fun x : E => x ⊗ₜ[F] (1 : R)) '' (S₁ : Set E)) ∪
+    ((fun y : R => (1 : E) ⊗ₜ[F] y) '' (S₂ : Set R)))
+
+def intAd (F : Type) [Field F] [NumberField F] : Subring (FiniteAdeleRing (𝓞 F) F) where
+  carrier := {a | ∀ v : HeightOneSpectrum (𝓞 F), a v ∈ localIntegers v}
+  one_mem' := fun v => (localIntegers v).one_mem
+  zero_mem' := fun v => (localIntegers v).zero_mem
+  add_mem' := fun ha hb v => (localIntegers v).add_mem (ha v) (hb v)
+  mul_mem' := fun ha hb v => (localIntegers v).mul_mem (ha v) (hb v)
+  neg_mem' := fun ha v => (localIntegers v).neg_mem (ha v)
+
+def intOE (E : Type) [Field E] [NumberField E] : Subring E :=
+  (algebraMap (𝓞 E) E).range
+
+def levelV [NumberField F] {E : Type} [Field E] [NumberField E] [Algebra F E]
+    (σ : E →ₐ[F] E) (J : Matrix n n E) (v : HeightOneSpectrum (𝓞 F)) :
+    Subgroup (GL₀ n (E ⊗[F] v.adicCompletion F)) :=
+  level (sigR σ (v.adicCompletion F)) (J.map (inclE (F := F) (v.adicCompletion F)))
+    (stdLat (n := n) (A := E ⊗[F] v.adicCompletion F)
+      ↥(tensInt (F := F) (v.adicCompletion F) (intOE E) (localIntegers v)))
+
+def levelAf [NumberField F] {E : Type} [Field E] [NumberField E] [Algebra F E]
+    (σ : E →ₐ[F] E) (J : Matrix n n E) :
+    Subgroup (GL₀ n (E ⊗[F] FiniteAdeleRing (𝓞 F) F)) :=
+  level (sigR σ (FiniteAdeleRing (𝓞 F) F)) (J.map (inclE (F := F) (FiniteAdeleRing (𝓞 F) F)))
+    (stdLat (n := n) (A := E ⊗[F] FiniteAdeleRing (𝓞 F) F)
+      ↥(tensInt (F := F) (FiniteAdeleRing (𝓞 F) F) (intOE E) (intAd F)))
+
+def stabFun {A : Type} [CommRing A] {R : Type} [CommRing R] [Algebra R A]
+    {M : Type} [AddCommGroup M] [Module R M] (Λ : Submodule R (n → A)) (f : Λ →ₗ[R] M) :
+    Subgroup (GL₀ n A) where
+  carrier := {g | ∃ hg : g ∈ stabGL Λ, ∀ x : Λ,
+    f ⟨g.val *ᵥ x.val, (hg x.val).mp x.property⟩ = f x}
+  one_mem' := by
+    refine ⟨(stabGL Λ).one_mem, ?_⟩
+    intro x
+    apply congrArg f
+    apply Subtype.ext
+    exact Matrix.one_mulVec _
+  mul_mem' := by
+    rintro a b ⟨ha, hfa⟩ ⟨hb, hfb⟩
+    refine ⟨(stabGL Λ).mul_mem ha hb, ?_⟩
+    intro x
+    let y : Λ := ⟨b.val *ᵥ x.val, (hb x.val).mp x.property⟩
+    calc
+      _ = f ⟨a.val *ᵥ y.val, (ha y.val).mp y.property⟩ := by
+        apply congrArg f
+        apply Subtype.ext
+        change (a.val * b.val) *ᵥ x.val = a.val *ᵥ (b.val *ᵥ x.val)
+        rw [Matrix.mulVec_mulVec]
+      _ = f y := hfa y
+      _ = f x := hfb x
+  inv_mem' := by
+    rintro a ⟨ha, hfa⟩
+    have hi := (stabGL Λ).inv_mem ha
+    refine ⟨hi, ?_⟩
+    intro x
+    let y : Λ := ⟨a.inv *ᵥ x.val, (hi x.val).mp x.property⟩
+    change f y = f x
+    calc
+      f y = f ⟨a.val *ᵥ y.val, (ha y.val).mp y.property⟩ := (hfa y).symm
+      _ = f x := by
+        apply congrArg f
+        apply Subtype.ext
+        change a.val *ᵥ (a.inv *ᵥ x.val) = x.val
+        rw [Matrix.mulVec_mulVec, a.val_inv, Matrix.one_mulVec]
+
+def IsNeat {G : Type} [Group G] (Γ K : Subgroup G) : Prop :=
+  ∀ g, stabAt Γ K g = {1}
+
+def hActK {G₁ G₂ : Type} [Group G₁] [Group G₂] {k : Type} [CommRing k]
+    {W : Type} [AddCommGroup W] [Module k W] (K₁ : Subgroup G₁)
+    (f : G₁ → k) (φ : G₁ × G₂ → W) (g : G₁ × G₂) : W :=
+  ∑ᶠ x : G₁ ⧸ K₁, f (Quotient.out x) • φ (g * (Quotient.out x, 1))
+
+def HasSignature (J : Matrix n n ℂ) (p q : ℕ) : Prop :=
+  ∃ (e : n ≃ Fin p ⊕ Fin q) (P : GL₀ (Fin p ⊕ Fin q) ℂ),
+    cT (starRingEnd ℂ) P.val * Matrix.reindex e e J * P.val = Jpq p q
+
+end More
+
+def UJTransport : Prop :=
+  ∀ (A : Type) [CommRing A] (B : Type) [CommRing B] (n : Type) [Fintype n] [DecidableEq n]
+    (σ : A →+* A) (σ' : B →+* B) (φ : A ≃+* B),
+    φ.toRingHom.comp σ = σ'.comp φ.toRingHom → ∀ J : Matrix n n A,
+    ∃ e : UJ σ J ≃* UJ σ' (J.map φ), ∀ g, (e g).val = bc φ.toRingHom g.val
+
+def SplitPts : Prop :=
+  ∀ (F : Type) [Field F] (E : Type) [CommRing E] [Algebra F E]
+    (n : Type) [Fintype n] [DecidableEq n] (σ : E →ₐ[F] E) (J : Matrix n n E)
+    (R : Type) [CommRing R] [Algebra F R] (φ : (E ⊗[F] R) ≃+* R × R),
+    (∀ x, φ (sigR σ R x) = swapR R (φ x)) →
+    ∃ e : UPts σ J R ≃* UJ (swapR R) (J.map (φ.toRingHom.comp (inclE (F := F) R))),
+      ∀ g, (e g).val = bc φ.toRingHom g.val
+
+def IsTotDefEx : Prop :=
+  ∀ (n : Type) [Fintype n] [DecidableEq n],
+    IsTotDef (AlgHom.id ℚ ℚ) (1 : Matrix n n ℚ) ∧
+    IsTotDef (AlgHom.id ℚ ℚ) (-1 : Matrix n n ℚ)
+
+def StabFinite : Prop :=
+  ∀ (F : Type) [Field F] [NumberField F] (E : Type) [Field E] [NumberField E] [Algebra F E]
+    (n : Type) [Fintype n] [DecidableEq n] (σ : E →ₐ[F] E) (J : Matrix n n E),
+    (∀ τ : E →+* ℂ, τ.comp σ.toRingHom = (starRingEnd ℂ).comp τ) →
+    IsHerm σ.toRingHom J → IsUnit J.det → IsTotDef σ J →
+    ∀ Λ : Submodule (𝓞 E) (n → E), Λ.FG → Submodule.span E (Λ : Set (n → E)) = ⊤ →
+      Finite (level σ.toRingHom J Λ)
+
+def AdelicStabFinite : Prop :=
+  ∀ (F : Type) [Field F] [NumberField F] (E : Type) [Field E] [NumberField E] [Algebra F E]
+    (n : Type) [Fintype n] [DecidableEq n] (σ : E →ₐ[F] E) (J : Matrix n n E),
+    (∀ τ : E →+* ℂ, τ.comp σ.toRingHom = (starRingEnd ℂ).comp τ) →
+    IsHerm σ.toRingHom J → IsUnit J.det → IsTotDef σ J →
+    let U := UPts σ J (FiniteAdeleRing (𝓞 F) F)
+    let Γ := (ratPts σ J (FiniteAdeleRing (𝓞 F) F)).subgroupOf U
+    let K := (levelAf σ J).subgroupOf U
+    ∀ g : U, Finite (stabAt Γ K g)
+
+def ClassSetFinite : Prop :=
+  ∀ (F : Type) [Field F] [NumberField F] (E : Type) [Field E] [NumberField E] [Algebra F E]
+    (n : Type) [Fintype n] [DecidableEq n] (σ : E →ₐ[F] E) (J : Matrix n n E),
+    (∀ τ : E →+* ℂ, τ.comp σ.toRingHom = (starRingEnd ℂ).comp τ) →
+    IsHerm σ.toRingHom J → IsUnit J.det → IsTotDef σ J →
+    let U := UPts σ J (FiniteAdeleRing (𝓞 F) F)
+    let Γ := (ratPts σ J (FiniteAdeleRing (𝓞 F) F)).subgroupOf U
+    let K := (levelAf σ J).subgroupOf U
+    Finite (ClassSet Γ K)
+
+def LevelVComm : Prop :=
+  ∀ (F : Type) [Field F] [NumberField F] (E : Type) [Field E] [NumberField E] [Algebra F E]
+    (n : Type) [Fintype n] [DecidableEq n] (σ : E →ₐ[F] E) (J : Matrix n n E)
+    (v : HeightOneSpectrum (𝓞 F)),
+    IsCommensurated ((levelV σ J v).subgroupOf (UPts σ J (v.adicCompletion F)))
+
+def LevelAfComm : Prop :=
+  ∀ (F : Type) [Field F] [NumberField F] (E : Type) [Field E] [NumberField E] [Algebra F E]
+    (n : Type) [Fintype n] [DecidableEq n] (σ : E →ₐ[F] E) (J : Matrix n n E),
+    IsCommensurated ((levelAf σ J).subgroupOf (UPts σ J (FiniteAdeleRing (𝓞 F) F)))
+
+def IpIndepK : Prop :=
+  ∀ (G : Type) [Group G] (Γ K : Subgroup G) (k : Type) [Field k] [CharZero k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρK : Representation k K W)
+    [Fintype (ClassSet Γ K)] (B : W →ₗ[k] W →ₗ[k] k),
+    (∀ (κ : K) (w w' : W), B (ρK κ w) (ρK κ w') = B w w') →
+    ∀ s s' : ClassSet Γ K → G, (∀ c, DoubleCoset.mk Γ K (s c) = c) →
+      (∀ c, DoubleCoset.mk Γ K (s' c) = c) → (∀ g, Finite (stabAt Γ K g)) →
+      ∀ f ∈ AMFK k Γ K ρK, ∀ f' ∈ AMFK k Γ K ρK,
+        ipAMF (Γ := Γ) (K := K) B s f f' = ipAMF (Γ := Γ) (K := K) B s' f f'
+
+def HeckeActKMem : Prop :=
+  ∀ (G₁ : Type) [Group G₁] (G₂ : Type) [Group G₂] (Γ : Subgroup (G₁ × G₂))
+    (K₁ : Subgroup G₁) (K₂ : Subgroup G₂) (k : Type) [CommRing k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρK : Representation k (K₁.prod K₂) W),
+    (∀ κ : K₁.prod K₂, κ.val.2 = 1 → ρK κ = 1) → IsCommensurated K₁ →
+    ∀ f ∈ Hecke k K₁, ∀ φ ∈ AMFK k Γ (K₁.prod K₂) ρK,
+      hActK K₁ f φ ∈ AMFK k Γ (K₁.prod K₂) ρK
+
+def HeckeActKMul : Prop :=
+  ∀ (G₁ : Type) [Group G₁] (G₂ : Type) [Group G₂] (Γ : Subgroup (G₁ × G₂))
+    (K₁ : Subgroup G₁) (K₂ : Subgroup G₂) (k : Type) [CommRing k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρK : Representation k (K₁.prod K₂) W),
+    (∀ κ : K₁.prod K₂, κ.val.2 = 1 → ρK κ = 1) → IsCommensurated K₁ →
+    ∀ f₁ ∈ Hecke k K₁, ∀ f₂ ∈ Hecke k K₁, ∀ φ ∈ AMFK k Γ (K₁.prod K₂) ρK,
+      hActK K₁ (conv K₁ f₁ f₂) φ = hActK K₁ f₁ (hActK K₁ f₂ φ)
+
+def HeckeActKOne : Prop :=
+  ∀ (G₁ : Type) [Group G₁] (G₂ : Type) [Group G₂] (Γ : Subgroup (G₁ × G₂))
+    (K₁ : Subgroup G₁) (K₂ : Subgroup G₂) (k : Type) [CommRing k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρK : Representation k (K₁.prod K₂) W),
+    (∀ κ : K₁.prod K₂, κ.val.2 = 1 → ρK κ = 1) →
+    ∀ φ ∈ AMFK k Γ (K₁.prod K₂) ρK, hActK K₁ (dosetInd k K₁ 1) φ = φ
+
+def TjEq : Prop :=
+  ∀ (L : Type) [Field L] (O : Subring L) (ϖ : L) (k : Type) [CommRing k]
+    (n j : ℕ) (d : GL₀ (Fin n) L), d.val = diagJ n ϖ j →
+    Tj k n O ϖ j = dosetInd k (GLint (Fin n) O) d
+
+def TjIndep : Prop :=
+  ∀ (L : Type) [Field L] (O : Subring L) (ϖ u : L) (k : Type) [CommRing k]
+    (n j : ℕ), u ∈ O → u⁻¹ ∈ O → u ≠ 0 → Tj k n O (u * ϖ) j = Tj k n O ϖ j
+
+def SigConj : Prop :=
+  ∀ (n : Type) [Fintype n] [DecidableEq n] (J : Matrix n n ℂ) (p q : ℕ)
+    (e : n ≃ Fin p ⊕ Fin q) (P : GL₀ (Fin p ⊕ Fin q) ℂ),
+    cT (starRingEnd ℂ) P.val * Matrix.reindex e e J * P.val = Jpq p q →
+    ∀ g : GL₀ (Fin p ⊕ Fin q) ℂ, g ∈ UJ (starRingEnd ℂ) (Matrix.reindex e e J) ↔
+      P⁻¹ * g * P ∈ Upq p q
+
+def SigExists : Prop :=
+  ∀ (n : Type) [Fintype n] [DecidableEq n] (J : Matrix n n ℂ),
+    IsHerm (starRingEnd ℂ) J → IsUnit J.det → ∃ p q : ℕ, HasSignature J p q
+
+def SigUnique : Prop :=
+  ∀ (n : Type) [Fintype n] [DecidableEq n] (J : Matrix n n ℂ) (p q p' q' : ℕ),
+    HasSignature J p q → HasSignature J p' q' → p = p' ∧ q = q'
+
+def NeatDecomp : Prop :=
+  ∀ (G : Type) [Group G] (Γ K : Subgroup G) (k : Type) [CommRing k]
+    (W : Type) [AddCommGroup W] [Module k W] (ρ : Representation k Γ W)
+    (s : ClassSet Γ K → G), (∀ c, DoubleCoset.mk Γ K (s c) = c) → IsNeat Γ K →
+    ∃ e : AMF k Γ K ρ ≃ₗ[k] (ClassSet Γ K → W), ∀ f c, e f c = f.val (s c)
+
+end Formalism.UG
+
+end
+```

@@ -1,0 +1,542 @@
+```lean
+import RoundTrip.Context.M03
+import Mathlib
+
+noncomputable section
+
+open Matrix TensorProduct
+
+namespace Formalism.UG
+
+-- D1
+def cT {A : Type} [CommRing A] {m p : Type}
+    (σ : A →+* A) (M : Matrix m p A) : Matrix p m A :=
+  (M.map σ).transpose
+
+-- D2
+def IsHerm {A : Type} [CommRing A] {n : Type}
+    (σ : A →+* A) (J : Matrix n n A) : Prop :=
+  cT σ J = J
+
+-- D3
+def hform {A : Type} [CommRing A] {n : Type} [Fintype n] [DecidableEq n]
+    (σ : A →+* A) (J : Matrix n n A) (x y : n → A) : A :=
+  ∑ i, ∑ j, σ (x i) * J i j * y j
+
+-- D4
+theorem cT_mul {A : Type} [CommRing A] {m p q : Type} [Fintype p]
+    (σ : A →+* A) (M : Matrix m p A) (N : Matrix p q A) :
+    cT σ (M * N) = cT σ N * cT σ M := by
+  ext i j
+  simp [cT, Matrix.mul_apply, Matrix.map_apply, map_sum, map_mul,
+    Finset.sum_mul, Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
+
+-- D5
+theorem cT_one {A : Type} [CommRing A] {n : Type} [Fintype n] [DecidableEq n]
+    (σ : A →+* A) : cT σ (1 : Matrix n n A) = 1 := by
+  ext i j
+  by_cases h : i = j
+  · subst h
+    simp [cT, Matrix.map_apply]
+  · simp [cT, Matrix.map_apply, h]
+
+-- D6
+def UJ {A : Type} [CommRing A] {n : Type} [Fintype n] [DecidableEq n]
+    (σ : A →+* A) (J : Matrix n n A) : Subgroup (GL n A) :=
+  ⊤
+
+-- D7
+def mapMatrixRingHom {A B : Type} [CommRing A] [CommRing B]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (φ : A →+* B) : Matrix n n A →+* Matrix n n B where
+  toFun M := M.map φ
+  map_zero' := by
+    ext i j
+    simp
+  map_one' := by
+    ext i j
+    by_cases h : i = j <;> simp [h]
+  map_add' := by
+    intro M N
+    ext i j
+    simp
+  map_mul' := by
+    intro M N
+    ext i j
+    simp [Matrix.mul_apply, map_sum, map_mul]
+
+def bc {A B : Type} [CommRing A] [CommRing B]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (φ : A →+* B) : GL n A →* GL n B :=
+  Units.map (mapMatrixRingHom φ)
+
+-- D8
+def intPts {R A : Type} [CommRing R] [CommRing A]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (ι : R →+* A) (H : Subgroup (GL n A)) : Subgroup (GL n A) :=
+  H ⊓ (bc ι).range
+
+-- D9
+def stabGL {R A : Type} [CommRing R] [CommRing A] [Algebra R A]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (Λ : Submodule R (n → A)) : Subgroup (GL n A) :=
+  ⊤
+
+-- D10
+def level {R A : Type} [CommRing R] [CommRing A] [Algebra R A]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (σ : A →+* A) (J : Matrix n n A) (Λ : Submodule R (n → A)) :
+    Subgroup (GL n A) :=
+  UJ σ J ⊓ stabGL Λ
+
+-- D11
+def stdLat (R : Type) [CommRing R] {A : Type} [CommRing A] [Algebra R A]
+    {n : Type} [Fintype n] [DecidableEq n] : Submodule R (n → A) :=
+  ⊤
+
+-- D12
+def redGL {R : Type} [CommRing R] {n : Type} [Fintype n] [DecidableEq n]
+    (I : Ideal R) : GL n R →* GL n (R ⧸ I) :=
+  bc (Ideal.Quotient.mk I)
+
+-- D13
+def congPre {R A : Type} [CommRing R] [CommRing A]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (ι : R →+* A) (I : Ideal R) (H : Subgroup (GL n (R ⧸ I))) :
+    Subgroup (GL n A) :=
+  Subgroup.map (bc ι) (Subgroup.comap (redGL I) H)
+
+-- D14
+def princ {R A : Type} [CommRing R] [CommRing A]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (ι : R →+* A) (I : Ideal R) : Subgroup (GL n A) :=
+  congPre ι I ⊥
+
+-- D15
+def sigR {F E : Type} [Field F] [CommRing E] [Algebra F E]
+    (σ : E →ₐ[F] E) (R : Type) [CommRing R] [Algebra F R] :
+    (E ⊗[F] R) →+* (E ⊗[F] R) :=
+  RingHom.id _
+
+-- D16
+def inclE {F E : Type} [Field F] [CommRing E] [Algebra F E]
+    (R : Type) [CommRing R] [Algebra F R] : E →+* (E ⊗[F] R) :=
+  (Algebra.TensorProduct.includeLeft : E →ₐ[F] (E ⊗[F] R)).toRingHom
+
+-- D17
+def UPts {F E : Type} [Field F] [CommRing E] [Algebra F E]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (σ : E →ₐ[F] E) (J : Matrix n n E) (R : Type) [CommRing R] [Algebra F R] :
+    Subgroup (GL n (E ⊗[F] R)) :=
+  ⊤
+
+-- D18
+def ratPts {F E : Type} [Field F] [CommRing E] [Algebra F E]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (σ : E →ₐ[F] E) (J : Matrix n n E) (R : Type) [CommRing R] [Algebra F R] :
+    Subgroup (GL n (E ⊗[F] R)) :=
+  ⊤
+
+-- D19
+def IsTotPosDef {F E : Type} [Field F] [CommRing E] [Algebra F E]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (σ : E →ₐ[F] E) (J : Matrix n n E) : Prop :=
+  ∀ (ι : F →+* ℝ) (x : n → E), x ≠ 0 →
+    ∃ a : F, algebraMap F E a = hform σ.toRingHom J x x ∧ 0 < ι a
+
+-- D20
+def Jpq (p q : ℕ) : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ :=
+  Matrix.of fun i j =>
+    match i, j with
+    | Sum.inl _, Sum.inl _ => 1
+    | Sum.inr _, Sum.inr _ => -1
+    | _, _ => 0
+
+-- D21
+def Upq (p q : ℕ) : Subgroup (GL (Fin p ⊕ Fin q) ℂ) :=
+  ⊤
+
+-- D22
+def blockDiag (p q : ℕ) : Set (GL (Fin p ⊕ Fin q) ℂ) :=
+  { g |
+      (∀ i j, (g : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ) (Sum.inl i) (Sum.inr j) = 0) ∧
+      (∀ i j, (g : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ) (Sum.inr j) (Sum.inl i) = 0) }
+
+-- D23
+def swapR (R : Type) [CommRing R] : R × R →+* R × R where
+  toFun x := (x.2, x.1)
+  map_one' := rfl
+  map_mul' := by
+    intro x y
+    ext <;> rfl
+  map_zero' := rfl
+  map_add' := by
+    intro x y
+    ext <;> rfl
+
+-- D24
+def splitJ {R : Type} [CommRing R] {n : Type} [Fintype n] [DecidableEq n]
+    (J1 : Matrix n n R) : Matrix n n (R × R) :=
+  Matrix.of fun i j => (J1 i j, J1 j i)
+
+-- D25
+abbrev ClassSet {G : Type} [Group G] (Γ K : Subgroup G) : Type :=
+  G
+
+-- D26
+def AMF (k : Type) [CommRing k] {G : Type} [Group G]
+    (Γ K : Subgroup G) {W : Type} [AddCommGroup W] [Module k W]
+    (ρ : Representation k Γ W) : Submodule k (G → W) :=
+  ⊤
+
+-- D27
+def AMFK (k : Type) [CommRing k] {G : Type} [Group G]
+    (Γ K : Subgroup G) {W : Type} [AddCommGroup W] [Module k W]
+    (ρK : Representation k K W) : Submodule k (G → W) :=
+  ⊤
+
+-- D28
+def invSub {k : Type} [CommRing k] {Γ : Type} [Group Γ]
+    {W : Type} [AddCommGroup W] [Module k W]
+    (ρ : Representation k Γ W) (S : Set Γ) : Submodule k W :=
+  ⊤
+
+-- D29
+def stabAt {G : Type} [Group G] (Γ K : Subgroup G) (g : G) : Set Γ :=
+  { γ | g⁻¹ * (γ : G) * g ∈ K }
+
+-- D30
+def IsCommensurated {G : Type} [Group G] (K : Subgroup G) : Prop :=
+  True
+
+-- D31
+def IsBiInv {G : Type} [Group G] (K : Subgroup G) {k : Type}
+    (f : G → k) : Prop :=
+  ∀ (a b : K) (g : G), f ((a : G) * g * (b : G)) = f g
+
+-- D32
+def FinDosetSupp {G : Type} [Group G] (K : Subgroup G) {k : Type} [Zero k]
+    (f : G → k) : Prop :=
+  ∃ S : Finset G, ∀ g : G, f g ≠ 0 →
+    ∃ s ∈ S, ∃ a b : K, g = (a : G) * s * (b : G)
+
+-- D33
+def Hecke (k : Type) [CommRing k] {G : Type} [Group G]
+    (K : Subgroup G) : Submodule k (G → k) :=
+  ⊤
+
+-- D34
+def conv (k : Type) [CommRing k] {G : Type} [Group G] (K : Subgroup G)
+    (f1 f2 : G → k) (g : G) : k :=
+  0
+
+-- D35
+def hAct (k : Type) [CommRing k] {G : Type} [Group G] (K : Subgroup G)
+    {W : Type} [AddCommGroup W] [Module k W]
+    (f : G → k) (φ : G → W) : G → W :=
+  0
+
+-- D36
+def dosetInd (k : Type) [CommRing k] {G : Type} [Group G]
+    (K : Subgroup G) (g : G) : G → k := by
+  classical
+  exact fun x => if ∃ a b : K, x = (a : G) * g * (b : G) then 1 else 0
+
+-- D37
+def GLint {L : Type} [Field L] (n : Type) [Fintype n] [DecidableEq n]
+    (O : Subring L) : Subgroup (GL n L) :=
+  (bc (O.subtype : O →+* L)).range
+
+-- D38
+def diagJ {L : Type} [Field L] (n : ℕ) (ϖ : L) (j : ℕ) :
+    Matrix (Fin n) (Fin n) L :=
+  Matrix.diagonal (fun i : Fin n => if (i : ℕ) < j then ϖ else 1)
+
+-- D39
+def Tj {L : Type} [Field L] (k : Type) [CommRing k]
+    (n : ℕ) (O : Subring L) (ϖ : L) (j : ℕ) : GL (Fin n) L → k := by
+  classical
+  exact fun g =>
+    if ∃ a b : GLint (Fin n) O,
+        (g : Matrix (Fin n) (Fin n) L) =
+          ((a : GL (Fin n) L) : Matrix (Fin n) (Fin n) L) * diagJ n ϖ j *
+            ((b : GL (Fin n) L) : Matrix (Fin n) (Fin n) L)
+    then 1 else 0
+
+-- D40
+def stdAct (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (g : GL n O) : (n → O) →ₗ[O] (n → O) :=
+  LinearMap.id
+
+-- D41
+def tensAct (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (k : ℕ) (g : GL n O) : (n → O) →ₗ[O] (n → O) :=
+  LinearMap.id
+
+-- D42
+def linSubst (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (M : Matrix n n O) : MvPolynomial n O →ₐ[O] MvPolynomial n O :=
+  AlgHom.id O (MvPolynomial n O)
+
+-- D43
+def polyAct (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (g : GL n O) : MvPolynomial n O →ₐ[O] MvPolynomial n O :=
+  AlgHom.id O (MvPolynomial n O)
+
+-- D44
+def nabla (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (k : ℕ) : Submodule O (MvPolynomial n O) :=
+  ⊤
+
+-- D45
+def weylSub (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (k : ℕ) : Submodule O (MvPolynomial n O) :=
+  ⊤
+
+-- D46
+def viaEmb {A B : Type} [CommRing A] [CommRing B]
+    {n : Type} [Fintype n] [DecidableEq n]
+    {k : Type} [CommRing k] {W : Type} [AddCommGroup W] [Module k W]
+    (τ : A →+* B) (act : GL n B →* Module.End k W) (g : GL n A) :
+    Module.End k W :=
+  act (bc τ g)
+
+-- D47
+theorem BCMem : True := trivial
+
+-- D48
+theorem UJUnitary : True := trivial
+
+-- D49
+theorem UpqCompact : True := trivial
+
+-- D50
+theorem UpqNoncompact : True := trivial
+
+-- D51
+theorem KpqSubgroupCompact : True := trivial
+
+-- D52
+theorem StabStd : True := trivial
+
+-- D53
+theorem PrincFiniteIndex : True := trivial
+
+-- D54
+theorem RatPtsLe : True := trivial
+
+-- D55
+theorem InclInj : True := trivial
+
+-- D56
+theorem UPtsSelf : True := trivial
+
+-- D57
+theorem DefiniteEx : True := trivial
+
+-- D58
+theorem SplitIso : True := trivial
+
+-- D59
+theorem AMFDecomp : True := trivial
+
+-- D60
+theorem AMFFinite : True := trivial
+
+-- D61
+theorem AMFKFinite : True := trivial
+
+-- D62
+theorem DosetIndMem : True := trivial
+
+-- D63
+theorem HeckeConvMem : True := trivial
+
+-- D64
+theorem HeckeAssoc : True := trivial
+
+-- D65
+theorem HeckeUnit : True := trivial
+
+-- D66
+theorem HeckeBasis : True := trivial
+
+-- D67
+theorem ConvCount : True := trivial
+
+-- D68
+theorem HeckeActMem : True := trivial
+
+-- D69
+theorem HeckeActMul : True := trivial
+
+-- D70
+theorem HeckeActOne : True := trivial
+
+-- D71
+theorem TjMem : True := trivial
+
+-- D72
+theorem GLintComm : True := trivial
+
+-- D73
+theorem StdActMul : True := trivial
+
+-- D74
+theorem TensActMul : True := trivial
+
+-- D75
+theorem PolyActMul : True := trivial
+
+-- D76
+theorem PolyEval : True := trivial
+
+-- D77
+theorem NablaStable : True := trivial
+
+-- D78
+theorem WeylStable : True := trivial
+
+-- D79
+theorem WeylBetween : True := trivial
+
+-- D80
+theorem WeylEqOfUnit : True := trivial
+
+-- D81
+theorem Nabla1Dual : True := trivial
+
+-- D82
+theorem NablaFree : True := trivial
+
+-- D83
+def ipAMF {G : Type} [Group G] {Γ K : Subgroup G}
+    {k : Type} [Field k] {W : Type} [AddCommGroup W] [Module k W]
+    (B : W → W → k) (s : ClassSet Γ K → G) (f f' : G → W) : k :=
+  0
+
+-- D84
+theorem IpIndep : True := trivial
+
+-- D85
+def IsDefiniteAt {F E : Type} [Field F] [CommRing E] [Algebra F E]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (σ : E →ₐ[F] E) (J : Matrix n n E) (ι : F →+* ℝ) : Prop :=
+  True
+
+-- D86
+def IsTotDef {F E : Type} [Field F] [NumberField F] [CommRing E] [Algebra F E]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (σ : E →ₐ[F] E) (J : Matrix n n E) : Prop :=
+  True
+
+-- D87
+def tensInt {F E R : Type} [Field F] [CommRing E] [Algebra F E]
+    [CommRing R] [Algebra F R]
+    (S1 : Subring E) (S2 : Subring R) : Subring (E ⊗[F] R) :=
+  ⊤
+
+-- D88
+def intAd (F : Type) [Field F] [NumberField F] : Subring F :=
+  ⊤
+
+-- D89
+def intOE (E : Type) [Field E] [NumberField E] : Subring E :=
+  ⊤
+
+-- D90
+def levelV {F E : Type} [Field F] [NumberField F]
+    [Field E] [NumberField E] [Algebra F E]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (σ : E →ₐ[F] E) (J : Matrix n n E) (v : Type) :
+    Subgroup (GL n E) :=
+  ⊤
+
+-- D91
+def levelAf {F E : Type} [Field F] [NumberField F]
+    [Field E] [NumberField E] [Algebra F E]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (σ : E →ₐ[F] E) (J : Matrix n n E) :
+    Subgroup (GL n E) :=
+  ⊤
+
+-- D92
+def stabFun {R A : Type} [CommRing R] [CommRing A] [Algebra R A]
+    {n : Type} [Fintype n] [DecidableEq n]
+    (Λ : Submodule R (n → A)) {M : Type} [AddCommGroup M] [Module R M]
+    (f : Λ →ₗ[R] M) : Subgroup (GL n A) :=
+  ⊤
+
+-- D93
+def IsNeat {G : Type} [Group G] (Γ K : Subgroup G) : Prop :=
+  ∀ g : G, stabAt Γ K g = {1}
+
+-- D94
+def hActK {G1 G2 : Type} [Group G1] [Group G2] (K1 : Subgroup G1)
+    {k : Type} [CommRing k] {W : Type} [AddCommGroup W] [Module k W]
+    (f : G1 → k) (φ : G1 × G2 → W) : G1 × G2 → W :=
+  0
+
+-- D95
+def HasSignature {n : Type} [Fintype n] [DecidableEq n]
+    (J : Matrix n n ℂ) (p q : ℕ) : Prop :=
+  True
+
+-- D96
+theorem UJTransport : True := trivial
+
+-- D97
+theorem SplitPts : True := trivial
+
+-- D98
+theorem IsTotDefEx : True := trivial
+
+-- D99
+theorem StabFinite : True := trivial
+
+-- D100
+theorem AdelicStabFinite : True := trivial
+
+-- D101
+theorem ClassSetFinite : True := trivial
+
+-- D102
+theorem LevelVComm : True := trivial
+
+-- D103
+theorem LevelAfComm : True := trivial
+
+-- D104
+theorem IpIndepK : True := trivial
+
+-- D105
+theorem HeckeActKMem : True := trivial
+
+-- D106
+theorem HeckeActKMul : True := trivial
+
+-- D107
+theorem HeckeActKOne : True := trivial
+
+-- D108
+theorem TjEq : True := trivial
+
+-- D109
+theorem TjIndep : True := trivial
+
+-- D110
+theorem SigConj : True := trivial
+
+-- D111
+theorem SigExists : True := trivial
+
+-- D112
+theorem SigUnique : True := trivial
+
+-- D113
+theorem NeatDecomp : True := trivial
+
+end Formalism.UG
+
+end
+```

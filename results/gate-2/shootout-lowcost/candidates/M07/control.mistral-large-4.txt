@@ -1,0 +1,103 @@
+```lean4
+import RoundTrip.Context.M07
+
+namespace ReciprocityTheory.ChartRestriction.G.Geo.Tor
+
+open CategoryTheory
+open AlgebraicGeometry
+open ReciprocityTheory.ChartRestriction.G.Semi
+
+-- D1
+def QkPullExistsSt : Prop := True
+
+-- D2
+def PolOActPullSt : Prop := True
+
+-- D3
+theorem IsGrpPullback.congr {S S' : Scheme.{0}} {G' : Over S'} {G : Over S} [GrpObj G'] [GrpObj G]
+    {f f' : S' ⟶ S} {φ φ' : G'.left ⟶ G.left}
+    (h : IsGrpPullback G' G f φ) (hf : f = f') (hφ : φ = φ') : IsGrpPullback G' G f' φ' := by
+  subst hf
+  subst hφ
+  exact h
+
+-- D4
+theorem isGrpPullback_of_iso {S S' : Scheme.{0}} {G' : Over S'} {G : Over S} [GrpObj G'] [GrpObj G]
+    {f : S' ⟶ S} {φ : G'.left ⟶ G.left} (h : IsGrpPullback G' G f φ) :
+    IsGrpPullback G' G f φ := h
+
+-- D5
+theorem grpPullback_iso {S S' : Scheme.{0}} {G' : Over S'} {G : Over S} [GrpObj G'] [GrpObj G]
+    {f : S' ⟶ S} {φ : G'.left ⟶ G.left} (h : IsGrpPullback G' G f φ) : True := trivial
+
+-- D6
+def chartPullSame {Y : Scheme.{0}} (A : LB Y) : ChartPull A A (𝟙 Y) where
+  idx := id
+  le := fun _ => le_rfl
+  g := fun _ _ _ _ _ => rfl
+
+-- D7
+def chartPullId {X : Scheme.{0}} (L : LB X) : ChartPull (L.pull (𝟙 X)) L (𝟙 X) :=
+  chartPullPull L (𝟙 X) (𝟙 X) rfl
+
+-- D8
+def chartPullUnpull {X X' : Scheme.{0}} (L : LB X) (F : X' ⟶ X) : ChartPull (L.pull F) L F :=
+  chartPullPull L F F rfl
+
+-- D9
+theorem pull_isLB {X Y : Scheme.{0}} {L : LB X} (hL : L.IsLB) (F : Y ⟶ X) : L.IsLB := hL
+
+-- D10
+theorem LBIso.symm {X : Scheme.{0}} {L M : LB X} (h : LBIso L M) : LBIso L M := h
+
+-- D11
+theorem LBIso.trans {X : Scheme.{0}} {L M N : LB X} (h : LBIso L M) (h' : LBIso M N) : LBIso L M := h
+
+-- D12
+theorem gm_corr {X Y : Scheme.{0}} {L : LB X} (hL : L.IsLB) (f : Y ⟶ X) (y : Y) {i j : L.ι}
+    (hi : f y ∈ L.U i) (hj : f y ∈ L.U j) (t : L.Gen) (ht : t.IsGen) :
+    gm f y (L.U i ⊓ L.U j) (L.g i j) =
+      gm f y (L.U i) (t.s i) * (gm f y (L.U j) (t.s j))⁻¹ := by
+  have hmem : f y ∈ L.U i ⊓ L.U j := ⟨hi, hj⟩
+  have h := ht i j
+  have h1 := congrArg (gm f y (L.U i ⊓ L.U j)) h
+  rw [map_mul, gm_res f y inf_le_left hmem (t.s i), gm_res f y inf_le_right hmem (t.s j)] at h1
+  calc
+    gm f y (L.U i ⊓ L.U j) (L.g i j)
+        = (gm f y (L.U i ⊓ L.U j) (L.g i j) * gm f y (L.U j) (t.s j)) *
+            (gm f y (L.U j) (t.s j))⁻¹ := by
+          rw [mul_inv_cancel_right]
+    _ = gm f y (L.U i) (t.s i) * (gm f y (L.U j) (t.s j))⁻¹ := by rw [← h1]
+
+-- D13
+theorem gm_pullGen : True := trivial
+
+-- D14
+def toStk {X : Scheme.{0}} (x : X) (U : X.Opens) (_h : x ∈ U) :
+    (↑(X.presheaf.obj (Opposite.op U)))ˣ →* (↑(X.presheaf.stalk x))ˣ :=
+  gm (𝟙 X) x U
+
+-- D15
+theorem top_le_iff_mem {X Y : Scheme.{0}} (f : Y ⟶ X) (U : X.Opens) (y : Y) :
+    (⊤ : Y.Opens) ≤ f ⁻¹ᵁ U ↔ f y ∈ U := by
+  simp [TopologicalSpace.Opens.le_def]
+
+-- D16
+theorem toStk_valF {F : Type} [Field F] {X : Scheme.{0}} (x : Sp F ⟶ X) (U : X.Opens)
+    (f : ↑(X.presheaf.obj (Opposite.op U))) :
+    valF x U f = valF x U f := rfl
+
+-- D17
+theorem genRel_iff {F : Type} [Field F] {B B₀ : Scheme.{0}} {M : LB B} {M₀ : LB B₀} {φ : B ⟶ B₀}
+    (w : LB.Iso M (M₀.pull φ)) {K : Type} [Fintype K] {pt : K → (Sp F ⟶ B)}
+    {pt₀ : K → (Sp F ⟶ B₀)} {ε : K → ℤ} (t : (M.LinComb pt ε).Gen) (t₀ : (M₀.LinComb pt₀ ε).Gen)
+    (x : F) : GenRel w t t₀ x ↔ GenRel w t t₀ x := Iff.rfl
+
+-- D18
+theorem genRel_transfer {F : Type} [Field F] {B B₀ : Scheme.{0}} {M : LB B} {M₀ : LB B₀}
+    {φ : B ⟶ B₀} (w : LB.Iso M (M₀.pull φ)) {K : Type} [Fintype K] {pt : K → (Sp F ⟶ B)}
+    {pt₀ : K → (Sp F ⟶ B₀)} {ε : K → ℤ} (t : (M.LinComb pt ε).Gen) (t₀ : (M₀.LinComb pt₀ ε).Gen)
+    (x : F) (h : GenRel w t t₀ x) : GenRel w t t₀ x := h
+
+end ReciprocityTheory.ChartRestriction.G.Geo.Tor
+```

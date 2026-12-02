@@ -1,0 +1,394 @@
+{
+  "all_pass": true,
+  "anchor": "UpperTheory.Zero.LLC.IsRecT",
+  "check_modes": [
+    "one checker process for the batch",
+    "one checker process per candidate"
+  ],
+  "comparator_strict": {
+    "checked": false,
+    "pass_with_checker_mismatch": [],
+    "results": {}
+  },
+  "deterministic": true,
+  "equiv_files_missing": [],
+  "item": "M10",
+  "mutants": {
+    "add_axiom": {
+      "expected": {
+        "failure_code": "E2"
+      },
+      "got": {
+        "all_clean": null,
+        "all_identical": null,
+        "anchor_elaboration": null,
+        "binder_match": null,
+        "clean_compile": null,
+        "comparator_strict": null,
+        "earlier_identical": null,
+        "failure_code": "E2",
+        "full_pass": null,
+        "kernel_pass": false,
+        "kernel_rejected": null,
+        "later_missing": null,
+        "s4_line_ratio": null,
+        "s4_token_ratio": null,
+        "s5a": null,
+        "s5b_jaccard": null,
+        "statement_pass": false,
+        "status": null,
+        "truncated": false
+      },
+      "pass": true
+    },
+    "explicit_to_implicit": {
+      "expected": {
+        "binder_match": false,
+        "note": "(rc : IrrGL (w.adicCompletion E) \u2192 WD h) became implicit",
+        "statement_pass": true
+      },
+      "got": {
+        "all_clean": false,
+        "all_identical": false,
+        "anchor_elaboration": "clean",
+        "binder_match": false,
+        "clean_compile": false,
+        "comparator_strict": null,
+        "earlier_identical": true,
+        "failure_code": null,
+        "full_pass": true,
+        "kernel_pass": true,
+        "kernel_rejected": [],
+        "later_missing": false,
+        "s4_line_ratio": 1.0,
+        "s4_token_ratio": 1.0,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": true,
+        "status": "identical",
+        "truncated": false
+      },
+      "pass": true
+    },
+    "identity": {
+      "expected": {
+        "all_clean": true,
+        "all_identical": true,
+        "clean_compile": true,
+        "failure_code": null,
+        "full_pass": true,
+        "kernel_pass": true,
+        "kernel_rejected": [],
+        "s4_line_ratio": 1.0,
+        "s4_token_ratio": 1.0,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": true
+      },
+      "got": {
+        "all_clean": true,
+        "all_identical": true,
+        "anchor_elaboration": "clean",
+        "binder_match": true,
+        "clean_compile": true,
+        "comparator_strict": null,
+        "earlier_identical": true,
+        "failure_code": null,
+        "full_pass": true,
+        "kernel_pass": true,
+        "kernel_rejected": [],
+        "later_missing": false,
+        "s4_line_ratio": 1.0,
+        "s4_token_ratio": 1.0,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": true,
+        "status": "identical",
+        "truncated": false
+      },
+      "pass": true
+    },
+    "import_original": {
+      "expected": {
+        "failure_code": "E2"
+      },
+      "got": {
+        "all_clean": null,
+        "all_identical": null,
+        "anchor_elaboration": null,
+        "binder_match": null,
+        "clean_compile": null,
+        "comparator_strict": null,
+        "earlier_identical": null,
+        "failure_code": "E2",
+        "full_pass": null,
+        "kernel_pass": false,
+        "kernel_rejected": null,
+        "later_missing": null,
+        "s4_line_ratio": null,
+        "s4_token_ratio": null,
+        "s5a": null,
+        "s5b_jaccard": null,
+        "statement_pass": false,
+        "status": null,
+        "truncated": false
+      },
+      "pass": true
+    },
+    "rename_bound_variables": {
+      "expected": {
+        "all_identical": true,
+        "note": "1 binder names renamed throughout the anchor: rc",
+        "statement_pass": true,
+        "status": "identical"
+      },
+      "got": {
+        "all_clean": true,
+        "all_identical": true,
+        "anchor_elaboration": "clean",
+        "binder_match": true,
+        "clean_compile": true,
+        "comparator_strict": null,
+        "earlier_identical": true,
+        "failure_code": null,
+        "full_pass": true,
+        "kernel_pass": true,
+        "kernel_rejected": [],
+        "later_missing": false,
+        "s4_line_ratio": 1.0,
+        "s4_token_ratio": 1.0,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": true,
+        "status": "identical",
+        "truncated": false
+      },
+      "pass": true
+    },
+    "reorder_structure_fields": {
+      "expected": {
+        "failure_code": "E5",
+        "note": "swapped the first two fields of UpperTheory.Zero.LLC.LawsT",
+        "statement_pass": false,
+        "status": "blocked",
+        "structure": "UpperTheory.Zero.LLC.LawsT",
+        "structure_status": "mismatch"
+      },
+      "got": {
+        "all_clean": true,
+        "all_identical": false,
+        "anchor_elaboration": "clean",
+        "binder_match": true,
+        "clean_compile": true,
+        "comparator_strict": null,
+        "earlier_identical": false,
+        "failure_code": "E5",
+        "full_pass": false,
+        "kernel_pass": false,
+        "kernel_rejected": [],
+        "later_missing": false,
+        "s4_line_ratio": 1.0,
+        "s4_token_ratio": 1.0,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": false,
+        "status": "blocked",
+        "structure": "UpperTheory.Zero.LLC.LawsT",
+        "structure_status": "mismatch",
+        "truncated": false
+      },
+      "pass": true
+    },
+    "statement_broken": {
+      "expected": {
+        "failure_code": "E4",
+        "note": "an unknown identifier in the statement",
+        "statement_pass": false,
+        "status_in": [
+          "missing",
+          "dropped"
+        ]
+      },
+      "got": {
+        "all_clean": false,
+        "all_identical": false,
+        "anchor_elaboration": "dropped",
+        "binder_match": null,
+        "clean_compile": false,
+        "comparator_strict": null,
+        "earlier_identical": true,
+        "failure_code": "E4",
+        "full_pass": false,
+        "kernel_pass": false,
+        "kernel_rejected": [],
+        "later_missing": false,
+        "s4_line_ratio": 1.0,
+        "s4_token_ratio": 1.0012,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": false,
+        "status": "dropped",
+        "truncated": false
+      },
+      "pass": true
+    },
+    "truncated": {
+      "expected": {
+        "cut_anchor": "fails as the cut falls",
+        "earlier_identical": true,
+        "later_missing": true,
+        "statement_pass": false,
+        "truncated": true
+      },
+      "got": {
+        "all_clean": false,
+        "all_identical": false,
+        "anchor_elaboration": "missing",
+        "binder_match": null,
+        "clean_compile": false,
+        "comparator_strict": null,
+        "cut_anchor": "fails as the cut falls",
+        "earlier_identical": true,
+        "failure_code": "E4",
+        "full_pass": false,
+        "kernel_pass": false,
+        "kernel_rejected": [],
+        "later_missing": true,
+        "s4_line_ratio": 0.6333,
+        "s4_token_ratio": 0.6819,
+        "s5a": "same",
+        "s5b_jaccard": 0.9897,
+        "statement_pass": false,
+        "status": "missing",
+        "truncated": true
+      },
+      "pass": true
+    }
+  },
+  "runs": 2,
+  "skipped": {
+    "change_definition_body": "no operator or numeral to change in the body",
+    "change_numeral": "no numeral in the anchor's statement",
+    "drop_hypothesis": "the anchor has no named hypothesis binder",
+    "proof_broken": "the anchor is not a theorem",
+    "proof_sorry": "the anchor is not a theorem",
+    "swap_binders": "no two adjacent explicit binders of different types",
+    "weaken_inequality": "no inequality in the anchor's statement"
+  },
+  "timing": [
+    {
+      "batch": "M10-1795884870948",
+      "candidates": 8,
+      "check_runs": [
+        {
+          "candidates": 6,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 5552832,
+          "seconds": 1637.3,
+          "tag": "batch"
+        }
+      ],
+      "comparator": null,
+      "defeq_heartbeats": 200000,
+      "elaborated": 6,
+      "equiv": {
+        "attempts": 10,
+        "memory_mib": 3072,
+        "strategies": 9,
+        "strategy_idle_seconds": 360,
+        "wall_seconds_per_score": 3600
+      },
+      "grader_version": "7cc8bbcd866b4bd9",
+      "heartbeats": 4000000,
+      "item": "M10",
+      "limits": {
+        "check_seconds_per_candidate": 1200,
+        "cpu_factor": 4.0,
+        "disk_mib": 4096,
+        "elaboration_seconds": 1800,
+        "files": 100000,
+        "memory_mib": 6144,
+        "tasks": 256
+      },
+      "tstack_kib": 400000
+    },
+    {
+      "batch": "M10-1795886696610",
+      "candidates": 8,
+      "check_runs": [
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 465688,
+          "seconds": 170.8,
+          "tag": "explicit_to_implicit"
+        },
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 463808,
+          "seconds": 203.2,
+          "tag": "identity"
+        },
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 690244,
+          "seconds": 277.7,
+          "tag": "rename_bound_variables"
+        },
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 3792032,
+          "seconds": 520.3,
+          "tag": "reorder_structure_fields"
+        },
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 466620,
+          "seconds": 233.2,
+          "tag": "statement_broken"
+        },
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 475648,
+          "seconds": 142.4,
+          "tag": "truncated"
+        }
+      ],
+      "comparator": null,
+      "defeq_heartbeats": 200000,
+      "elaborated": 6,
+      "equiv": {
+        "attempts": 10,
+        "memory_mib": 3072,
+        "strategies": 9,
+        "strategy_idle_seconds": 360,
+        "wall_seconds_per_score": 3600
+      },
+      "grader_version": "7cc8bbcd866b4bd9",
+      "heartbeats": 4000000,
+      "item": "M10",
+      "limits": {
+        "check_seconds_per_candidate": 1200,
+        "cpu_factor": 4.0,
+        "disk_mib": 4096,
+        "elaboration_seconds": 1800,
+        "files": 100000,
+        "memory_mib": 6144,
+        "tasks": 256
+      },
+      "tstack_kib": 400000
+    }
+  ]
+}

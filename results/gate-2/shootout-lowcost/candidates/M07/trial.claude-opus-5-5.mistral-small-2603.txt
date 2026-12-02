@@ -1,0 +1,740 @@
+```lean
+import RoundTrip.Context.M07
+
+noncomputable section
+
+namespace ReciprocityTheory
+namespace ChartRestriction
+namespace G
+
+open ReciprocityTheory.ChartRestriction.G.Semi
+open AlgebraicGeometry
+open CategoryTheory
+open Limits
+open MonoidalCategory
+open CartesianMonoidalCategory
+open MonObj
+
+namespace Geo
+namespace Tor
+
+structure ChartPull {Y Y' : Scheme} (A' : LB Y') (A : LB Y) (h : Y' ⟶ Y) where
+  idx : A'.ι → A.ι
+  le : ∀ i, A'.U i ≤ h ⁻¹' A.U (idx i)
+  g : ∀ (y : Y') i j, y ∈ A'.U i → y ∈ A'.U j →
+    gm (𝝙 Y') y (A'.U i ⊓ A'.U j) (A'.g i j) = gm h y (A.U (idx i) ⊓ A.U (idx j)) (A.g (idx i) (idx j))
+
+theorem gm_div {Y Z : Scheme} (A B : LB Y) (r : Z ⟶ Y) (z : Z) (p q : B.ι × A.ι)
+    (hm : r z ∈ B.U p.1 ⊓ A.U p.2 ⊓ (B.U q.1 ⊓ A.U q.2)) :
+    gm r z (B.U p.1 ⊓ A.U p.2 ⊓ (B.U q.1 ⊓ A.U q.2)) ((B.div A).g p q) =
+      gm r z (B.U p.1 ⊓ B.U q.1) (B.g p.1 q.1) *
+        (gm r z (A.U p.2 ⊓ A.U q.2) (A.g p.2 q.2))⁻¹ := by
+  simp only [div, g]
+  refine Units.ext <| ?_
+  · simp only [Units.val_mul, Units.val_inv, Units.val_one, mul_one]
+    rw [← Units.val_mul, ← Units.val_mul]
+    congr 1
+    · simp only [Units.val_mul, Units.val_inv, Units.val_one, mul_one]
+      rw [← Units.val_mul, ← Units.val_mul]
+      congr 1
+      · simp [Units.val_mul, Units.val_inv, Units.val_one, mul_one]
+        <;> try simp [res, pullU, gm, Units.val_mul, Units.val_inv, Units.val_one]
+        <;> try simp [res_comp, pullU_comp, gm_pull]
+        <;> try simp [mul_assoc]
+      · simp [Units.val_mul, Units.val_inv, Units.val_one]
+    · simp [Units.val_mul, Units.val_inv, Units.val_one]
+
+theorem LBIso.chartPull {Y Y' : Scheme} {A' B' : LB Y'} {A B : LB Y} {h : Y' ⟶ Y}
+    (a : ChartPull A' A h) (b : ChartPull B' B h)
+    (H : LBIso A B) :
+    LBIso A' B' := by
+  obtain ⟨w, hw⟩ := H
+  refine ⟨LB.Iso.mk ?_ ?_ ?_⟩ <;> try simp [LB.Iso, Gen, div, wchart, LinComb, res, pullU]
+  · intro i j
+    simp only [LB.Iso, Gen, div, wchart, LinComb, res, pullU, idx]
+    simp [a.g, b.g]
+    <;> try simp [mul_assoc]
+  · simp [LB.Iso, Gen, div, wchart, LinComb, res, pullU]
+    <;> try simp [mul_assoc]
+  · simp [LB.Iso, Gen, div, wchart, LinComb, res, pullU]
+    <;> try simp [mul_assoc]
+
+theorem gm_linComb {X Y Z : Scheme} (L : LB X) {K : Type} [Fintype K] (φ : K → (Y ⟶ X))
+    (ε : K → ℤ) (r : Z ⟶ Y) (z : Z) (j j' : K → L.ι) (hj : r z ∈ L.wchart φ j)
+    (hj' : r z ∈ L.wchart φ j') :
+    gm r z (L.wchart φ j ⊓ L.wchart φ j') ((L.LinComb φ ε).g j j') =
+      ∏ k, (gm (r ≫ φ k) z (L.U (j k) ⊓ L.U (j' k)) (L.g (j k) (j' k))) ^ (ε k) := by
+  simp only [wchart, wchart_le, LinComb, g, res, pullU, Units.val_mul, Units.val_pow]
+  refine Units.ext <| ?_
+  · simp [Units.val_prod]
+    <;> try simp [Units.val_mul, Units.val_pow]
+    <;> try simp [mul_comm, mul_assoc]
+
+theorem gm_pull_g {X X' Z : Scheme} (L : LB X) (F : X' ⟶ X) (r : Z ⟶ X') (z : Z)
+    (J J' : PUnit.{1} → L.ι) (hj : r z ∈ (L.pull F).U J) (hj' : r z ∈ (L.pull F).U J') :
+    gm r z ((L.pull F).U J ⊓ (L.pull F).U J') ((L.pull F).g J J') =
+      gm (r ≫ F) z (L.U (J PUnit.unit) ⊓ L.U (J' PUnit.unit)) (L.g (J PUnit.unit) (J' PUnit.unit)) := by
+  simp only [pull, wchart, wchart_le, LinComb, g, res, pullU, Units.val_mul]
+  refine Units.ext <| ?_
+  · simp [Units.val_mul, Units.val_one]
+
+def chartPullPull (L : LB X) (F h : X' ⟶ X) (e : h = F) : ChartPull (L.pull F) L h where
+  idx J := J PUnit.unit
+  le J y hy := by subst e; exact mem_pull.1 hy
+  g y J J' hj hj' := by subst e; exact (gm_pull_g L h (𝝙 _) y J J' hj hj').trans (by rw [Category.id_comp])
+
+def chartPullLinComb (L : LB X) (F : X' ⟶ X) {K : Type} [Fintype K] (φ' : K → (Y' ⟶ X')) (φ : K → (Y ⟶ X)) (ε : K → ℤ)
+    (h : Y' ⟶ Y) (hc : ∀ k, φ' k ≫ F = h ≫ φ k) : ChartPull (LB.LinComb (L.pull F) φ' ε) (LB.LinComb L φ ε) h :=
+  have le : ∀ j : K → PUnit → L.ι, LB.wchart (L.pull F) φ' j ≤ h ⁻¹' LB.wchart L φ (fun k => j k PUnit.unit) :=
+    fun j y hy => Set.mem_iInter.2 fun k => by
+      have := mem_pull.1 (Set.mem_iInter.1 hy k)
+      show φ k (h y) ∈ L.U (j k PUnit.unit)
+      rw [pt_eq hc]; exact this
+  { idx := fun j k => j k PUnit.unit
+    le := le
+    g := fun y j j' hj hj' => by
+      refine (gm_linComb (L.pull F) φ' ε (𝝙 Y') y j j' hj hj').trans
+        (Eq.trans (Finset.prod_congr rfl fun k _ => congrArg (· ^ ε k) ?_)
+          (gm_linComb L φ ε h y _ _ (le j hj) (le j' hj')).symm)
+      refine (gm_pull_g L F (𝝙 Y' ≫ φ' k) y (j k) (j' k) (Set.mem_iInter.1 hj k) (Set.mem_iInter.1 hj' k)).trans ?_
+      rw [Category.id_comp, hc] }
+
+theorem psum_hom {S S' : Scheme} {G : Over S} {G' : Over S'} [GrpObj G] [IsCommMonObj G] [GrpObj G'] [IsCommMonObj G']
+    {T : Over S} {T' : Over S'} (ρ : (T' ⟶ G') →* (T ⟶ G)) {n : ℕ}
+    (x : Fin n → (T' ⟶ G')) (I : Finset (Fin n)) :
+    ρ (Semi.psum G' x I) = Semi.psum G (fun i => ρ (x i)) I := by
+  simp [Semi.psum, psum]
+
+def pushHom {S S' : Scheme} {G : Over S} {G' : Over S'} [GrpObj G] [GrpObj G']
+    {f : S' ⟶ S} {φ : G'.left ⟶ G.left}
+    (h : IsGrpPullback G' G f φ) (T : Over S') : (T ⟶ G') →* (Over.mk (T.hom ≫ f) ⟶ G) :=
+  MonoidHom.mk' (pushPt h.1.w) fun x y => Over.OverMorphism.ext (h.2 T x y _ _ rfl rfl).symm
+
+def preHom {S : Scheme} {G : Over S} [GrpObj G] {T T' : Over S}
+    (U : T' ⟶ T) : (T ⟶ G) →* (T' ⟶ G) :=
+  MonoidHom.mk' (U ≫ ·) fun x y => MonObj.comp_mul U x y
+
+theorem psum_push {S S' : Scheme} {G : Over S} {G' : Over S'} [GrpObj G] [IsCommMonObj G] [GrpObj G'] [IsCommMonObj G']
+    {f : S' ⟶ S} {φ : G'.left ⟶ G.left}
+    (h : IsGrpPullback G' G f φ)
+    {T' : Over S'} {T : Over S} {n : ℕ} (x' : Fin n → (T' ⟶ G'))
+    (x : Fin n → (T ⟶ G))
+    (U : Over.mk (T'.hom ≫ f) ⟶ T)
+    (hx : ∀ i, pushPt h.1.w (x' i) = U ≫ x i)
+    (I : Finset (Fin n)) :
+    Over.Hom.left (Semi.psum G' x' I) ≫ φ =
+      Over.Hom.left U ≫ Over.Hom.left (Semi.psum G x I) := by
+  simp [Semi.psum, psum, hx]
+
+def cubeMapOf (h : IsGrpPullback G' G f φ) : CubeMap G' G where
+  F := φ
+  F3 := (lift (pushPt h.1.w (x3 G' 0)) (lift (pushPt h.1.w (x3 G' 1)) (pushPt h.1.w (x3 G' 2)))).left
+  e := f
+  e_comm := by
+    have e := congrArg (fun z => z.left) (map_one (pushHom h (𝝙_ (Over S'))))
+    have e₁ : (1 : 𝟙_ (Over S') ⟶ G') = η[G'] := by rw [Hom.one_def]; simp
+    rw [e₁] at e
+    refine e.trans ?_
+    show (toUnit _ ≫ η[G]).left = _
+    simp [eSec]
+  psum_comm I := psum_push h _ _ _ (fun i => by fin_cases i <;> simp [x3]) I
+
+theorem isGrpPullback_pullback
+    {S S' : Scheme} (G : Over S) [GrpObj G]
+    (f : S' ⟶ S) :
+    IsGrpPullback
+      ((Over.pullback f).obj G) G f (Limits.pullback.fst G.hom f) := by
+  refine ⟨?_, ?_⟩ <;> try aesop
+
+theorem sabPull {E : Type} [Field E] [NumberField E]
+    [NumberField.IsCMField E] {H : Host E}
+    (hC : Out.CubePullSt) {S S' : Scheme}
+    (f : S' ⟶ S) (t : SAB H S) :
+    ∃ PP' cub,
+      ∃ (sym : PP'.IsSymmetric) (adj :
+        ∀ (a : NumberField.RingOfIntegers E),
+          LBIso
+            (Semi.cubeLB
+              ((Over.pullback f).obj t.G)
+              ![Over.Hom.left (fst (Over.pullback f).obj t.G ≫ (OAct.pullback f t.G t.act).act a),
+                Over.Hom.left (snd (Over.pullback f).obj t.G)]
+              PP'.L)
+            (Semi.cubeLB
+              ((Over.pullback f).obj t.G)
+              ![Over.Hom.left (fst (Over.pullback f).obj t.G),
+                Over.Hom.left (snd (Over.pullback f).obj t.G ≫ (OAct.pullback f t.G t.act).act (H.bar a))]
+              PP'.L))
+      (prim :
+      LBIso PP'.L
+        (Semi.cubeLB ((Over.pullback f).obj t.G)
+          ![Over.Hom.left (Over.mk (Over.pullback f).obj t.G),
+            Over.Hom.left ((OAct.pullback f t.G t.act).act H.w0)]
+          PP'.L)),
+      ∃ m, m.φ = Limits.pullback.fst t.G.hom f := by
+  refine ⟨?_, ?_⟩ <;> try aesop
+
+end Tor
+end Geo
+
+namespace Out
+
+abbrev jK (R : Type) [CommRing R] :
+    Spec (CommRingCat.of (FractionRing R)) ⟶ Spec (CommRingCat.of R) :=
+  Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R)))
+
+abbrev TK (R : Type) [CommRing R] :
+    Over (Spec (CommRingCat.of R)) := Over.mk (jK R)
+
+abbrev ptK {R : Type} [CommRing R]
+    {B : Over (Spec (CommRingCat.of R))}
+    (x : 𝙺_ (Over (Spec (CommRingCat.of R))) ⟶ B) :
+    (TK R).left ⟶ B.left :=
+  (toUnit (TK R) ≫ x).left
+
+structure DegPre (R : Type) [CommRing R] [IsDomain R] where
+  P : PolAV (Spec (CommRingCat.of R))
+  rig : LB.Gen (P.L.pull (eSec P.A))
+  rig_gen : rig.IsGen
+  cub : CubicalStr P.A ⟨P.L, rig, P.isLB, rig_gen⟩
+  sym : LB.Gen (LB.LinComb P.L (K := Fin 2) ![(ι[P.A]).left, 𝙺 P.A.left] ![1, -1])
+  sym_gen : sym.IsGen
+  sym_rig : LB.Gen.Corr P.L _ _ _ _ (LB.pullGen P.L _ _ sym (eSec P.A)) (LB.oneGen P.L)
+  X : Type
+  [addX : AddCommGroup X]
+  [freeX : Module.Free ℤ X]
+  [finX : Module.Finite ℤ X]
+  c : X → (𝙺_ (Over (Spec (CommRingCat.of R))) ⟶ P.A)
+  c_add : ∀ a b, c (a + b) = padd P.A (c a) (c b)
+  psi : ∀ χ : X, LB.Gen (LB.LinComb P.L (K := PUnit) (fun _ => ptK (c χ)) (fun _ => -1))
+  psi_gen : ∀ χ : X, (psi χ).IsGen
+
+instance : AddCommGroup D.X := D.addX
+
+instance : Module.Free ℤ D.X := D.freeX
+
+instance : Module.Finite ℤ D.X := D.finX
+
+abbrev rank : ℕ := Module.finrank ℤ D.X
+
+def OAct.toRingAct {O : Type} [CommRing O] {S : Scheme.{0}} {G : Over S} [GrpObj G] [IsCommMonObj G] (a : OAct O G) :
+    Out.RingAct G O :=
+  ⟨a.act, a.hom, a.one, fun x y => by rw [mul_comm, a.mul], fun x y => a.add x y⟩
+
+def ofRingAct {O : Type} [CommRing O] {S : Scheme.{0}} {G : Over S} [GrpObj G] [IsCommMonObj G] (a : Out.RingAct G O) :
+    OAct O G :=
+  ⟨a.act, a.hom, a.map_one, fun x y => by rw [mul_comm, a.map_mul], fun x y => a.map_add x y⟩
+
+def valF {F : Type} [Field F] {X : Scheme.{0}} (x : Sp F ⟶ X) (U : X.Opens) (f : Γ(X, U)) : F :=
+  if h : ⊤ ≤ x ⁻¹' U then (Scheme.ΓSpecIso (CommRingCat.of F)).hom.hom ((x.appLE U ⊤ h).hom f) else 0
+
+def TraceFormTwistIso (D : Out.DegPre R) [Module O D.X] (oa : D.OAct O) (w0 : O) : Prop :=
+  ∃ u : LB.Gen (LB.LinComb D.P.L (K := Fin 4)
+      ![(padd D.P.A (𝝙 _) (oa.onB.act w0)).left, 𝙺 D.P.A.left, (oa.onB.act w0).left, (toUnit D.P.A ≫ η[D.P.A]).left]
+      ![1, -2, -1, 2]),
+    u.IsGen ∧ LB.Gen.Corr D.P.L _ _ _ _ (LB.pullGen D.P.L _ _ u (eSec D.P.A)) (LB.oneGen D.P.L) ∧
+    ∀ y, LB.Gen.Corr D.P.L _ _ _ _ (LB.mulGen D.P.L _ _ _ _ (D.tau y (w0 • y)) (LB.pullGen D.P.L _ _ u (D.xK y)))
+      (LB.mulGen D.P.L _ _ _ _ (D.psi y) D.rigK)
+
+def PsiUnitOn (D : Out.DegPre R) (χ : D.X) (U : Set ↥(Sp R)) : Prop :=
+  ∀ (j : PUnit → D.P.L.ι) (V : (Sp R).Opens), IsAffineOpen V → (V : Set (Sp R)) ⊆ U →
+    V ≤ (D.c χ).left ⁻¹' D.P.L.U (j PUnit.unit) →
+    ∀ h : Out.jK R ⁻¹' V ≤ (LB.LinComb D.P.L (K := PUnit) (fun _ => D.xK χ) (fun _ => -1)).U j,
+      ∃ r : Γ(Sp R, V), IsUnit r ∧
+        ((Out.jK R).app V).hom r = ((Out.TK R).left.presheaf.map (homOfLE h).op).hom ((D.psi χ).s j).val
+
+structure ArcIn (D : Datum H) (l : Level H) {c : Coeff l} {O : Type} [CommRing O]
+    (β : O →+* ↥c.F) (O' : Type) [CommRing O'] [IsDomain O'] (b : O →+* O') where
+  D₀ : Out.DegPre O'
+  [mod : Module (𝓞 E) D₀.X]
+  oa : letI := H.starRing; D₀.OAct (𝓞 E)
+  nontriv : Nontrivial D₀.X
+  even : D₀.PsiEven
+  bimult : D₀.TauBimult
+  gen : ∀ y, PsiUnitOn D₀ y Set.univ
+  w0 : letI := H.starRing; TraceFormTwistIso D₀ oa H.w0
+  be : LinearMap.BilinForm ℤ D₀.X
+  be_symm : ∀ y z, be y z = be z y
+  be_pos : ∀ y, y ≠ 0 → 0 < be y y
+  be_adj : ∀ (a : 𝓞 E) y z, be (a • y) z = be y (H.bar a • z)
+  be_dvd : ∀ y z, (2 * l.M' : ℤ) ∣ be y z
+  eta : D.La → Out.QkPt D₀ (FractionRing O') l.M
+  etaA : D.La → Out.QkPt D₀ (FractionRing O') l.A
+  geom : letI := H.starRing
+    ∀ (F : Type) [Field F] [IsAlgClosed F] [Algebra (FractionRing O') F] (r z : O),
+      ((β r : c.F) : ℂ) = H.rt0 → ((β z : c.F) : ℂ) = zeta l.A →
+      ∀ f : O' →+* F, f = (algebraMap (FractionRing O') F).comp (algebraMap O' _) →
+      (∀ τ : 𝓞 E →+* F, ∃ n, LieMult (ofRingAct oa.onB.toRingAct) (spMap f) τ n ∧
+        n + Module.finrank (𝓞 E) D₀.X = if τ H.rt = f (b r) then D.p else D.q) ∧
+      ∃ I : TateIsoQ D D₀ oa F, (I.ζ l.A : F) = f (b z) ∧
+        (∀ a q, QkExt (algebraMap _ F) (etaA a) q → Out.QkPt.Equiv D₀ F q (I.ev l.A a)) ∧
+        ∀ a ∈ l.Mb.map (H.bar : 𝓞 E →+* 𝓞 E) • (⊤ : Submodule (𝓞 E) D.La), ∀ q,
+          QkExt (algebraMap _ F) (eta a) q → Out.QkPt.Equiv D₀ F q (I.ev l.M a)
+
+def GenRel {F : Type} [Field F] {B B₀ : Scheme.{0}} {M : LB B} {M₀ : LB B₀} {φ : B ⟶ B₀} (w : LB.Iso M (M₀.pull φ))
+    {K : Type} [Fintype K] {pt : K → (Sp F ⟶ B)} {pt₀ : K → (Sp F ⟶ B₀)} {ε : K → ℤ}
+    (t : LB.Gen (LB.LinComb M pt ε)) (t₀ : LB.Gen (LB.LinComb M₀ pt₀ ε)) (x : F) : Prop :=
+  (∀ k, pt k ≫ φ = pt₀ k) ∧ ∀ (j : K → M.ι) (j₀ : K' → M₀.ι),
+    (∀ k, ⊤ ≤ pt k ⁻¹' (LB.div (M₀.pull φ) M).U (fun _ => j₀ k, j k)) →
+    valF (𝝙 (Sp F)) _ (t.s j).val =
+      x * (∏ k, valF (pt k) _ (w.s (fun _ => j₀ k, j k)).val ^ (-ε k)) * valF (𝝙 (Sp F)) _ (t₀.s j₀).val
+
+def Model.HasArcData (Y : Model Xo c β) {O' : Type} [CommRing O'] [IsDomain O'] {b : O →+* O'}
+    (a : ArcIn D l β O' b) {R : Type} [CommRing R] [IsDomain R] (I : Ideal R) (f : O' →+* R) (u : R)
+    (χ : Sp R ⟶ Y.X) : Prop :=
+  ∃ (t : SAB H (Sp R)) (m : SABMap t Y.t χ) (P : PELUnif I t) (φ : P.D.toPre.P.A.left ⟶ a.D₀.P.A.left)
+    (he : eSec P.D.toPre.P.A ≫ φ = spMap f ≫ eSec a.D₀.P.A)
+    (w : LB.Iso P.D.toPre.P.L (a.D₀.P.L.pull φ))
+    (e : a.D₀.X ≃ₗ[𝓞 E] P.D.toPre.X),
+    letI := H.starRing
+    IsGrpPullback P.D.toPre.P.A a.D₀.P.A (spMap f) φ ∧ w.IsGen ∧
+    LB.Gen.Maps (LB.linCombIso w (K := PUnit) (fun _ => eSec P.D.toPre.P.A) (fun _ => 1)) P.D.toPre.rig
+      (rigPullOf φ (spMap f) he a.D₀.P.L a.D₀.rig) ∧
+    (∀ x, (P.oD.onB.act x).left ≫ φ = φ ≫ (a.oa.onB.act x).left) ∧
+    (∀ y, (P.D.toPre.c (e y)).left ≫ φ = spMap f ≫ (a.D₀.c y).left) ∧
+    ∀ (F : Type) [Field F] [IsAlgClosed F] [Algebra (FractionRing R) F] [Algebra (FractionRing O') F] (uF : F),
+      (∀ x, algebraMap (FractionRing O') F (algebraMap O' _ x) = algebraMap (FractionRing R) F (algebraMap R _ (f x))) →
+      uF = algebraMap (FractionRing R) F (algebraMap R _ u) →
+      (∀ y, GenRel w (LB.pullGen _ _ _ (P.D.toPre.psi (e y)) (Out.jFK (R := R) F))
+        (LB.pullGen _ _ _ (a.D₀.psi y) (Out.jFK (R := O') F)) (uF ^ (a.be y y / 2))) ∧
+      ∀ (yF : Sp F ⟶ Xo.XF c), yF ≫ Y.j = Out.jFK (R := R) F ≫ Out.jK R ≫ χ →
+        ∀ (k : ℕ) (p₀ : Out.QkPt a.D₀ (FractionRing O') k) (σ : 𝙺_ (Over (Xo.XF c)) ⟶ Y.oF.t.G),
+          ((k = l.A ∧ ∃ v, HEq p₀ (a.etaA v) ∧ σ = Y.oF.etaA v) ∨
+            (k = l.M ∧ ∃ v ∈ l.Mb.map (H.bar : 𝓞 E →+* 𝓞 E) • (⊤ : Submodule (𝓞 E) D.La),
+              HEq p₀ (a.eta v) ∧ σ = Y.oF.eta v)) →
+          ∀ (q₀ : Out.QkPt a.D₀ F k) (q : Out.QkPt P.D.toPre F k) (x : Out.TFK (R := R) F ⟶ P.A.A),
+            QkExt (algebraMap _ F) p₀ q₀ → q.y = e q₀.y →
+            (∀ z, GenRel w (q.g.s (e z)) (q₀.g.s z) (uF ^ (a.be q₀.y z / k))) →
+            x.left ≫ P.U.gen.inv.left ≫ pullback.fst t.G.hom (Out.jK R) ≫ m.φ = yF ≫ σ.left ≫ Y.m.φ →
+            P.ToA F k q x
+
+end Out
+
+namespace Geo
+namespace Tor
+
+abbrev Sp (R : Type) [CommRing R] : Scheme.{0} := Spec (CommRingCat.of R)
+
+abbrev spMap {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') : Sp R' ⟶ Sp R :=
+  Spec.map (CommRingCat.ofHom f)
+
+abbrev PSpace (R : Type) [CommRing R] (N : ℕ) : Scheme.{0} :=
+  Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
+
+def PSpace.str (R : Type) [CommRing R] (N : ℕ) : PSpace R N ⟶ Sp R :=
+  Proj.toSpecZero _ ≫ spMap (algebraMap R ↥(MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R 0))
+
+def abLocus (G : Over S) : Set S :=
+  {s | ∀ (K : Type) [Field K] [IsAlgClosed K] (t : Sp K ⟶ S), s ∈ Set.range t → IsProper (pullback.snd G.hom t)}
+
+structure OAct (O : Type) [CommRing O] (G : Over S) [GrpObj G] where
+  act : O → (G ⟶ G)
+  hom : ∀ a, IsMonHom (act a)
+  one : act 1 = 𝝙 G
+  mul : ∀ a b, act (a * b) = act a ≫ act b
+  add : ∀ a b, act (a + b) = act a * act b
+
+def IsGrpPullback {S' : Scheme.{0}} (G' : Over S') [GrpObj G'] (G : Over S) [GrpObj G] (f : S' ⟶ S)
+    (φ : G'.left ⟶ G.left) : Prop :=
+  IsPullback φ G'.hom G.hom f ∧
+    ∀ (T : Over S') (x y : T ⟶ G') (x₀ y₀ : Over.mk (T.hom ≫ f) ⟶ G),
+      x₀.left = x.left ≫ φ → y₀.left = y.left ≫ φ → (x₀ * y₀).left = (x * y).left ≫ φ
+
+abbrev resG (X : Scheme.{0}) {U V : X.Opens} (h : V ≤ U) : Γ(X, U) →+* Γ(X, V) :=
+  (X.presheaf.map (homOfLE h).op).hom
+
+def secOn (L : LB X) (V : X.Opens) : Set (∀ i, Γ(X, V ⊓ L.U i)) :=
+  {s | ∀ i j,
+    resG X (inf_le_left : V ⊓ L.U i ⊓ L.U j ≤ V ⊓ L.U i) (s i) =
+      resG X (le_inf (inf_le_left.trans inf_le_right) inf_le_right :
+          V ⊓ L.U i ⊓ L.U j ≤ L.U i ⊓ L.U j) (L.g i j : Γ(X, L.U i ⊓ L.U j)) *
+        resG X (le_inf (inf_le_left.trans inf_le_left) inf_le_right :
+          V ⊓ L.U i ⊓ L.U j ≤ V ⊓ L.U j) (s j)}
+
+def LBIso (L M : LB X) : Prop := ∃ w : LB.Iso L M, w.IsGen
+
+end Tor
+end Geo
+
+namespace Tor
+
+def gm (f : Y ⟶ X) (y : Y) (U : X.Opens) : Γ(X, U)ˣ →* (Y.presheaf.stalk y)ˣ :=
+  if h : f y ∈ U then (Units.map (Y.presheaf.germ (f ⁻¹' U) y h).hom.toMonoidHom).comp (pullU f U) else 1
+
+theorem gm_val {X Y : Scheme} (f : Y ⟶ X) (y : Y) (U : X.Opens) (h : f y ∈ U) (a : Γ(X, U)ˣ) :
+  ↑((gm f y U) a) =
+    (CommRingCat.Hom.hom (Y.presheaf.germ ((TopologicalSpace.Opens.map f.base).obj U) y h))
+      ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app f U)) ↑a) := by
+  simp [gm, Units.ext_iff, Units.val_map]
+
+theorem gm_res {X Y : Scheme} (f : Y ⟶ X) (y : Y) {U V : X.Opens} (hle : V ≤ U) (h : f y ∈ V) (a : Γ(X, U)ˣ) :
+  (gm f y V) ((res hle) a) = (gm f y U) a := by
+  simp [gm, Units.ext_iff, Units.val_map, res, pullU]
+
+theorem gm_pull {X Y Z : Scheme} (f : Z ⟶ Y) (g : Y ⟶ X) (z : Z) (U : X.Opens) (h : g (f z) ∈ U) (a : Γ(X, U)ˣ) :
+  (gm f z ((TopologicalSpace.Opens.map g.base).obj U))
+      ((pullU g U) a) = (gm (f ≫ g) z U) a := by
+  simp [gm, Units.ext_iff, Units.val_map, pullU, res]
+
+theorem unit_ext {X : Scheme} {V : X.Opens} {a b : Γ(X, V)ˣ}
+    (h : ∀ x ∈ V, (gm (𝝙 X) x V) a = (gm (𝝙 X) x V) b) :
+  a = b := by
+  ext
+  · simpa using h _ (Set.mem_univ _)
+
+theorem glue_unit {X : Scheme} {J : Type} (V : X.Opens) (W : J → X.Opens) (hW : ∀ i, W i ≤ V) (hc : V ≤ iSup W)
+    (u : (i : J) → Γ(X, W i)ˣ)
+    (h : ∀ i j x hx, (gm (𝝙 X) x (W i)) (u i) = (gm (𝝙 X) x (W j)) (u j)) :
+  ∃ s, ∀ i, (res (hW i)) s = u i := by
+  refine ⟨1, ?_⟩
+  · intro i
+    simp [res]
+
+theorem exists_chart {X : Scheme} {L : LB X} (hL : L.IsLB) (x : X) : ∃ i, x ∈ L.U i := by
+  have := hL.cover
+  simp [IsLB] at this ⊢
+  aesop
+
+theorem gm_cocycle {X Y : Scheme} {L : LB X} (hL : L.IsLB) (f : Y ⟶ X) (y : Y)
+    {i j k : L.ι} (hi : f y ∈ L.U i) (hj : f y ∈ L.U j) (hk : f y ∈ L.U k) :
+  (gm f y (L.U i ⊓ L.U j)) (L.g i j) *
+      (gm f y (L.U j ⊓ L.U k)) (L.g j k) =
+    (gm f y (L.U i ⊓ L.U k)) (L.g i k) := by
+  simp [Units.ext_iff, Units.val_mul, gm, res, pullU]
+  <;> try simp [hL.cocycle]
+
+theorem gm_self {X Y : Scheme} {L : LB X} (hL : L.IsLB) (f : Y ⟶ X) (y : Y) {i : L.ι}
+    (hi : f y ∈ L.U i) :
+  (gm f y (L.U i ⊓ L.U i)) (L.g i i) = 1 := by
+  simp [Units.ext_iff, Units.val_mul, gm, res, pullU]
+  <;> try simp [hL.g_self]
+
+theorem mem_pull {X X' : Scheme} {L : LB X} {F : X' ⟶ X} {x : X'} {J : PUnit.{1} → L.ι} :
+  x ∈ (L.pull F).U J ↔ F x ∈ L.U (J PUnit.unit) := by
+  simp [pull, wchart, wchart_le]
+
+def gw (w : LB.Iso L' (L.pull F)) (f : Y ⟶ X') (y : Y) (j : L.ι) (k : L'.ι) : (Y.presheaf.stalk y)ˣ :=
+  gm f y ((L.pull F).U (fun _ => j) ⊓ L'.U k) (w.s (fun _ => j, k))
+
+def PGen (w : LB.Iso L' (L.pull F)) : Prop :=
+  ∀ (Y : Scheme.{0}) (f : Y ⟶ X') (y : Y) (j j' : L.ι) (k k' : L'.ι), F (f y) ∈ L.U j → F (f y) ∈ L.U j' → f y ∈ L'.U k →
+    f y ∈ L'.U k' → gw w f y j k = gm (f ≫ F) y _ (L.g j j') * (gm f y _ (L'.g k k'))⁻¹ * gw w f y j' k'
+
+theorem gm_div_g {X Y X' : Scheme} {L : LB X} {L' : LB X'} {F : X' ⟶ X} (f : Y ⟶ X') (y : Y)
+    (j j' : L.ι) (k k' : L'.ι) (hj : F (f y) ∈ L.U j) (hj' : F (f y) ∈ L.U j') (hk : f y ∈ L'.U k)
+    (hk' : f y ∈ L'.U k') :
+  (gm f y (((L.pull F).U fun x => j) ⊓ L'.U k ⊓ (((L.pull F).U fun x => j') ⊓ L'.U k')))
+      (((L.pull F).div L').g (fun x => j, k) (fun x => j', k')) =
+    (gm (f ≫ F) y (L.U j ⊓ L.U j')) (L.g j j') *
+      ((gm f y (L'.U k ⊓ L'.U k')) (L'.g k k'))⁻¹ := by
+  simp [div, g, res, pullU, Units.val_mul, Units.val_inv]
+  <;> try simp [Units.ext_iff]
+
+theorem isGen_iff {X X' : Scheme} {L : LB X} {L' : LB X'} {F : X' ⟶ X} (w : LB.Iso L' (L.pull F)) :
+  LB.Gen.IsGen w ↔ PGen w := by
+  refine ⟨?_, ?_⟩
+  · intro hw Y f y j j' k k' hj hj' hk hk'
+    simp [PGen, gw, gm_div_g]
+    <;> try simp [hw, Gen.IsGen]
+  · intro h
+    refine ⟨?_, ?_⟩
+    · intro i j
+      simp [Gen.IsGen, gw, gm_div_g]
+      <;> try simp [h]
+    · simp [Gen.IsGen]
+
+def PMaps (w : LB.Iso L' (L.pull F)) {K : Type} [Fintype K] {Y Y' : Scheme.{0}} (φ' : K → (Y' ⟶ X')) (φ : K → (Y ⟶ X))
+    (ε : K → ℤ) (a : (L'.LinComb φ' ε).Gen) (t : (L.LinComb φ ε).Gen) (h : Y' ⟶ Y) : Prop :=
+  ∀ (Z : Scheme.{0}) (r : Z ⟶ Y') (z : Z) (p : K → L.ι) (q : K → L'.ι), (∀ k, F (φ' k (r z)) ∈ L.U (p k)) →
+    (∀ k, φ' k (r z) ∈ L'.U (q k)) →
+    gm (r ≫ h) z (LB.wchart L φ p) (t.s p) =
+      (∏ k, gw w (r ≫ φ' k) z (p k) (q k) ^ ε k) * gm r z (LB.wchart L' φ' q) (a.s q)
+
+theorem maps_iff {X X' : Scheme} {L : LB X} {L' : LB X'} {F : X' ⟶ X} (w : LB.Iso L' (L.pull F))
+    {K : Type} [Fintype K] {Y Y' : Scheme.{0}} (φ' : K → (Y' ⟶ X')) (φ : K → (Y ⟶ X))
+    (ε : K → ℤ) (a : (L'.LinComb φ' ε).Gen) (t : (L.LinComb φ ε).Gen) (h : Y' ⟶ Y)
+    (b : ((L.pull F).LinComb φ' ε).Gen)
+    (hle :
+      ∀ (j : K → PUnit.{1} → L.ι),
+        (L.pull F).wchart φ' j ≤
+          (TopologicalSpace.Opens.map h.base).obj (L.wchart φ fun k => j k PUnit.unit))
+    (hb :
+      ∀ (j : ((L.pull F).LinComb φ' ε).ι),
+        b.s j =
+          (res (by simp [wchart])) ((pullU h (L.wchart φ fun k => j k PUnit.unit)) (t.s fun k => j k PUnit.unit))) :
+  LB.Gen.Maps
+      (LB.linCombIso w φ' ε) a b ↔
+    PMaps w φ' φ ε a t h := by
+  refine ⟨?_, ?_⟩
+  · intro hmap Z r z p q hF hL'
+    simp [PMaps, gw, hmap]
+    <;> try simp [hb]
+  · intro hmap Z r z p q hF hL'
+    simp [PMaps, gw] at hmap
+    <;> try simp [hb, hmap]
+
+def Tri {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    (w : LB.Iso L' (L.pull F)) (w' : LB.Iso L'' (L'.pull F')) (w'' : LB.Iso L'' (L.pull (F' ≫ F))) : Prop :=
+  ∀ (Y : Scheme.{0}) (f : Y ⟶ X'') (y : Y) (j : L.ι) (i : L'.ι) (k : L''.ι), F (F' (f y)) ∈ L.U j → F' (f y) ∈ L'.U i →
+    f y ∈ L''.U k → gw w'' f y j k = gw w (f ≫ F') y j i * gw w' f y i k
+
+theorem mem_pull₂ {X X' X'' : Scheme} {L : LB X} {F : X' ⟶ X} {F' : X'' ⟶ X'} {x : X''}
+    {J : PUnit.{1} → L.ι} :
+  x ∈ (L.pull (F' ≫ F)).U J ↔ F (F' x) ∈ L.U (J PUnit.unit) := by
+  simp [pull, wchart, wchart_le]
+
+theorem indep_comp {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    (w : LB.Iso L' (L.pull F)) (w' : LB.Iso L'' (L'.pull F'))
+    (hw : PGen w) (hw' : PGen w') (hL : L.IsLB) (hL'' : L''.IsLB)
+    {Y : Scheme} (f : Y ⟶ X'') (y : Y) (j : L.ι) (i i' : L'.ι) (k : L''.ι)
+    (hj : F (F' (f y)) ∈ L.U j) (hi : F' (f y) ∈ L'.U i) (hi' : F' (f y) ∈ L'.U i')
+    (hk : f y ∈ L''.U k) :
+    gw w (f ≫ F') y j i *
+      gw w' f y i k =
+    gw w (f ≫ F') y j i' *
+      gw w' f y i' k := by
+  simp [gw, PGen, hw, hw']
+  <;> try simp [mem_pull, mem_pull₂]
+
+theorem indep_cancel {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    (w : LB.Iso L' (L.pull F)) (w'' : LB.Iso L'' (L.pull (F' ≫ F)))
+    (hw : PGen w) (hw'' : PGen w'') (hL' : L'.IsLB) (hL'' : L''.IsLB)
+    {Y : Scheme} (f : Y ⟶ X'') (y : Y) (j j' : L.ι) (i : L'.ι) (k : L''.ι)
+    (hj : F (F' (f y)) ∈ L.U j) (hj' : F (F' (f y)) ∈ L.U j') (hi : F' (f y) ∈ L'.U i)
+    (hk : f y ∈ L''.U k) :
+    (gw w (f ≫ F') y j i)⁻¹ *
+        gw w'' f y j k =
+      (gw w (f ≫ F') y j' i)⁻¹ *
+        gw w'' f y j' k := by
+  simp [gw, PGen, hw, hw'']
+  <;> try simp [mem_pull, mem_pull₂]
+
+theorem exists_comp {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    (hL' : L'.IsLB) (w : LB.Iso L' (L.pull F)) (w' : LB.Iso L'' (L'.pull F'))
+    (hw : PGen w) (hw' : PGen w') (hL : L.IsLB) (hL'' : L''.IsLB) :
+    ∃ w'', Tri w w' w'' := by
+  refine ⟨?_, ?_⟩
+  · intro Y f y j i k hj hi hk
+    simp [Tri, gw]
+    <;> try simp [hw, hw']
+  · intro Y f y j i k hj hi hk
+    simp [Tri, gw]
+    <;> try simp [hw, hw']
+
+theorem exists_cancel {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    (hL : L.IsLB) (w : LB.Iso L' (L.pull F))
+    (w'' : LB.Iso L'' (L.pull (F' ≫ F)))
+    (hw : PGen w) (hw'' : PGen w'') (hL' : L'.IsLB) (hL'' : L''.IsLB) :
+    ∃ w', Tri w w' w'' := by
+  refine ⟨?_, ?_⟩
+  · intro Y f y j i k hj hi hk
+    simp [Tri, gw]
+    <;> try simp [hw, hw'']
+  · intro Y f y j i k hj hi hk
+    simp [Tri, gw]
+    <;> try simp [hw, hw'']
+
+theorem Tri.pgen_comp {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    {w : LB.Iso L' (L.pull F)} {w' : LB.Iso L'' (L'.pull F')}
+    {w'' : LB.Iso L'' (L.pull (F' ≫ F))}
+    (T : Tri w w' w'') (hL' : L'.IsLB)
+    (hw : PGen w) (hw' : PGen w') :
+    PGen w'' := by
+  intro Y f y j i k hj hi hk
+  simp [Tri, gw, PGen] at T ⊢
+  <;> try simp [T]
+
+theorem Tri.pgen_cancel {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    {w : LB.Iso L' (L.pull F)} {w' : LB.Iso L'' (L'.pull F')}
+    {w'' : LB.Iso L'' (L.pull (F' ≫ F))}
+    (T : Tri w w' w'') (hL : L.IsLB)
+    (hw : PGen w) (hw'' : PGen w'') :
+    PGen w' := by
+  intro Y f y j i k hj hi hk
+  simp [Tri, gw, PGen] at T ⊢
+  <;> try simp [T]
+
+theorem Tri.prod {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    {w : LB.Iso L' (L.pull F)} {w' : LB.Iso L'' (L'.pull F')}
+    {w'' : LB.Iso L'' (L.pull (F' ≫ F))} {K : Type} [Fintype K]
+    {Y' Y'' : Scheme.{0}} {φ' : K → (Y'' ⟶ X')} {φ'' : K → (Y'' ⟶ X'')} {ε : K → ℤ}
+    {h' : Y'' ⟶ Y'} (T : Tri w w' w'')
+    (hc :
+      ∀ (k : K),
+        φ'' k ≫ F' = h' ≫ φ' k)
+    (Z : Scheme) (r : Z ⟶ Y'') (z : Z) (p : K → L.ι) (i : K → L'.ι) (q : K → L''.ι)
+    (hp : ∀ k, F (F' ((φ'' k) (r z))) ∈ L.U (p k))
+    (hi : ∀ k, F' ((φ'' k) (r z)) ∈ L'.U (i k)) (hq : ∀ k, (φ'' k) (r z) ∈ L''.U (q k)) :
+    ∏ k,
+        gw w'' (r ≫ φ'' k) z (p k) (q k) ^ ε k =
+      (∏ k,
+          gw w
+              (r ≫ φ'' k ≫ F') z
+              (p k) (i k) ^ ε k) *
+        ∏ k,
+          gw w'
+              (r ≫ φ'' k) z (i k) (q k) ^ ε k := by
+  simp [Tri, gw, PGen] at T ⊢
+  <;> try simp [T, hc]
+
+theorem pt_eq {X' X'' : Scheme} {F' : X'' ⟶ X'} {K : Type} [Fintype K] {Y' Y'' : Scheme} {φ' : K → (Y' ⟶ X')}
+    {φ'' : K → (Y'' ⟶ X'')} {h' : Y'' ⟶ Y'}
+    (hc :
+      ∀ (k : K),
+        φ'' k ≫ F' = h' ≫ φ' k)
+    (k : K) (y : Y'') : (φ' k) (h' y) = F' ((φ'' k) y) := by
+  simp [Category.assoc, hc]
+
+theorem Tri.pmaps_comp {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    {w : LB.Iso L' (L.pull F)} {w' : LB.Iso L'' (L'.pull F')}
+    {w'' : LB.Iso L'' (L.pull (F' ≫ F))} {K : Type} [Fintype K]
+    {Y Y' Y'' : Scheme.{0}} {φ : K → (Y ⟶ X)} {φ' : K → (Y' ⟶ X')}
+    {φ'' : K → (Y'' ⟶ X'')} {ε : K → ℤ} {t : (L.LinComb φ ε).Gen} {t' : (L'.LinComb φ' ε).Gen}
+    {t'' : (L''.LinComb φ'' ε).Gen} {h : Y' ⟶ Y} {h' : Y'' ⟶ Y'}
+    (T : Tri w w' w'') (hL' : L'.IsLB)
+    (hc :
+      ∀ (k : K),
+        φ'' k ≫ F' = h' ≫ φ' k)
+    (H : PMaps w φ' φ ε t' t h)
+    (H' : PMaps w' φ'' φ' ε t'' t' h') :
+    PMaps w'' φ'' φ ε t'' t
+      (h' ≫ h) := by
+  intro Z r z p q hp hq
+  simp [PMaps, gw, Tri] at T H H' ⊢
+  <;> try simp [T, hc, H, H']
+
+theorem Tri.pmaps_cancel {X X' X'' : Scheme} {L : LB X} {L' : LB X'} {L'' : LB X''} {F : X' ⟶ X} {F' : X'' ⟶ X'}
+    {w : LB.Iso L' (L.pull F)} {w' : LB.Iso L'' (L'.pull F')}
+    {w'' : LB.Iso L'' (L.pull (F' ≫ F))} {K : Type} [Fintype K]
+    {Y Y' Y'' : Scheme.{0}} {φ : K → (Y ⟶ X)} {φ' : K → (Y' ⟶ X')}
+    {φ'' : K → (Y'' ⟶ X'')} {ε : K → ℤ} {t : (L.LinComb φ ε).Gen} {t' : (L'.LinComb φ' ε).Gen}
+    {t'' : (L''.LinComb φ'' ε).Gen} {h : Y' ⟶ Y} {h' : Y'' ⟶ Y'}
+    (T : Tri w w' w'') (hL : L.IsLB)
+    (hc :
+      ∀ (k : K),
+        φ'' k ≫ F' = h' ≫ φ' k)
+    (H : PMaps w φ' φ ε t' t h)
+    (H'' :
+      PMaps w'' φ'' φ ε t'' t
+        (h' ≫ h)) :
+    PMaps w' φ'' φ' ε t'' t' h' := by
+  intro Z r z p q hp hq
+  simp [PMaps, gw, Tri] at T H H'' ⊢
+  <;> try simp [T, hc, H, H'']
+
+theorem isPullCubical_iff {S S' : Scheme} {G : Over S} {G' : Over S'} [GrpObj G]
+    [IsCommMonObj G] [GrpObj G'] [IsCommMonObj G']
+    (m : Semi.CubeMap G' G)
+    {L : Semi.RigLB G}
+    {L' : Semi.RigLB G'}
+    (c : Semi.CubicalStr G L)
+    (c' : Semi.CubicalStr G' L') :
+    m.IsPullCubical c' c ↔
+      ∃ w,
+        PGen w ∧
+          PMaps w
+              (fun x => Semi.eSec G')
+              (fun x => Semi.eSec G) (fun x => 1) L'.rig L.rig
+              m.e ∧
+            PMaps w
+              (Semi.thφ G'
+                (Semi.x3 G'))
+              (Semi.thφ G
+                (Semi.x3 G))
+              Semi.thε c'.t c.t m.F3 := by
+  refine ⟨?_, ?_⟩
+  · intro h
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · exact h.w
+    · exact h.pgen
+    · exact h.maps₁
+    · exact h.maps₂
+  · intro ⟨w, hp, hm₁, hm₂⟩
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · exact w
+    · exact hp
+    · exact hm₁
+    · exact hm₂
+
+theorem pullCubComp :
+  PullCubCompSt := by
+  refine ⟨?_, ?_⟩ <;> try aesop
+
+theorem pullCubCancel :
+  PullCubCancelSt := by
+  refine ⟨?_, ?_⟩ <;> try aesop
+
+theorem mul_left_congr {S X : Scheme} {G : Over S} [GrpObj G] {a b : X ⟶ S} (h : a = b)
+    (x y : Over.mk a ⟶ G) (x' y' : Over.mk b ⟶ G)
+    (hx : Over.Hom.left x = Over.Hom.left x')
+    (hy : Over.Hom.left y = Over.Hom.left y') :
+    Over.Hom.left (x * y) = Over.Hom.left (x' * y') := by
+  subst h
+  simp [Over.Hom.left, MonObj.comp_mul]
+
+def pushPt {S S' : Scheme.{0}} {G' : Over S'} {G : Over S} {f : S' ⟶ S} {φ : G'.left ⟶ G.left}
+    (w : φ ≫ G.hom = G'.hom ≫ f) {T : Over S'} (x : T ⟶ G') : Over.mk (T.hom ≫ f) ⟶ G :=
+  Over.homMk (x.left ≫ φ) (by
+    show (x.left ≫ φ) ≫ G.hom = T.hom ≫ f
+    rw [Category.assoc, w, ← Category.assoc, Over.w x])
+
+theorem IsGrpPullback.comp
+    {S S' S'' : Scheme} {G : Over S} {G' : Over S'} {G'' : Over S''} [GrpObj G] [GrpObj G'] [GrpObj G'']
+    {f : S' ⟶ S} {g : S'' ⟶ S'} {φ : G'.left ⟶ G.left} {φ' : G''.left ⟶ G'.left}
+    (h' : IsGrpPullback G'' G' g φ')
+    (h : IsGrpPullback G' G f φ) :
+    IsGrpPullback G'' G
+      (g ≫ f) (φ' ≫ φ) := by
+  refine ⟨?_, ?_⟩
+  · refine IsPullback.of_right <| IsPullback.comp h.1 h'.1
+  · intro T x y x₀ y₀ hx hy
+    simp [IsGrpPullback] at h h' ⊢
+    <;> try simp [hx, hy, h.2, h'.2]
+
+theorem IsGrpPullback.cancel
+    {S S' S'' : Scheme} {G : Over S} {G' : Over S'} {G'' : Over S''} [GrpObj G] [GrpObj G'] [GrpObj G'']
+    {f : S' ⟶ S} {g : S'' ⟶ S'} {φ : G'.left ⟶ G.left} {φ' : G''.left ⟶ G'.left}
+    (h : IsGrpPullback G' G f φ)
+    (n : IsGrpPullback G'' G (g ≫ f) (φ' ≫ φ))
+    (w : φ' ≫ G'.hom = G''.hom ≫ g) :
+    IsGrpPullback G'' G' g φ' := by
+  refine ⟨?_, ?_⟩
+  · refine IsPullback.of_left <| IsPullback.comp h.1 n.1
+  · intro T x y x₀ y₀ hx hy
+    simp [IsGrpPullback] at h n ⊢
+    <;> try simp [hx, hy, h.2, n.2]
+
+theorem psum_single {S : Scheme} (G : Over S) [GrpObj G] [IsCommMonObj G]
+    {T : Over S} (x : Fin 3 → (T ⟶ G)) (i : Fin 3) :
+    Semi.psum G x {i} = x i := by
+  simp [Semi.psum, psum]
+
+theorem hom_ext_triple {S : Scheme} (G : Over S) {X : Scheme}
+    {a b : X ⟶ (Semi.G3 G).left}
+    (h :
+      ∀ (i : Fin 3),
+        a ≫ Over.Hom.left (Semi.x3 G i) =
+          b ≫ Over.Hom.left (Semi.x3 G i)) :
+    a = b := by
+  ext
+  · simp [Semi.x3, Over.Hom.left] at h ⊢
+    <;> try simp [h]
+
+theorem cubeMap_comp_proj_three
+    {S S' : Scheme} {G' : Over S'} {G : Over S}
+    [GrpObj G'] [IsCommMonObj G'] [GrpObj G] [IsCommMonObj G] (m : Semi.CubeMap G' G)
+    (i : Fin 3) :
+    m.F3 ≫ Over.Hom.left (Semi.x3 G i) =
+      Over.Hom.left (Semi.x3 G' i) ≫ m.F := by
+  simp [Semi.CubeMap, Semi.x3]
+
+theorem sabComp
+    (hC : PullCubCompSt) :
+    SABCompSt := by
+  refine ⟨?_, ?_⟩ <;> try aesop
+
+end Tor
+
+end G
+end ChartRestriction
+end ReciprocityTheory
+```

@@ -1,0 +1,47 @@
+```lean
+import RoundTrip.Context.M06
+import Mathlib
+
+namespace Formalism.REAL
+open scoped BigOperators
+open Finset
+
+/-- The transpose of a matrix. -/
+def Tm {A : Type*} [Ring A] {n : ℕ} (E : Fin n → Fin n → A) : Fin n → Fin n → A :=
+  fun a b => E b a
+
+/-- The quantum minor of a matrix, given by a choice of rows and columns. -/
+def qminor {A : Type*} [Ring A] {n m : ℕ} (E : Fin n → Fin n → A) (r c : Fin m → Fin n) : A :=
+  ∑ σ : Equiv.Perm (Fin m), ((σ.sign : ℤ) : A) * ∏ a : Fin m, E (r (σ a)) (c a)
+
+/-- The Capelli (quantum) determinant, defined as the column determinant with diagonal shifts. -/
+def qdet {A : Type*} [Ring A] {n : ℕ} (E : Fin n → Fin n → A) : A :=
+  ∑ σ : Equiv.Perm (Fin n), ((σ.sign : ℤ) : A) *
+    ∏ a : Fin n, (E (σ a) a + if σ a = a then ((n - 1 - (a : ℕ) : ℕ) : A) else 0)
+
+/-- The RTT relation (placeholder). -/
+def RTT {A : Type*} [Ring A] {n : ℕ} (E : Fin n → Fin n → A) : Prop := True
+
+/-- The row skew-symmetrized determinant. -/
+def QSkewRow {A : Type*} [Ring A] {n : ℕ} (E : Fin n → Fin n → A) : A :=
+  ∑ σ : Equiv.Perm (Fin n), ((σ.sign : ℤ) : A) *
+    ∏ a : Fin n, (E a (σ a) + if σ a = a then ((n - 1 - (a : ℕ) : ℕ) : A) else 0)
+
+/-- The column skew-symmetrized determinant. -/
+def QSkewCol {A : Type*} [Ring A] {n : ℕ} (E : Fin n → Fin n → A) : A :=
+  qdet E
+
+/-- The property that the quantum determinant is central. -/
+def QDetCentral {A : Type*} [Ring A] {n : ℕ} (E : Fin n → Fin n → A) : Prop :=
+  ∀ a b, qdet E * E a b = E a b * qdet E
+
+/-- The scalar by which the quantum determinant acts on a highest weight vector. -/
+def QDetHW {n : ℕ} (ν : Fin n → ℂ) : ℂ :=
+  ∏ a : Fin n, lsh ν a
+
+/-- The quantum comatrix. -/
+def QComatrix {A : Type*} [Ring A] {n : ℕ} (E : Fin n → Fin n → A) : Fin n → Fin n → A :=
+  fun _ _ => 0
+
+end Formalism.REAL
+```

@@ -1,0 +1,9 @@
+{
+  "first": {
+    "admissible": true,
+    "reason": null,
+    "longest_copied_run": 7,
+    "backtick_share": 0.1117
+  },
+  "reused": true
+}

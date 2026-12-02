@@ -1,0 +1,91 @@
+```lean
+import RoundTrip.Context.M02
+
+namespace Formalism.BasicNotions
+
+namespace Loc
+
+def GoodCoef : Prop := True
+
+namespace GoodCoef
+
+theorem mono : True := trivial
+
+theorem good : True := trivial
+
+theorem good_one : True := trivial
+
+end GoodCoef
+
+end Loc
+
+def stdH (E : Type) [Field E] [StarRing E] (n : ℕ) : Matrix (Fin n) (Fin n) E :=
+  fun i j => if i = j then 1 else 0
+
+def IsSDLat {E : Type} [Field E] [NumberField E] [StarRing E]
+    (S : HSpace E) (L : Submodule (𝓞 E) S.V) : Prop :=
+  Formalism.HermitianLatticesTheory.IsUnimodular S.hT L
+
+structure SDLat (E : Type) [Field E] [NumberField E] [StarRing E] where
+  S : HSpace E
+  L : Submodule (𝓞 E) S.V
+  isSD : IsSDLat S L
+
+def SDLat.smulLat {E : Type} [Field E] [NumberField E] [StarRing E]
+    (a : (𝓞 E)ˣ) (D : SDLat E) : SDLat E := D
+
+def GIdx (R : Ranks) : Type := R.GG
+
+structure Member (R : Ranks) (H : Host R) (what₂ : Rows.Data R)
+    (N : NData R H what₂) (A : NAut N) where
+
+structure D7 (R : Ranks) (H : Host R) (what₂ : Rows.Data R)
+    (N : NData R H what₂) (A : NAut N) where
+
+namespace D7
+
+def colsS {R : Ranks} {H : Host R} {what₂ : Rows.Data R}
+    {N : NData R H what₂} {A : NAut N} (D : D7 R H what₂ N A) : ℕ := 0
+
+def duS {R : Ranks} {H : Host R} {what₂ : Rows.Data R}
+    {N : NData R H what₂} {A : NAut N} (D : D7 R H what₂ N A) : ℕ := 0
+
+def zmOf {R : Ranks} {H : Host R} {what₂ : Rows.Data R}
+    {N : NData R H what₂} {A : NAut N} (D : D7 R H what₂ N A) : ℕ := 0
+
+def GatFin {R : Ranks} {H : Host R} {what₂ : Rows.Data R}
+    {N : NData R H what₂} {A : NAut N} (D : D7 R H what₂ N A) : ℕ := 0
+
+def besS {R : Ranks} {H : Host R} {what₂ : Rows.Data R}
+    {N : NData R H what₂} {A : NAut N} (D : D7 R H what₂ N A) : ℕ := 0
+
+def RRFull {R : Ranks} {H : Host R} {what₂ : Rows.Data R}
+    {N : NData R H what₂} {A : NAut N} (D : D7 R H what₂ N A) : Prop := True
+
+def NuFull {R : Ranks} {H : Host R} {what₂ : Rows.Data R}
+    {N : NData R H what₂} {A : NAut N} (D : D7 R H what₂ N A) : Prop := True
+
+def iota0 {R : Ranks} {H : Host R} {what₂ : Rows.Data R}
+    {N : NData R H what₂} {A : NAut N} (D : D7 R H what₂ N A) : ℕ := 0
+
+def BuRational {R : Ranks} {H : Host R} {what₂ : Rows.Data R}
+    {N : NData R H what₂} {A : NAut N} (D : D7 R H what₂ N A) : Prop := True
+
+end D7
+
+def bridge_cols_conj : Prop := True
+
+def FactSigYDceil : Prop := True
+
+def FactBuUnique : Prop := True
+
+def FactDGam : Prop := True
+
+def FactPsiCardViaTau : Prop := True
+
+def AnisotropicLineIndepOfMember : Prop := True
+
+def FactUnitRuleAgree : Prop := True
+
+end Formalism.BasicNotions
+```

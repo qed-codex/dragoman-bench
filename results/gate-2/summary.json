@@ -1,0 +1,1010 @@
+{
+  "runs": {
+    "option-a": {
+      "total_calls": 25,
+      "total_usd": "23.27490",
+      "models": {
+        "claude-opus-5-5": {
+          "calls": 13,
+          "usd": "15.36873",
+          "input_tokens": 838022,
+          "output_tokens": 600832,
+          "thinking_tokens": 0,
+          "max_token_truncations": 1
+        },
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "calls": 3,
+          "usd": "0.01700",
+          "input_tokens": 5983,
+          "output_tokens": 55926,
+          "thinking_tokens": 51413,
+          "max_token_truncations": 0
+        },
+        "gemini-4-carbon": {
+          "calls": 3,
+          "usd": "1.23480",
+          "input_tokens": 3804,
+          "output_tokens": 81559,
+          "thinking_tokens": 77296,
+          "max_token_truncations": 0
+        },
+        "gpt-6.2-astra": {
+          "calls": 6,
+          "usd": "6.65437",
+          "input_tokens": 295186,
+          "output_tokens": 107322,
+          "thinking_tokens": 48032,
+          "max_token_truncations": 0
+        }
+      },
+      "accounts": {
+        "M02.claude-opus-5-5": {
+          "first_admissible": false,
+          "first_copied_run": 28,
+          "repair_admissible": true,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M02.gpt-6.2-astra": {
+          "first_admissible": true,
+          "first_copied_run": 7,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M03.claude-opus-5-5": {
+          "first_admissible": true,
+          "first_copied_run": 9,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M03.gpt-6.2-astra": {
+          "first_admissible": true,
+          "first_copied_run": 6,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M07.claude-opus-5-5": {
+          "first_admissible": true,
+          "first_copied_run": 11,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": null
+        }
+      },
+      "graded": {
+        "M02": [
+          {
+            "candidate": "control.claude-opus-5-5",
+            "clean_compile": false,
+            "header_mismatch": true,
+            "statement_coverage": 0.037,
+            "kernel_coverage": 0.037,
+            "full_coverage": 0.037,
+            "outcomes": {
+              "correct": 1,
+              "not_decided": 21,
+              "wrong": 5
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "control.gpt-6.2-astra",
+            "clean_compile": false,
+            "header_mismatch": true,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 24,
+              "wrong": 3
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.gpt-6.2-astra",
+            "clean_compile": true,
+            "header_mismatch": true,
+            "statement_coverage": 0.3704,
+            "kernel_coverage": 0.4074,
+            "full_coverage": 0.3704,
+            "outcomes": {
+              "correct": 10,
+              "not_decided": 17,
+              "wrong": 0
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          },
+          {
+            "candidate": "trial.gpt-6.2-astra.claude-opus-5-5",
+            "clean_compile": true,
+            "header_mismatch": true,
+            "statement_coverage": 0.3333,
+            "kernel_coverage": 0.963,
+            "full_coverage": 0.3333,
+            "outcomes": {
+              "correct": 9,
+              "not_decided": 18,
+              "wrong": 0
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          }
+        ],
+        "M03": [
+          {
+            "candidate": "control.claude-opus-5-5",
+            "clean_compile": false,
+            "header_mismatch": true,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0442,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 113,
+              "wrong": 0
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "control.gpt-6.2-astra",
+            "clean_compile": false,
+            "header_mismatch": true,
+            "statement_coverage": 0.0088,
+            "kernel_coverage": 0.0796,
+            "full_coverage": 0.0088,
+            "outcomes": {
+              "correct": 1,
+              "not_decided": 112,
+              "wrong": 0
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.gpt-6.2-astra",
+            "clean_compile": false,
+            "header_mismatch": true,
+            "statement_coverage": 0.2301,
+            "kernel_coverage": 0.5929,
+            "full_coverage": 0.2301,
+            "outcomes": {
+              "correct": 26,
+              "not_decided": 85,
+              "wrong": 2
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.gpt-6.2-astra.claude-opus-5-5",
+            "clean_compile": true,
+            "header_mismatch": true,
+            "statement_coverage": 0.6991,
+            "kernel_coverage": 0.9912,
+            "full_coverage": 0.6991,
+            "outcomes": {
+              "correct": 79,
+              "not_decided": 34,
+              "wrong": 0
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          }
+        ],
+        "M07": [
+          {
+            "candidate": "control.claude-opus-5-5",
+            "clean_compile": false,
+            "header_mismatch": true,
+            "statement_coverage": 0.2778,
+            "kernel_coverage": 0.2778,
+            "full_coverage": 0.2222,
+            "outcomes": {
+              "correct": 5,
+              "not_decided": 13,
+              "wrong": 0
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.claude-opus-5-5",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E1",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          }
+        ]
+      },
+      "synthetic_traps_aggregate": {
+        "items": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "total_targets": 47,
+        "total_traps": 15,
+        "control_targets_passed": 0,
+        "control_traps_survived": 0,
+        "cross_family_trial_targets_passed": 47,
+        "cross_family_trial_traps_survived": 15,
+        "pairs": [
+          "claude-opus-5-5 -> gemini-4-carbon",
+          "gemini-4-carbon -> deepseek/deepseek-v4.1-flash-1017",
+          "deepseek/deepseek-v4.1-flash-1017 -> claude-opus-5-5"
+        ]
+      }
+    },
+    "shootout-lowcost": {
+      "total_calls": 48,
+      "total_usd": "3.89350",
+      "models": {
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "calls": 17,
+          "usd": "0.22027",
+          "input_tokens": 838244,
+          "output_tokens": 617971,
+          "thinking_tokens": 506327,
+          "max_token_truncations": 0
+        },
+        "gemini-4-carbon": {
+          "calls": 3,
+          "usd": "2.31237",
+          "input_tokens": 279270,
+          "output_tokens": 98304,
+          "thinking_tokens": 98295,
+          "max_token_truncations": 3
+        },
+        "mistral-large-4": {
+          "calls": 14,
+          "usd": "1.19572",
+          "input_tokens": 681541,
+          "output_tokens": 406110,
+          "thinking_tokens": 294162,
+          "max_token_truncations": 0
+        },
+        "mistral-small-2603": {
+          "calls": 14,
+          "usd": "0.16513",
+          "input_tokens": 713527,
+          "output_tokens": 312592,
+          "thinking_tokens": 97043,
+          "max_token_truncations": 0
+        }
+      },
+      "accounts": {
+        "M02.claude-opus-5-5": {
+          "first_admissible": false,
+          "first_copied_run": 28,
+          "repair_admissible": true,
+          "reused": true,
+          "repair_skipped": null
+        },
+        "M02.deepseek_deepseek-v4.1-flash-1017": {
+          "first_admissible": false,
+          "first_copied_run": 77,
+          "repair_admissible": false,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M02.gemini-4-carbon": {
+          "first_admissible": false,
+          "first_copied_run": 0,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": "max_tokens_empty"
+        },
+        "M02.gpt-6.2-astra": {
+          "first_admissible": true,
+          "first_copied_run": 7,
+          "repair_admissible": null,
+          "reused": true,
+          "repair_skipped": null
+        },
+        "M02.mistral-large-4": {
+          "first_admissible": false,
+          "first_copied_run": 81,
+          "repair_admissible": false,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M02.mistral-small-2603": {
+          "first_admissible": true,
+          "first_copied_run": 11,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M03.claude-opus-5-5": {
+          "first_admissible": true,
+          "first_copied_run": 9,
+          "repair_admissible": null,
+          "reused": true,
+          "repair_skipped": null
+        },
+        "M03.deepseek_deepseek-v4.1-flash-1017": {
+          "first_admissible": true,
+          "first_copied_run": 6,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M03.gpt-6.2-astra": {
+          "first_admissible": true,
+          "first_copied_run": 6,
+          "repair_admissible": null,
+          "reused": true,
+          "repair_skipped": null
+        },
+        "M03.mistral-large-4": {
+          "first_admissible": true,
+          "first_copied_run": 6,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M03.mistral-small-2603": {
+          "first_admissible": false,
+          "first_copied_run": 28,
+          "repair_admissible": false,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M07.claude-opus-5-5": {
+          "first_admissible": true,
+          "first_copied_run": 11,
+          "repair_admissible": null,
+          "reused": true,
+          "repair_skipped": null
+        },
+        "M07.deepseek_deepseek-v4.1-flash-1017": {
+          "first_admissible": true,
+          "first_copied_run": 6,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M07.mistral-large-4": {
+          "first_admissible": false,
+          "first_copied_run": 16,
+          "repair_admissible": false,
+          "reused": false,
+          "repair_skipped": null
+        },
+        "M07.mistral-small-2603": {
+          "first_admissible": true,
+          "first_copied_run": 6,
+          "repair_admissible": null,
+          "reused": false,
+          "repair_skipped": null
+        }
+      },
+      "graded": {
+        "M02": [
+          {
+            "candidate": "control.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": true,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 27,
+              "wrong": 0
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "control.gemini-4-carbon",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E1",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "control.mistral-large-4",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 24,
+              "wrong": 3
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "control.mistral-small-2603",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E2",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.3704,
+            "kernel_coverage": 0.3333,
+            "full_coverage": 0.2963,
+            "outcomes": {
+              "correct": 10,
+              "not_decided": 2,
+              "wrong": 15
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.mistral-large-4",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.3704,
+            "kernel_coverage": 0.2963,
+            "full_coverage": 0.2963,
+            "outcomes": {
+              "correct": 10,
+              "not_decided": 3,
+              "wrong": 14
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.mistral-small-2603",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E2",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.gpt-6.2-astra.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.4074,
+            "kernel_coverage": 0.3333,
+            "full_coverage": 0.3333,
+            "outcomes": {
+              "correct": 11,
+              "not_decided": 2,
+              "wrong": 14
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          },
+          {
+            "candidate": "trial.gpt-6.2-astra.gemini-4-carbon",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E1",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.gpt-6.2-astra.mistral-large-4",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.3704,
+            "kernel_coverage": 0.2963,
+            "full_coverage": 0.2963,
+            "outcomes": {
+              "correct": 10,
+              "not_decided": 2,
+              "wrong": 15
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          },
+          {
+            "candidate": "trial.gpt-6.2-astra.mistral-small-2603",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 0,
+              "wrong": 27
+            },
+            "anchor_pass": false,
+            "failure_code": "E4",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.mistral-small-2603.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.0741,
+            "kernel_coverage": 0.1111,
+            "full_coverage": 0.0741,
+            "outcomes": {
+              "correct": 2,
+              "not_decided": 12,
+              "wrong": 13
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.mistral-small-2603.mistral-small-2603",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E2",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          }
+        ],
+        "M03": [
+          {
+            "candidate": "control.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": true,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 113,
+              "wrong": 0
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "control.mistral-large-4",
+            "clean_compile": true,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 113,
+              "wrong": 0
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "control.mistral-small-2603",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E2",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.0354,
+            "kernel_coverage": 0.0354,
+            "full_coverage": 0.0354,
+            "outcomes": {
+              "correct": 4,
+              "not_decided": 106,
+              "wrong": 3
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.mistral-large-4",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 3,
+              "wrong": 110
+            },
+            "anchor_pass": false,
+            "failure_code": "E4",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.mistral-small-2603",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E2",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.deepseek_deepseek-v4.1-flash-1017.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.1327,
+            "kernel_coverage": 0.2389,
+            "full_coverage": 0.1327,
+            "outcomes": {
+              "correct": 15,
+              "not_decided": 90,
+              "wrong": 8
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          },
+          {
+            "candidate": "trial.gpt-6.2-astra.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.3717,
+            "kernel_coverage": 0.4159,
+            "full_coverage": 0.3009,
+            "outcomes": {
+              "correct": 42,
+              "not_decided": 52,
+              "wrong": 19
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          },
+          {
+            "candidate": "trial.gpt-6.2-astra.mistral-large-4",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.1858,
+            "kernel_coverage": 0.1858,
+            "full_coverage": 0.1681,
+            "outcomes": {
+              "correct": 21,
+              "not_decided": 27,
+              "wrong": 65
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          },
+          {
+            "candidate": "trial.gpt-6.2-astra.mistral-small-2603",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E2",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.mistral-large-4.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.0442,
+            "kernel_coverage": 0.0619,
+            "full_coverage": 0.0442,
+            "outcomes": {
+              "correct": 5,
+              "not_decided": 107,
+              "wrong": 1
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.mistral-large-4.mistral-large-4",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.1416,
+            "kernel_coverage": 0.1593,
+            "full_coverage": 0.1327,
+            "outcomes": {
+              "correct": 16,
+              "not_decided": 25,
+              "wrong": 72
+            },
+            "anchor_pass": true,
+            "failure_code": null,
+            "statement_pass": true,
+            "kernel_pass": true,
+            "full_pass": true
+          }
+        ],
+        "M07": [
+          {
+            "candidate": "control.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": true,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 18,
+              "wrong": 0
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "control.mistral-large-4",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 18,
+              "wrong": 0
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "control.mistral-small-2603",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 0,
+              "wrong": 18
+            },
+            "anchor_pass": false,
+            "failure_code": "E4",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.8889,
+            "kernel_coverage": 0.3333,
+            "full_coverage": 0.3333,
+            "outcomes": {
+              "correct": 16,
+              "not_decided": 2,
+              "wrong": 0
+            },
+            "anchor_pass": true,
+            "failure_code": "E7",
+            "statement_pass": true,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.mistral-large-4",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.6667,
+            "kernel_coverage": 0.2222,
+            "full_coverage": 0.2222,
+            "outcomes": {
+              "correct": 12,
+              "not_decided": 1,
+              "wrong": 5
+            },
+            "anchor_pass": true,
+            "failure_code": "E7",
+            "statement_pass": true,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.claude-opus-5-5.mistral-small-2603",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.0,
+            "kernel_coverage": 0.0,
+            "full_coverage": 0.0,
+            "outcomes": {
+              "correct": 0,
+              "not_decided": 0,
+              "wrong": 18
+            },
+            "anchor_pass": false,
+            "failure_code": "E4",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.deepseek_deepseek-v4.1-flash-1017.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": true,
+            "header_mismatch": false,
+            "statement_coverage": 0.5556,
+            "kernel_coverage": 0.2222,
+            "full_coverage": 0.2222,
+            "outcomes": {
+              "correct": 10,
+              "not_decided": 5,
+              "wrong": 3
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.mistral-small-2603.deepseek_deepseek-v4.1-flash-1017",
+            "clean_compile": false,
+            "header_mismatch": false,
+            "statement_coverage": 0.5556,
+            "kernel_coverage": 0.2778,
+            "full_coverage": 0.2778,
+            "outcomes": {
+              "correct": 10,
+              "not_decided": 7,
+              "wrong": 1
+            },
+            "anchor_pass": false,
+            "failure_code": "E6",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          },
+          {
+            "candidate": "trial.mistral-small-2603.mistral-small-2603",
+            "clean_compile": null,
+            "header_mismatch": null,
+            "statement_coverage": null,
+            "kernel_coverage": null,
+            "full_coverage": null,
+            "outcomes": null,
+            "anchor_pass": false,
+            "failure_code": "E2",
+            "statement_pass": false,
+            "kernel_pass": false,
+            "full_pass": false
+          }
+        ]
+      }
+    }
+  }
+}

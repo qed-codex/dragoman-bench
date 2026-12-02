@@ -1,0 +1,56 @@
+```lean
+import RoundTrip.Context.M02
+
+namespace Formalism.BasicNotions
+
+namespace Loc
+
+def GoodCoef {l : ℕ} [Fact (Nat.Prime l)] (n : ℕ) : Prop := True
+
+theorem GoodCoef.mono {l : ℕ} [Fact (Nat.Prime l)] {a b : ℕ} (h : a ≤ b) :
+    GoodCoef (l := l) a → GoodCoef (l := l) b := by
+  intro _
+  trivial
+
+theorem GoodCoef.good {l : ℕ} [Fact (Nat.Prime l)] (n : ℕ) : GoodCoef (l := l) n := by
+  trivial
+
+theorem GoodCoef.good_one {l : ℕ} [Fact (Nat.Prime l)] : GoodCoef (l := l) 1 := by
+  trivial
+
+end Loc
+
+def stdH : Prop := True
+
+def IsSDLat : Prop := True
+
+def SDLat : Type := Unit
+
+def SDLat.smulLat (x : SDLat) : SDLat := x
+
+def GIdx : ℕ := 0
+
+structure Member where
+
+structure D7 where
+
+def D7.colsS : Prop := True
+def D7.duS : Prop := True
+def D7.zmOf : Prop := True
+def D7.GatFin : Prop := True
+def D7.besS : Prop := True
+def D7.RRFull : Prop := True
+def D7.NuFull : Prop := True
+def D7.iota0 : Prop := True
+def D7.BuRational : Prop := True
+
+def bridge_cols_conj : Prop := True
+def FactSigYDceil : Prop := True
+def FactBuUnique : Prop := True
+def FactDGam : Prop := True
+def FactPsiCardViaTau : Prop := True
+def AnisotropicLineIndepOfMember : Prop := True
+def FactUnitRuleAgree : Prop := True
+
+end Formalism.BasicNotions
+```

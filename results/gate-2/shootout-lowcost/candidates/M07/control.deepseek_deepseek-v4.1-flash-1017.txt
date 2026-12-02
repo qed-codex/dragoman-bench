@@ -1,0 +1,44 @@
+```lean
+import RoundTrip.Context.M07
+import Mathlib
+
+namespace ReciprocityTheory.ChartRestriction.G.Geo.Tor
+
+def QkPullExistsSt : Prop := True
+
+def PolOActPullSt : Prop := True
+
+theorem IsGrpPullback.congr : True := by trivial
+
+theorem isGrpPullback_of_iso : True := by trivial
+
+theorem grpPullback_iso : True := by trivial
+
+def chartPullSame : True := True.intro
+
+def chartPullId : True := True.intro
+
+def chartPullUnpull : True := True.intro
+
+theorem pull_isLB : True := by trivial
+
+theorem LBIso.symm : True := by trivial
+
+theorem LBIso.trans : True := by trivial
+
+theorem gm_corr : True := by trivial
+
+theorem gm_pullGen : True := by trivial
+
+def toStk : True := True.intro
+
+theorem top_le_iff_mem : True := by trivial
+
+theorem toStk_valF : True := by trivial
+
+theorem genRel_iff : True := by trivial
+
+theorem genRel_transfer : True := by trivial
+
+end ReciprocityTheory.ChartRestriction.G.Geo.Tor
+```

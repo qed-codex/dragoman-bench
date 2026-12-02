@@ -1,0 +1,16 @@
+{
+  "archive": {
+    "commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "repository": "https://github.com/leanprover-community/riemann-hypothesis"
+  },
+  "dragoman": {
+    "commit": "29afe634d0d922181d0d1c0e816ae93e239cd11e",
+    "repository": "https://github.com/qed-codex/dragoman"
+  },
+  "lean": "v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "rosetta": {
+    "commit": "c336b98c7459dea5d7e3199f7d5433e2414e2ac8",
+    "repository": "https://github.com/dial481/riemann-hypothesis-rosetta"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "checks": {
+    "anchor_is_a_target": true,
+    "no_problems": true,
+    "private_declarations": true,
+    "public_declarations": true
+  },
+  "expected": {
+    "private_declarations": 0,
+    "public_declarations": 9
+  },
+  "generated": [],
+  "item": "M06",
+  "module": "Formalism.RealPlaceAnalysis.StatementE",
+  "private": [],
+  "problems": [],
+  "targets": [
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 49,
+      "end_line": 10,
+      "keyword_line": 9,
+      "kind": "def",
+      "label": "D1",
+      "level_params": [
+        "u_1"
+      ],
+      "line": 9,
+      "name": "Formalism.REAL.Tm",
+      "user_name": "Formalism.REAL.Tm"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 104,
+      "end_line": 15,
+      "keyword_line": 12,
+      "kind": "def",
+      "label": "D2",
+      "level_params": [
+        "u_1"
+      ],
+      "line": 12,
+      "name": "Formalism.REAL.qminor",
+      "user_name": "Formalism.REAL.qminor"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 18,
+      "end_line": 18,
+      "keyword_line": 17,
+      "kind": "def",
+      "label": "D3",
+      "level_params": [
+        "u_1"
+      ],
+      "line": 17,
+      "name": "Formalism.REAL.qdet",
+      "user_name": "Formalism.REAL.qdet"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 57,
+      "end_line": 24,
+      "keyword_line": 20,
+      "kind": "def",
+      "label": "D4",
+      "level_params": [],
+      "line": 20,
+      "name": "Formalism.REAL.RTT",
+      "user_name": "Formalism.REAL.RTT"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 73,
+      "end_line": 29,
+      "keyword_line": 26,
+      "kind": "def",
+      "label": "D5",
+      "level_params": [],
+      "line": 26,
+      "name": "Formalism.REAL.QSkewRow",
+      "user_name": "Formalism.REAL.QSkewRow"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 75,
+      "end_line": 34,
+      "keyword_line": 31,
+      "kind": "def",
+      "label": "D6",
+      "level_params": [],
+      "line": 31,
+      "name": "Formalism.REAL.QSkewCol",
+      "user_name": "Formalism.REAL.QSkewCol"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 64,
+      "end_line": 38,
+      "keyword_line": 36,
+      "kind": "def",
+      "label": "D7",
+      "level_params": [],
+      "line": 36,
+      "name": "Formalism.REAL.QDetCentral",
+      "user_name": "Formalism.REAL.QDetCentral"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 64,
+      "end_line": 43,
+      "keyword_line": 40,
+      "kind": "def",
+      "label": "D8",
+      "level_params": [],
+      "line": 40,
+      "name": "Formalism.REAL.QDetHW",
+      "user_name": "Formalism.REAL.QDetHW"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 37,
+      "end_line": 50,
+      "keyword_line": 45,
+      "kind": "def",
+      "label": "D9",
+      "level_params": [],
+      "line": 45,
+      "name": "Formalism.REAL.QComatrix",
+      "user_name": "Formalism.REAL.QComatrix"
+    }
+  ]
+}

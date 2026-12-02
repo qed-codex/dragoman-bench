@@ -1,0 +1,39 @@
+{
+  "batch": "M07-1795813227629",
+  "candidates": 2,
+  "check_runs": [
+    {
+      "candidates": 2,
+      "exit": 0,
+      "limit": null,
+      "peak_rss_kib": 3144672,
+      "seconds": 447.1,
+      "tag": "batch"
+    }
+  ],
+  "comparator": {
+    "comparator_sha256": "9e68b3cd8dff79283a475f5220d81b718f25fd32872b8e4be7e4103e38cd950f",
+    "lean4export_sha256": "805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5"
+  },
+  "defeq_heartbeats": 200000,
+  "elaborated": 2,
+  "equiv": {
+    "attempts": 10,
+    "memory_mib": 3072,
+    "seconds_per_proof": 180,
+    "strategies": 9
+  },
+  "grader_version": "239bda5c24a6688e",
+  "heartbeats": 4000000,
+  "item": "M07",
+  "limits": {
+    "check_seconds_per_candidate": 1200,
+    "cpu_factor": 4.0,
+    "disk_mib": 4096,
+    "elaboration_seconds": 1800,
+    "files": 100000,
+    "memory_mib": 6144,
+    "tasks": 256
+  },
+  "tstack_kib": 400000
+}

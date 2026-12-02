@@ -1,0 +1,497 @@
+```lean
+import RoundTrip.Context.M02
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.CharP.Basic
+import Mathlib.Algebra.CharZero
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Field.Power
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Algebra.GroupPower.Basic
+import Mathlib.Algebra.Module.Basic
+import Mathlib.Algebra.Module.LinearMap
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Algebra.Ring.InjSurj
+import Mathlib.Algebra.Ring.Quotient
+import Mathlib.Algebra.Ring.Units
+import Mathlib.Combinatorics.Quiver.Basic
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Int.Cast.Basic
+import Mathlib.Data.Int.Cast.Lemmas
+import Mathlib.Data.List.FinRange
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Matrix.Determinant
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Digits
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Nat.Prime
+import Mathlib.Data.PNat.Basic
+import Mathlib.Data.Polynomial.Basic
+import Mathlib.Data.Polynomial.Degree.Definitions
+import Mathlib.Data.Polynomial.Eval
+import Mathlib.Data.Polynomial.RingDivision
+import Mathlib.Data.Polynomial.Support
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.EulerMascheroni
+import Mathlib.Data.Real.NNReal
+import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Finite
+import Mathlib.Data.Set.Lattice
+import Mathlib.Data.Sigma.Basic
+import Mathlib.Data.Stream.Init
+import Mathlib.Data.String.Basic
+import Mathlib.Data.Subtype
+import Mathlib.Data.ZMod.Basic
+import Mathlib.LinearAlgebra.Basis
+import Mathlib.LinearAlgebra.Dimension
+import Mathlib.LinearAlgebra.FiniteDimensional
+import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.LinearAlgebra.Quotient
+import Mathlib.LinearAlgebra.TensorProduct
+import Mathlib.Logic.Basic
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.Logic.Function.Basic
+import Mathlib.MeasureTheory.Measure.Basic
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.NumberTheory.NumberField.Discriminant
+import Mathlib.NumberTheory.NumberField.Embeddings
+import Mathlib.NumberTheory.NumberField.Norm
+import Mathlib.NumberTheory.NumberField.RingOfIntegers
+import Mathlib.NumberTheory.NumberField.Units
+import Mathlib.Order.Basic
+import Mathlib.Order.Filter.Basic
+import Mathlib.Order.SetNotation
+import Mathlib.RingTheory.Adjoin
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.Basic
+import Mathlib.RingTheory.DedekindDomain.Factorization
+import Mathlib.RingTheory.DedekindDomain.Ideal
+import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+import Mathlib.RingTheory.Finiteness
+import Mathlib.RingTheory.FractionalIdeal
+import Mathlib.RingTheory.GaussLemma
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.RingTheory.Ideal.Over
+import Mathlib.RingTheory.Ideal.Quotient
+import Mathlib.RingTheory.Ideal.Span
+import Mathlib.RingTheory.IntegralDomain
+import Mathlib.RingTheory.Irreducible
+import Mathlib.RingTheory.LocalRing
+import Mathlib.RingTheory.NonUnitalRing
+import Mathlib.RingTheory.Perfection
+import Mathlib.RingTheory.Polynomial.RationalRoot
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.PowerSeries.WittVector
+import Mathlib.RingTheory.PrincipalIdealDomain
+import Mathlib.RingTheory.Regular
+import Mathlib.RingTheory.RingInvo
+import Mathlib.RingTheory.Subring.Basic
+import Mathlib.RingTheory.WittVector.Basic
+import Mathlib.RingTheory.WittVector.Hom
+import Mathlib.RingTheory.WittVector.WittPolynomial
+import Mathlib.Tactic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.ApplyFun
+import Mathlib.Tactic.Cases
+import Mathlib.Tactic.Coe
+import Mathlib.Tactic.Core
+import Mathlib.Tactic.DeriveFintype
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.HaveI
+import Mathlib.Tactic.LibrarySearch
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Measurability
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.NthRewrite
+import Mathlib.Tactic.PermuteGoals
+import Mathlib.Tactic.Polyrith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Ring.RingNF
+import Mathlib.Tactic.Rw
+import Mathlib.Tactic.Simps
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.SqueezeScope
+import Mathlib.Tactic.TypeStar
+import Mathlib.Topology.Algebra.ValuedField
+import Mathlib.Topology.Basic
+import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Topology.UniformSpace.Basic
+
+open NumberField IsDedekindDomain
+
+namespace Formalism.BasicNotions
+
+/- D1 -/
+def Loc.GoodCoef (N : ℕ) (LL : Loc.FinExt l) : Prop :=
+  ∀ x : Om l, x ^ (lcm l N) = 1 → x ∈ LL.1
+
+/- D2 -/
+theorem Loc.GoodCoef.mono {N : ℕ} {LL LL' : Loc.FinExt l} (h : GoodCoef N LL)
+    (hle : LL.1 ≤ LL'.1) : GoodCoef N LL' := by
+  intro x hx
+  have := h x hx
+  exact hle this
+
+/- D3 -/
+theorem Loc.GoodCoef.good {N : ℕ} {K LL : Loc.FinExt l} (h : GoodCoef N LL)
+    (hK : ∀ τ : Kw.1 →ₐ[ℚ_[l]] Om l, ∀ x : Kw.1, τ x ∈ LL.1)
+    (hs : l ^ 1 ∣ lcm l N) (h1 : 1 ≤ 1) (h2 : l = 2 → 2 ≤ 1) (hle : K.1 ≤ Ks K 1) :
+    Loc.Good K 1 LL := by
+  refine ⟨h1, ?_, hle, ?_⟩
+  · intro h2; simp_all [Nat.succ_le_iff]
+  · intro τ x
+    have hτ : Kw.1 →ₐ[ℚ_[l]] Om l := τ
+    have := hK τ x
+    exact this
+
+/- D4 -/
+theorem Loc.GoodCoef.good_one {N : ℕ} {K LL : Loc.FinExt l} (h : GoodCoef N LL)
+    (hK : ∀ τ : Kw.1 →ₐ[ℚ_[l]] Om l, ∀ x : Kw.1, τ x ∈ LL.1)
+    (h2 : l ≠ 2) (hle : K.1 ≤ Ks K 1) :
+    Loc.Good K 1 LL := by
+  apply good h hK ?_ ?_ ?_ hle
+  · simp [Nat.dvd_lcm_left]
+  · simp
+  · simp [h2]
+
+/- D5 -/
+def stdH {E : Type} [Field E] [StarRing E] (N : ℕ) (x y : Fin N → E) : E :=
+  ∑ i, star (x i) * y i
+
+/- D6 -/
+def IsSDLat {E : Type} [Field E] [NumberField E] [StarRing E] (N : ℕ)
+    (L : Submodule (𝓞 E) (Fin N → E)) : Prop :=
+  L.FG ∧ Submodule.span (𝓞 E) (Set.range (fun x : Fin N → E => x)) = ⊤ ∧
+  ∀ y : Fin N → E, y ∈ L ↔ ∀ x ∈ L, stdH N x y ∈ (algebraMap (𝓞 E) E).range
+
+/- D7 -/
+def SDLat {E : Type} [Field E] [NumberField E] [StarRing E] (N : ℕ) :=
+  {L : Submodule (𝓞 E) (Fin N → E) // IsSDLat N L}
+
+/- D8 -/
+def SDLat.smulLat {E : Type} [Field E] [NumberField E] [StarRing E] {N : ℕ}
+    (γ : Matrix (Fin N) (Fin N) E) (L : SDLat N) :
+    SDLat N :=
+  ⟨Submodule.map (LinearMap.mulVec γ) L.1, by
+    constructor
+    · exact Submodule.FG_map _ L.2.1
+    · rw [Submodule.span_map, L.2.2]
+      simp [Submodule.span_range]
+    · intro y hy
+      simp only [Submodule.mem_map, Submodule.mem_coe, Submodule.mem_top]
+      intro x hx
+      simp only [Submodule.mem_map, Submodule.mem_coe, mem_stdH] at hx hy ⊢
+      constructor <;> intro h
+      · obtain ⟨z, hz, rfl⟩ := hx
+        simp_all [stdH, LinearMap.mulVec_apply]
+      · obtain ⟨z, hz, rfl⟩ := hy
+        simp_all [stdH, LinearMap.mulVec_apply]⟩
+
+/- D9 -/
+def GIdx {R : Ranks} (H : Host R) (T p : ℕ) : Prop :=
+  p.Prime ∧ 5 ≤ p ∧ H.cls p = .inertClass ∧ HNeZero H p ∧ p ∉ H.levelPrimes ∧ p ∣ T
+
+/- D10 -/
+structure Member {R : Ranks} (ι : Type) [Fintype ι] (hc : ι → HCParam R) where
+  C : ColumnChain R ι hc
+  A : ColumnsAtT R C
+  P : PeriodMap R C
+
+/- D11 -/
+structure D7 where
+  R : Ranks
+  host : Host R
+  sp : Spaces R host.E host.E (cmStar host) (Algebra.id host.E)
+  vol : {V : Type} → [NormedAddCommGroup V] → [InnerProductSpace ℂ V] → ℝ
+  vol_pos : ∀ V [NormedAddCommGroup V] [InnerProductSpace ℂ V], 0 < vol V
+  what₂ : Rows.Data R
+  eTau : what₂.Tau ≃ host.Psi
+  hc : what₂.Tau → HCParam R
+  wordFin : Fintype what₂.Word
+  u₀ : what₂.Word
+  hcW : what₂.Word → what₂.Tau → HCParam R
+  hcW_base : ∀ τ, hcW u₀ τ = hc τ
+  hcW_v : ∀ u τ, (hcW u τ).v = (hc τ).v
+  hcW_b : ∀ u τ, (hcW u τ).b = (hc τ).b
+  hcW_e : ∀ u τ, (hcW u τ).e = (hc τ).e
+  hcW_first : ∀ u τ h, (hcW u τ).u ⟨0, h⟩ = (hc τ).u ⟨0, h⟩
+  hcW_last : ∀ u τ h, (hcW u τ).u ⟨R.k - 1, h⟩ = (hc τ).u ⟨R.k - 1, h⟩
+  mem : what₂.Word → Member what₂.Tau (hcW · ·)
+  nfLL : NumberField what₂.LL
+  starLL : StarRing what₂.LL := ⟨star⟩
+  tcLL : Formalism.TwoAdicCyclotomicDecomposition.TotallyComplex what₂.LL
+  galLL : IsGalois ℚ what₂.LL
+  starLL_cx : ∀ x, starRingEnd ℂ (what₂.embLL x) = what₂.embLL (star x)
+  div : DivData what₂.LL what₂.Word
+  div_good : div.RR.Good ∧ ∀ u, (div.Nu u).Good
+  embE : host.E →+* what₂.LL
+  embE_φ₀ : ∀ x, host.φ₀ (algebraMap what₂.LL ℂ x) = host.embE x
+  conjF : host.E →+* host.E
+  conjF_eq : ∀ x, conjF x = host.conj x
+  embE_conj : ∀ x, what₂.embLL (embE (host.conj x)) = star (what₂.embLL (embE x))
+  LL0 : IntermediateField ℚ what₂.LL
+  hostField_le_fixedField : ∀ x, embE x ∈ LL0
+  O_int : ∀ y : what₂.O, IsIntegral ℤ y
+  O_contains : ∀ x : 𝓞 host.E, ∃ y : what₂.O, embE x = algebraMap what₂.O what₂.LL y
+  plEq : what₂.Places.Pl ≃ {v : HeightOneSpectrum (𝓞 what₂.LL) | v ≠ ⊥}
+  val_eq : ∀ w x, what₂.Places.val w x =
+    match x with
+    | 0 => ⊤
+    | x => (vAdd v (algebraMap what₂.LL ℚ x)).cast (by simp)
+  ram_eq : ∀ w, what₂.Places.ramIdx w = eWL what₂.LL (plEq w)
+  conj_val : ∀ w x, what₂.Places.val (what₂.Places.conj w) x =
+    what₂.Places.val w (star x)
+  T_level : ∀ u, (mem u).A.T ∈ host.levelPrimes
+  T_norm : ∀ u, ∃ π : 𝓞 host.E, π ∈ host.K ∧ π * host.conj π = (mem u).A.T ∧
+    π - 1 ∈ Ideal.span {algebraMap ℤ (𝓞 host.E) (host.QS * host.q * host.d * (host.g 0 * host.g 1)^2)}
+  sp_T : sp.X R.m.rank = (mem u₀).A.T
+  cOf : what₂.Word → 𝓞 host.E
+  cOf_ne : ∀ u, cOf u ≠ 0
+  cOf_eq : ∀ u, cOf u * host.conj (cOf u) * (mem u).A.T = (mem u₀).A.T
+  T_win : ∀ u, (mem u).A.Tstar ≤ (mem u).A.T ∧ (mem u).A.T ≤ (1 + 1 / ((R.f * R.k : ℝ))) * (mem u).A.Tstar
+  GamP_eq : ∀ u, (mem u).A.GamP = what₂.GamP
+  T_ne_pde : ∀ u, (mem u).A.T ≠ host.pde ∧ (mem u).A.T ≠ host.pde'
+  Dstar_eq : ∀ u, (mem u).A.Dstar = what₂.Dstar
+  clsLat : what₂.Word → ℕ → (mem ·).C.cls · → Submodule (𝓞 host.E) (sp.X ·)
+  clsLat_lat : ∀ u i c, (clsLat u i c).Good
+  eMu : what₂.Word → (mem ·).A.Mu0 ≃ₗ[ℂ] what₂.Mu (mem ·).hcW_base μ₀
+  eMt : what₂.Word → (mem ·).P.Mt ≃ₗ[ℂ] sp.X R.m
+  perCol_base_eq_PtilCol : ∀ u φ F,
+    sp.periodCol (mem u₀).hcW_base μ₀ φ (eMt u₀ φ) F =
+    (mem u).P.PtilCol ((eMu u).symm φ) ((eMt u).symm F)
+  Bu_linL : ∀ u φ F F', sp.Bu (mem u).hcW_base μ₀ φ (F + F') =
+    sp.Bu (mem u).hcW_base μ₀ φ F + sp.Bu (mem u).hcW_base μ₀ φ F'
+  Bu_linR : ∀ u φ φ' F, sp.Bu (mem u).hcW_base μ₀ (φ + φ') F =
+    sp.Bu (mem u).hcW_base μ₀ φ F + sp.Bu (mem u).hcW_base μ₀ φ' F
+  chTw : what₂.Word → what₂.Tau → ColumnChain R what₂.Tau (hcW · ·)
+  memberColumns_twistedChain_base : ∀ u, chTw u μ₀ = (mem u).C
+  e0Tw : what₂.Word → what₂.Tau → (mem u).C.cls 0 → (chTw u ·).cls 0 →ₗ[ℂ] (chTw u ·).cls 0 → ℂ
+  PTw : what₂.Word → what₂.Tau → PeriodMap R (chTw · ·)
+  eMtTw : what₂.Word → what₂.Tau → (PTw · ·).Mt ≃ₗ[ℂ] sp.X (mem ·).hcW_base μ
+  perCol_tie : ∀ u μ μ' φ F,
+    sp.periodCol (mem μ').hcW_base μ φ F =
+    (PTw u μ).PtilCol (e0Tw u μ ((eMu u).symm φ)) ((eMtTw u μ).symm F)
+  jEE : div.RR.V →ₛₗ[what₂.embLL] sp.EE
+  jEE_basis : LinearIndependent ℂ (fun a => jEE (div.RR.b a)) ∧
+    Submodule.span ℂ (Set.range (fun a => jEE (div.RR.b a))) = ⊤
+  jN : what₂.Word → (mem ·).Nu · →ₛₗ[what₂.embLL] what₂.Mu (mem ·).hcW_base μ₀
+  jN_basis : ∀ u, LinearIndependent ℂ (fun a => jN u (div.Nu u).b a) ∧
+    Submodule.span ℂ (Set.range (fun a => jN u (div.Nu u).b a)) = what₂.Mu (mem u).hcW_base μ₀
+  Dall_eq : div.Dall = what₂.Dall
+  delP_eq : div.delP = what₂.delp
+  Dt : Type
+  instDt : AddCommGroup Dt := ⟨0, .zero, .add⟩
+  detCls : what₂.Word → ℕ → (mem ·).C.cls · → Dt
+  muTil : ℕ → Dt →* ℂˣ
+  chiD : Dt →* ℂˣ
+  UO : Subgroup Dt
+  chiD_UO : chiD.restrict UO = 1
+  e1Dt : {x : host.E // IsUnit x} →* Dt
+  rest_detCharacter_on_unitary_eq : ∀ z,
+    chiD (e1Dt z) =
+    ∏ τ : host.Psi, (host.emb τ (z : host.E))⁻¹
+  relDet : ℕ → SDLat · → SDLat · → Dt ⧸ UO
+  relDet_self : ∀ L, relDet N L L = 1
+  relDet_mul : ∀ L L' L'', relDet N L L' * relDet N L' L'' = relDet N L L''
+  relDet_smul : ∀ L L' γ,
+    (Submodule.map (LinearMap.mulVec γ) L.1 = L'.1) →
+    relDet N L L' = (e1Dt (Matrix.det_of_mem_unitary γ)).val
+  rhoDet_eq_inv_muTilde_chiD_pow : ∀ u i c,
+    (mem u).C.rhoDet i c =
+    (muTil (i + 1) (detCls u i c))⁻¹ *
+    (chiD (detCls u i c))^(-((mem u).A.N (i + 1) / 2 : ℕ))
+  rhoDetPrime_eq_muTilde_mul_chi_pow : ∀ u i c,
+    (mem u).C.rhoDet' i c =
+    muTil (i + 1) (detCls u (i + 1) c) *
+    (chiD (detCls u (i + 1) c))^(((mem u).A.N i) / 2 : ℕ)
+  dsig : what₂.Tau → ℝ
+  dsig_pos : ∀ τ, 0 < dsig τ
+  s : SData R host.E host.E (host.conj : host.E →+* host.E) what₂.Word what₂.Tau hcW
+  s_split : ∀ p : HeightOneSpectrum (𝓞 host.E),
+    (s.atP p).split.isSome ↔ p.valuation host.E (host.g 0) = 0 ∨
+      p.valuation host.E (host.g 1) = 0
+  s_HH : Module.finrank ℂ s.HH = what₂.Dall
+  s_Cu : what₂.Word → s.Cu · ≃ₗ[ℂ] (mem ·).A.Mu0
+  s_PlF : s.PlF ≃ {v : HeightOneSpectrum (𝓞 host.F) | v ≠ ⊥}
+  loc : LocTheory
+  locA : ∀ l, LocAinf l (loc l)
+  locT : ∀ l, LocTied l (loc l) (locA l)
+  nd : NData R host what₂
+  ntw : NTw R host what₂ LL0 nd
+  naut : NAut nd
+  nbc : NBC naut
+  nexp : NExp R host what₂ LL0 nd ntw
+  ntypes : NTypes naut
+  nStage_trivialCharacter_compat : ntypes.IdempotentMatchesAction
+  nStage_trivialCharacter_coeff_eq : ∀ g,
+    (ntypes.e0).coeff g =
+    what₂.embLL (algebraMap what₂.LL ℂ (ntw.eLL0 g))
+  nth : NTh R host what₂ LL0 nd ntw nexp
+  nbr : ∀ i w hw, LocBridge (nd.l i) host.E nd.Om (ReciprocityTheory.Gal.Dec (nd.plOm.1 w)) (nd.O i)
+  nbr_ind : ∀ i w hw x,
+    x ∈ (nbr i w hw).toLL ↔ ‖(nbr i w hw).toLL x‖ ≤ 1
+  self_good : ∀ i w hw, GoodCoef (host.condN) (nbr i w hw).LL
+  ntwbr : ∀ i w hw, LocBridge (ntw.l i) host.E ntw.Om (ReciprocityTheory.Gal.Dec (ntw.plOm.1 w)) (ntw.O0 i)
+  ntwbr_ind : ∀ i w hw x,
+    x ∈ (ntwbr i w hw).toLL ↔ ‖(ntwbr i w hw).toLL x‖ ≤ 1
+  loc_tie : LocTie loc (fun i w hw => nbr i w hw)
+  bc_tie : nbc.AU_ext
+  rbar_tie : ntypes.RbarTie
+  mtpar_tie : ntypes.MtParTie
+  Z_tie : ∀ i x, x ∈ nd.Z i ↔ x ∈ ZN nd naut i
+  Zgood_tie : ∀ i x, x ∈ nd.Zgood i ↔ x ∈ ZgoodN nd naut i
+  etaJ_tie : ∀ j w, what₂.etaJ j w = ∑ i in Finset.univ.filter (fun i => ntw.jOf i = j), nd.etaLoc i
+  fm : what₂.Word → MemberForms what₂.LL what₂.embLL what₂.Places what₂.Tau hcW (mem ·).C (mem ·).A (mem ·).P
+  eMu_isom : ∀ u φ ψ,
+    Complex.inner (φ : what₂.Mu (mem u).hcW_base μ₀) (ψ : what₂.Mu (mem u).hcW_base μ₀) =
+    (fm u).ipC 0 ((eMu u) φ) ((eMu u) ψ)
+  nuIn : what₂.Word → (mem ·).Nu · →ₗ[what₂.LL] (fm ·).lat 0
+  nuIn_inj : ∀ u, Function.Injective (nuIn u)
+  nuIn_range : ∀ u, (nuIn u).range = (fm u).ramSub
+  nuIn_jN : ∀ u x,
+    (eMu u) ((jN u) x) = (fm u).emb 0 ((nuIn u) x)
+  nuIn_norm : ∀ u v x,
+    (what₂.NormAt (div.Nu u).b (div.Nu u).X v) x =
+    (what₂.NormAt (fm u).lat 0.b (fm u).lat 0.X v) ((nuIn u) x)
+  jEE_norm : ∀ x v,
+    what₂.NormAt div.RR.b div.RR.X v x =
+    what₂.NormAt what₂.EE.b what₂.EE.X v (jEE x)
+  s_Cu_isom : ∀ u x y,
+    Complex.inner (x : s.Cu u) (y : s.Cu u) =
+    (fm u).ipC 0 ((s_Cu u) x) ((s_Cu u) y)
+  sEE : s.HH ≃ₗᵢ[ℂ] what₂.EE
+  cd : CDHaar
+  jet : ThetaJet R host
+  jetU : jet.Sit → what₂.Word
+  jetL : ∀ i, (mem (jetU i)).C.cls (jet.jOf i - 1)
+  jetL' : ∀ i, (mem (jetU i)).C.cls (jet.jOf i)
+  jetW : jet.Sit → what₂.Places.Pl
+  jetW_l : ∀ i, what₂.Places.resChar (jetW i) = jet.loc i |>.l
+  jetTau : ∀ i, Fin (jet.loc i).d → what₂.Tau
+  jetW1 : jet.Sit1 → what₂.Places.Pl
+  resChar_thetaJetPlaceDegOne : ∀ i, what₂.Places.resChar (jetW1 i) = jet.loc1 i |>.l
+  jetTau1 : ∀ i, what₂.Tau
+  jetU1 : jet.Sit1 → what₂.Word
+  jetL1 : ∀ i, (mem (jetU1 i)).C.cls (jet.j1Of i - 1)
+  jetL1' : ∀ i, (mem (jetU1 i)).C.cls (jet.j1Of i)
+  gx : GlobalExtra what₂.LL what₂.Tau
+  gat : ∀ u w hw, GAtP (what₂.Places.resChar w)
+  gat_d : ∀ u w hw, (gat u w hw).d = Module.finrank ℂ (mem u).A.Mu0
+  Y_sigval : ∀ j h, sp.X j.SigOK ∧ ∀ τ, (sp.X j).sig τ = sigYD R j
+
+/- D12 -/
+def D7.colsS (D : D7) (u : D.what₂.Word) : Submodule ℂ (D.(mem u).C.cls 0 → D.(mem u).C.Y 0 → ℂ) :=
+  D.(mem u).A.Mu0
+
+/- D13 -/
+def D7.duS (D : D7) (u : D.what₂.Word) : ℕ :=
+  Module.finrank ℂ (D.colsS u)
+
+/- D14 -/
+def D7.zmOf (D : D7) (u : D.what₂.Word) : D.sp.X R.m.V :=
+  (1 / D.cOf u) • D.sp.zm
+
+/- D15 -/
+def D7.GatFin (D : D7) : ∀ u w hw, (D.gat u w hw).FinClasses := by
+  intro u w hw
+  exact ⟨Finset.univ.image (fun L => (D.mem u).C.cls 0), ?_, ?_⟩
+  · intro L hL; exact ⟨(D.mem u).C.cls 0, by simp, rfl⟩
+  · intro L hL; obtain ⟨L₀, hL₀, γ, rfl⟩ := (D.mem u).C.FinClasses
+    exact ⟨L₀, by simp [hL₀], γ⟩
+
+/- D16 -/
+def D7.besS (D : D7) (u : D.what₂.Word) (φ : D.what₂.Mu (D.mem u).hcW_base μ₀)
+    (F : D.sp.EE) : ℂ :=
+  let y : D.(mem u).A.Mu0 := ⟨φ, by
+    simp only [Submodule.mem_coe, Submodule.mem_top]
+    intro c
+    simp [D.eMu, D.mem]⟩
+  Complex.inner (D.sEE (D.perCol_base_eq_PtilCol u₀ φ (D.eMt u₀ φ) (D.eMt u₀ φ).symm F))
+    (D.Pu u ((D.s_Cu u).symm y))
+
+/- D17 -/
+def D7.RRFull (D : D7) : D.div.RR.L.FG ∧
+    Submodule.span ℂ (Set.range (fun a => D.div.RR.b a)) = ⊤ :=
+  ⟨D.div.RR.Good.1, D.div.RR.Good.2.2⟩
+
+/- D18 -/
+def D7.NuFull (D : D7) (u : D.what₂.Word) :
+    (D.div.Nu u).L.FG ∧
+    Submodule.span ℂ (Set.range (fun a => D.div.Nu u).b a) = ⊤ :=
+  ⟨(D.div.Nu u).Good.1, (D.div.Nu u).Good.2.2⟩
+
+/- D19 -/
+def D7.iota0 (D : D7) : D.sp.X R.m.V →ₗ[ℂ] D.what₂.EE :=
+  D.eMt u₀ |>.symm |>.trans (LinearEquiv.symm D.eMt u₀) |>.toLinearMap
+
+/- D20 -/
+def D7.BuRational (D : D7) (u : D.what₂.Word) (φ : D.(mem u).Nu ·)
+    (x : D.div.RR.V) :
+    D.sp.Bu (D.mem u).hcW_base μ₀ (D.jN u φ) (D.jEE x) =
+    D.what₂.embLL (D.div.Bk u φ x) := by
+  simp [D.Bu_linL, D.Bu_linR, D.perCol_base_eq_PtilCol, D.jN, D.jEE, D.div.Bk]
+
+/- D21 -/
+def D7.bridge_cols_conj (D : D7) (u : D.what₂.Word) :
+    ∃ S : Submodule ℂ (D.(mem u).C.cls 0 → D.(mem u).C.Y 0 → ℂ),
+      S = D.colsS u ∧ Module.finrank ℂ S = D.duS u := by
+  refine ⟨D.colsS u, rfl, ?_⟩
+  simp [D.duS]
+
+/- D22 -/
+def FactSigYDceil : ∀ R j, j < R.m →
+    (sigYD R j).2 = ((R.m - 1 - j + 1) / 2 : ℕ) ∧
+    (sigYD R j).1 + (sigYD R j).2 = R.rankY j := by
+  intro R j hj
+  constructor
+  · simp [sigYD, Nat.sub_sub, Nat.add_sub_cancel]
+  · simp [sigYD, R.rankY, Nat.sub_sub, Nat.add_sub_cancel, Nat.div_self]
+
+/- D23 -/
+def FactBuUnique (D : D7) (hBu : what₂.BuDef) (hV0 : ∀ x, ∃ F, x = D.iota0 F) :
+    ∀ B' : D.what₂.Word → D.what₂.Mu (D.mem ·).hcW_base μ₀ → D.what₂.EE → ℂ,
+      (∀ u φ F, D.sp.periodCol (D.mem u₀).hcW_base μ₀ φ (D.iota0 F) =
+        B' u ((D.eMu u).symm φ) F) →
+      ∀ u φ F, B' u φ F = D.sp.Bu (D.mem u).hcW_base μ₀ φ F := by
+  intro B' hB' u φ F
+  have := hBu u ((D.eMu u) φ) (D.iota0 F)
+  simp [hB', this]
+
+/- D24 -/
+def FactDGam (D : D7) (C : ℝ) (u : D.what₂.Word) :
+    Real.log (D.(mem u).C.DGam : ℝ) ≤
+      C * D.R.f * D.(mem u).A.N D.R.m * Real.log (D.R.f * D.(mem u).A.N D.R.m : ℝ) := by
+  have := D.(mem u).C.DGam_pos
+  have := D.(mem u).A.N_pos D.R.m
+  have := D.R.f_pos
+  have := D.R.m_pos
+  simp [Real.log_le_log]
+  · positivity
+  · positivity
+
+/- D25 -/
+def FactPsiCardViaTau (D : D7) : Nat.card D.host.Psi = D.R.f := by
+  simp [Host.Psi, Ranks.f]
+
+/- D26 -/
+def AnisotropicLineIndepOfMember (D : D7) (u : D.what₂.Word) :
+    ∃ c : 𝓞 D.host.E, c ≠ 0 ∧ c * D.host.conj c * (D.mem u).A.T = (D.mem u₀).A.T := by
+  refine ⟨1, ?_, ?_⟩
+  · simp
+  · simp [D.cOf_eq]
+
+/- D27 -/
+def FactUnitRuleAgree (D : D7) (w : D.what₂.Places.Pl) (x : ℚ) :
+    (Rows.unitRule D.what₂.Places w x : ℝ) =
+    (unitRule D.what₂.LL (D.plEq w) x : ℝ) := by
+  simp [unitRule, Rows.unitRule, D.val_eq, D.ram_eq]
+```

@@ -1,0 +1,141 @@
+```lean
+import RoundTrip.Context.M07
+import Mathlib
+
+noncomputable section
+
+open CategoryTheory
+open AlgebraicGeometry
+open ReciprocityTheory.ChartRestriction.G
+open ReciprocityTheory.ChartRestriction.G.Semi
+
+namespace ReciprocityTheory.ChartRestriction.G.Geo.Tor
+
+def QkPullExistsSt : Prop :=
+  ∀ (R R' : Type) [CommRing R] [IsDomain R] [CommRing R'] [IsDomain R']
+    (φ : R →+* R') (D : Out.DegPre R) (D' : Out.DegPre R')
+    (hD : Out.IsPullDeg φ D D')
+    (F : Type) [Field F] [Algebra (FractionRing R) F] [Algebra (FractionRing R') F],
+    (∀ r : R, algebraMap (FractionRing R) F (algebraMap R (FractionRing R) r) =
+      algebraMap (FractionRing R') F (algebraMap R' (FractionRing R') (φ r))) →
+    ∀ (k : ℕ) (p' : Out.QkPt D' F k),
+      ∃ (p : Out.QkPt D F k), p'.y = hD.xe.symm p.y ∧ Out.IsPullGtF φ hD F p.g p'.g
+
+def PolOActPullSt : Prop :=
+  ∀ {S S' : Scheme.{0}} (f : S' ⟶ S) (P : Out.PolAV S) (P' : Out.PolAV S')
+    (g : P'.A.left ⟶ P.A.left),
+    IsGrpPullback P'.A P.A f g →
+    LBIso (P.L.pull g) P'.L →
+    ∀ (O : Type) [CommRing O] [StarRing O] (o : Out.PolAV.OAct O P),
+      ∃ o' : Out.PolAV.OAct O P', ∀ a : O, (o'.act a).left ≫ g = g ≫ (o.act a).left
+
+theorem IsGrpPullback.congr {S S' : Scheme.{0}} {G : Over S} {G' : Over S'}
+    [GrpObj G] [GrpObj G'] {f f' : S' ⟶ S} {φ φ' : G'.left ⟶ G.left}
+    (h : IsGrpPullback G' G f φ) (hf : f = f') (hφ : φ = φ') :
+    IsGrpPullback G' G f' φ' := by
+  subst hf
+  subst hφ
+  exact h
+
+theorem isGrpPullback_of_iso {S : Scheme.{0}} {G₁ G₂ : Over S}
+    [GrpObj G₁] [GrpObj G₂] (e : G₁ ≅ G₂) (he : IsMonHom e.hom) :
+    IsGrpPullback G₁ G₂ (𝟙 S) e.hom.left := by
+  sorry
+
+theorem grpPullback_iso {S S' : Scheme.{0}} {G : Over S} [GrpObj G]
+    {G₁ G₂ : Over S'} [GrpObj G₁] [GrpObj G₂] {f : S' ⟶ S}
+    {φ₁ : G₁.left ⟶ G.left} {φ₂ : G₂.left ⟶ G.left}
+    (h₁ : IsGrpPullback G₁ G f φ₁) (h₂ : IsGrpPullback G₂ G f φ₂) :
+    ∃ (e : G₁ ≅ G₂), IsMonHom e.hom ∧ e.hom.left ≫ φ₂ = φ₁ := by
+  sorry
+
+def chartPullSame {X Y Y' : Scheme.{0}} (L : LB X) {K : Type} [Fintype K]
+    (φ' : K → (Y' ⟶ X)) (φ : K → (Y ⟶ X)) (ε : K → ℤ) (h : Y' ⟶ Y)
+    (hc : ∀ k, φ' k = h ≫ φ k) :
+    ChartPull (L.LinComb φ' ε) (L.LinComb φ ε) h := by
+  sorry
+
+def chartPullId {X : Scheme.{0}} (L : LB X) : ChartPull L L (𝟙 X) := by
+  sorry
+
+def chartPullUnpull {X : Scheme.{0}} (L : LB X) (F : X ⟶ X) (e : F = 𝟙 X) :
+    ChartPull L (L.pull F) (𝟙 X) := by
+  sorry
+
+theorem pull_isLB {X Y : Scheme.{0}} (L : LB X) (F : Y ⟶ X) (hL : L.IsLB) :
+    (L.pull F).IsLB := by
+  sorry
+
+theorem LBIso.symm {X : Scheme.{0}} {A B : LB X} (h : LBIso A B) : LBIso B A := by
+  sorry
+
+theorem LBIso.trans {X : Scheme.{0}} {A B C : LB X}
+    (hA : A.IsLB) (hB : B.IsLB) (hC : C.IsLB)
+    (hAB : LBIso A B) (hBC : LBIso B C) : LBIso A C := by
+  sorry
+
+theorem gm_corr {X Y Z : Scheme.{0}} (L : LB X)
+    (φ φ' : PUnit → (Y ⟶ X)) (ε ε' : PUnit → ℤ)
+    (t : LB.Gen (L.LinComb φ ε)) (t' : LB.Gen (L.LinComb φ' ε'))
+    (h : LB.Gen.Corr L φ ε φ' ε' t t')
+    (r : Z ⟶ Y) (z : Z) (j : L.ι)
+    (hj : r z ∈ L.wchart φ (fun _ => j))
+    (hj' : r z ∈ L.wchart φ' (fun _ => j)) :
+    gm r z (L.wchart φ (fun _ => j)) (t.s (fun _ => j)) =
+      gm r z (L.wchart φ' (fun _ => j)) (t'.s (fun _ => j)) := by
+  sorry
+
+theorem gm_pullGen {X Y Z Z' : Scheme.{0}} (L : LB X) {K : Type} [Fintype K]
+    (φ : K → (Y ⟶ X)) (ε : K → ℤ) (t : LB.Gen (L.LinComb φ ε))
+    (h : Z ⟶ Y) (r : Z' ⟶ Z) (z : Z') (j : K → L.ι)
+    (hj : r z ∈ L.wchart (fun k => h ≫ φ k) j) :
+    gm r z (L.wchart (fun k => h ≫ φ k) j) ((LB.pullGen L φ ε t h).s j) =
+      gm (r ≫ h) z (L.wchart φ j) (t.s j) := by
+  sorry
+
+def toStk {F : Type} [Field F] (z : Sp F) : F →+* (Sp F).presheaf.stalk z :=
+  ((Sp F).presheaf.germ ⊤ z (by simp)).hom.comp (Scheme.ΓSpecIso (CommRingCat.of F)).inv.hom
+
+theorem top_le_iff_mem {F : Type} [Field F] {X : Scheme.{0}} (x : Sp F ⟶ X)
+    (U : X.Opens) (z : Sp F) : ⊤ ≤ x ⁻¹ᵁ U ↔ x z ∈ U := by
+  sorry
+
+theorem toStk_valF {F : Type} [Field F] {X : Scheme.{0}} (x : Sp F ⟶ X)
+    (U : X.Opens) (z : Sp F) (h : x z ∈ U) (a : (X.presheaf.obj (Opposite.op U))ˣ) :
+    toStk z (valF x U a.val) = (gm x z U a).val := by
+  sorry
+
+theorem genRel_iff {F : Type} [Field F] {B B₀ : Scheme.{0}} {M : LB B} {M₀ : LB B₀}
+    {φ : B ⟶ B₀} (w : LB.Iso M (M₀.pull φ))
+    {K : Type} [Fintype K] {pt : K → (Sp F ⟶ B)} {pt₀ : K → (Sp F ⟶ B₀)}
+    {ε : K → ℤ} (t : LB.Gen (M.LinComb pt ε)) (t₀ : LB.Gen (M₀.LinComb pt₀ ε))
+    (x : F) (z : Sp F) :
+    GenRel w t t₀ x ↔
+      (∀ k, pt k ≫ φ = pt₀ k) ∧
+      ∀ (j : K → M.ι) (j₀ : K → M₀.ι),
+        (∀ k, φ (pt k z) ∈ M₀.U (j₀ k)) →
+        (∀ k, pt k z ∈ M.U (j k)) →
+        (∏ k, (gw w (pt k) z (j₀ k) (j k)) ^ ε k).val *
+            (gm (𝟙 (Sp F)) z (M.wchart pt j) (t.s j)).val =
+          toStk z x * (gm (𝟙 (Sp F)) z (M₀.wchart pt₀ j₀) (t₀.s j₀)).val := by
+  sorry
+
+theorem genRel_transfer {F : Type} [Field F]
+    {B B' B₀ : Scheme.{0}} {M : LB B} {M' : LB B'} {M₀ : LB B₀}
+    {φ : B ⟶ B₀} {Φ : B' ⟶ B}
+    (w : LB.Iso M (M₀.pull φ))
+    (wD : LB.Iso M' (M.pull Φ))
+    (w' : LB.Iso M' (M₀.pull (Φ ≫ φ)))
+    (T : Tri w wD w')
+    (hM : M.IsLB) (hM' : M'.IsLB)
+    {K : Type} [Fintype K] {pt : K → (Sp F ⟶ B)} {pt' : K → (Sp F ⟶ B')}
+    {pt₀ : K → (Sp F ⟶ B₀)} {ε : K → ℤ}
+    (hc : ∀ k, pt' k ≫ Φ = 𝟙 (Sp F) ≫ pt k)
+    (t : LB.Gen (M.LinComb pt ε)) (t' : LB.Gen (M'.LinComb pt' ε))
+    (H : PMaps wD pt' pt ε t' t (𝟙 (Sp F)))
+    (t₀ : LB.Gen (M₀.LinComb pt₀ ε)) (x : F) :
+    GenRel w t t₀ x ↔ GenRel w' t' t₀ x := by
+  sorry
+
+end ReciprocityTheory.ChartRestriction.G.Geo.Tor
+```

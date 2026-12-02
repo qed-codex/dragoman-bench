@@ -1,0 +1,147 @@
+```lean
+import RoundTrip.Context.M09
+import Mathlib
+
+noncomputable section
+
+open GlobalTheory.SplitWeil
+open GlobalTheory.SplitWeil.Model
+open MeasureTheory
+open scoped Matrix
+
+namespace GlobalTheory.SplitFlip
+
+variable {k : Type*} [Field k] [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k]
+
+-- D1
+theorem mem_KO_iff {n : Type*} [Fintype n] [DecidableEq n] (g : GL n k) :
+    g ∈ KO k n ↔
+      (∀ i j, g.val i j ∈ (ValuativeRel.valuation k).integer) ∧
+      (ValuativeRel.valuation k) (Matrix.GeneralLinearGroup.det g : k) = 1 := by
+  sorry
+
+-- D2
+theorem isEmbedding_val_GL {n : Type*} [Fintype n] [DecidableEq n] :
+    IsEmbedding (fun g : GL n k => (g.val : Matrix n n k)) := by
+  exact Units.isEmbedding_val
+
+-- D3
+instance t2Space_general_linear_group {n : Type*} [Fintype n] [DecidableEq n] : T2Space (GL n k) := by
+  infer_instance
+
+-- D4
+instance secondCountable_GL {n : Type*} [Fintype n] [DecidableEq n] : SecondCountableTopology (GL n k) := by
+  have h := secondCountable_and_t2_local_field (k := k)
+  have : SecondCountableTopology k := h.1
+  infer_instance
+
+-- D5
+instance locallyCompact_GL {n : Type*} [Fintype n] [DecidableEq n] : LocallyCompactSpace (GL n k) := by
+  infer_instance
+
+-- D6
+theorem isOpen_intMatrix {n : Type*} [Fintype n] [DecidableEq n] :
+    IsOpen {x : Matrix n n k | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer} := by
+  classical
+  rw [show {x : Matrix n n k | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer}
+      = ⋂ i, ⋂ j, {x | x i j ∈ (ValuativeRel.valuation k).integer} by
+    ext x; simp]
+  exact isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j =>
+    (Model.isOpen_int (k := k)).preimage (continuous_apply i |>.comp (continuous_apply j))
+
+-- D7
+theorem isCompact_intMatrix {n : Type*} [Fintype n] [DecidableEq n] :
+    IsCompact {x : Matrix n n k | ∀ i j, x i j ∈ (ValuativeRel.valuation k).integer} := by
+  classical
+  have h1 : IsCompact (Set.pi Set.univ (fun _ : n => (ValuativeRel.valuation k).integer) : Set (n → k)) :=
+    isCompact_set_pi (fun _ => Model.isCompact_int)
+  have h2 : IsCompact (Set.pi Set.univ (fun _ : n => (Set.pi Set.univ (fun _ : n => (ValuativeRel.valuation k).integer) : Set (n → k))) : Set (n → n → k)) :=
+    isCompact_set_pi (fun _ => h1)
+  convert h2 using 1
+  ext x
+  simp [Set.mem_pi]
+
+-- D8
+theorem isOpen_KO {n : Type*} [Fintype n] [DecidableEq n] :
+    IsOpen (KO k n : Set (GL n k)) := by
+  sorry
+
+-- D9
+theorem isCompact_KO {n : Type*} [Fintype n] [DecidableEq n] :
+    IsCompact (KO k n : Set (GL n k)) := by
+  sorry
+
+-- D10
+def diagGL {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (g : GL m k) (h : GL n k) : GL (m ⊕ n) k :=
+  ⟨Matrix.fromBlocks g.val 0 0 h.val,
+   Matrix.fromBlocks g.inv 0 0 h.inv,
+   by ext i j; simp [Matrix.fromBlocks_multiply],
+   by ext i j; simp [Matrix.fromBlocks_multiply]⟩
+
+-- D11
+theorem diagGL_val {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (g : GL m k) (h : GL n k) :
+    (diagGL g h).val = Matrix.fromBlocks g.val 0 0 h.val := rfl
+
+-- D12
+theorem det_diagGL {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (g : GL m k) (h : GL n k) :
+    Matrix.GeneralLinearGroup.det (diagGL g h) =
+      Matrix.GeneralLinearGroup.det g * Matrix.GeneralLinearGroup.det h := by
+  ext
+  simp [diagGL_val, Matrix.det_fromBlocks_zero₂₁, Matrix.det_fromBlocks_zero₁₂]
+
+-- D13
+def diagHom {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] :
+    GL m k × GL n k →* GL (m ⊕ n) k where
+  toFun := fun gh => diagGL gh.1 gh.2
+  map_one' := by ext; simp [diagGL, Matrix.fromBlocks_one]
+  map_mul' := by intro x y; ext; simp [diagGL, Matrix.fromBlocks_multiply]
+
+-- D14
+theorem hom_eq_one_of_center {n : Type*} [Fintype n] [DecidableEq n]
+    (f : GL n k →* ℂˣ) (h : ∀ z : kˣ, f (Matrix.GeneralLinearGroup.scalar n z) = 1) : f = 1 := by
+  sorry
+
+-- D15
+instance borel_GL {n : Type*} [Fintype n] [DecidableEq n] : BorelSpace (GL n k) := by
+  infer_instance
+
+-- D16
+instance isMulRightInvariant_of_haar {n : Type*} [Fintype n] [DecidableEq n]
+    (μ : Measure (GL n k)) [μ.IsHaarMeasure] : μ.IsMulRightInvariant := by
+  sorry
+
+-- D17
+def haarVol {n : Type*} [Fintype n] [DecidableEq n] : Measure (GL n k) :=
+  MeasureTheory.Measure.haar
+
+-- D18
+theorem haar_ne_zero_ne_top {n : Type*} [Fintype n] [DecidableEq n] :
+    haarVol (k := k) (n := n) ≠ 0 ∧ haarVol (k := k) (n := n) ≠ ∞ := by
+  sorry
+
+-- D19
+theorem isHaarMeasure_haarVol {n : Type*} [Fintype n] [DecidableEq n] :
+    (haarVol (k := k) (n := n)).IsHaarMeasure := by
+  infer_instance
+
+-- D20
+theorem haarVol_self {n : Type*} [Fintype n] [DecidableEq n] :
+    haarVol (k := k) (n := n) (KO k n : Set (GL n k)) = 1 := by
+  sorry
+
+-- D21
+theorem eq_haarVol {n : Type*} [Fintype n] [DecidableEq n]
+    (ν : Measure (GL n k)) (h : ν.IsHaarMeasure) :
+    ∃ c : ℝ≥0∞, ν = c • haarVol (k := k) (n := n) := by
+  sorry
+
+-- D22
+instance isHaarMeasure_haarVol_KO {n : Type*} [Fintype n] [DecidableEq n] :
+    (haarVol (k := k) (n := n)).IsHaarMeasure := by
+  infer_instance
+
+end GlobalTheory.SplitFlip
+```

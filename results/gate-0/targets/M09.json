@@ -1,0 +1,373 @@
+{
+  "checks": {
+    "anchor_is_a_target": true,
+    "no_problems": true,
+    "private_declarations": true,
+    "public_declarations": true
+  },
+  "expected": {
+    "private_declarations": 0,
+    "public_declarations": 22
+  },
+  "generated": [],
+  "item": "M09",
+  "module": "Development.AbelianVarietyTheory.Definitions.Divisors.T2SpaceGeneralLinearGroup",
+  "private": [],
+  "problems": [],
+  "targets": [
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 50,
+      "end_line": 29,
+      "keyword_line": 14,
+      "kind": "theorem",
+      "label": "D1",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 14,
+      "name": "GlobalTheory.SplitFlip.mem_KO_iff",
+      "user_name": "GlobalTheory.SplitFlip.mem_KO_iff"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 73,
+      "end_line": 36,
+      "keyword_line": 31,
+      "kind": "theorem",
+      "label": "D2",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 31,
+      "name": "GlobalTheory.SplitFlip.isEmbedding_val_GL",
+      "user_name": "GlobalTheory.SplitFlip.isEmbedding_val_GL"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 16,
+      "end_line": 40,
+      "keyword_line": 38,
+      "kind": "instance",
+      "label": "D3",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 38,
+      "name": "GlobalTheory.SplitFlip.t2Space_general_linear_group",
+      "user_name": "GlobalTheory.SplitFlip.t2Space_general_linear_group"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 50,
+      "end_line": 45,
+      "keyword_line": 42,
+      "kind": "instance",
+      "label": "D4",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 42,
+      "name": "GlobalTheory.SplitFlip.secondCountable_GL",
+      "user_name": "GlobalTheory.SplitFlip.secondCountable_GL"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 64,
+      "end_line": 50,
+      "keyword_line": 47,
+      "kind": "instance",
+      "label": "D5",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 47,
+      "name": "GlobalTheory.SplitFlip.locallyCompact_GL",
+      "user_name": "GlobalTheory.SplitFlip.locallyCompact_GL"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 78,
+      "end_line": 56,
+      "keyword_line": 53,
+      "kind": "theorem",
+      "label": "D6",
+      "level_params": [
+        "u_1",
+        "u_2",
+        "u_3"
+      ],
+      "line": 53,
+      "name": "GlobalTheory.SplitFlip.isOpen_intMatrix",
+      "user_name": "GlobalTheory.SplitFlip.isOpen_intMatrix"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 17,
+      "end_line": 65,
+      "keyword_line": 59,
+      "kind": "theorem",
+      "label": "D7",
+      "level_params": [
+        "u_1",
+        "u_2",
+        "u_3"
+      ],
+      "line": 59,
+      "name": "GlobalTheory.SplitFlip.isCompact_intMatrix",
+      "user_name": "GlobalTheory.SplitFlip.isCompact_intMatrix"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 26,
+      "end_line": 71,
+      "keyword_line": 67,
+      "kind": "theorem",
+      "label": "D8",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 67,
+      "name": "GlobalTheory.SplitFlip.isOpen_KO",
+      "user_name": "GlobalTheory.SplitFlip.isOpen_KO"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 59,
+      "end_line": 81,
+      "keyword_line": 73,
+      "kind": "theorem",
+      "label": "D9",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 73,
+      "name": "GlobalTheory.SplitFlip.isCompact_KO",
+      "user_name": "GlobalTheory.SplitFlip.isCompact_KO"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 36,
+      "end_line": 87,
+      "keyword_line": 85,
+      "kind": "def",
+      "label": "D10",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 85,
+      "name": "GlobalTheory.SplitFlip.diagGL",
+      "user_name": "GlobalTheory.SplitFlip.diagGL"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 93,
+      "end_line": 90,
+      "keyword_line": 90,
+      "kind": "theorem",
+      "label": "D11",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 90,
+      "name": "GlobalTheory.SplitFlip.diagGL_val",
+      "user_name": "GlobalTheory.SplitFlip.diagGL_val"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 53,
+      "end_line": 94,
+      "keyword_line": 93,
+      "kind": "theorem",
+      "label": "D12",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 93,
+      "name": "GlobalTheory.SplitFlip.det_diagGL",
+      "user_name": "GlobalTheory.SplitFlip.det_diagGL"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 62,
+      "end_line": 101,
+      "keyword_line": 98,
+      "kind": "def",
+      "label": "D13",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 98,
+      "name": "GlobalTheory.SplitFlip.diagHom",
+      "user_name": "GlobalTheory.SplitFlip.diagHom"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 57,
+      "end_line": 161,
+      "keyword_line": 105,
+      "kind": "theorem",
+      "label": "D14",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 105,
+      "name": "GlobalTheory.SplitFlip.hom_eq_one_of_center",
+      "user_name": "GlobalTheory.SplitFlip.hom_eq_one_of_center"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 76,
+      "end_line": 168,
+      "keyword_line": 165,
+      "kind": "instance",
+      "label": "D15",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 165,
+      "name": "GlobalTheory.SplitFlip.borel_GL",
+      "user_name": "GlobalTheory.SplitFlip.borel_GL"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 117,
+      "end_line": 184,
+      "keyword_line": 170,
+      "kind": "instance",
+      "label": "D16",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 170,
+      "name": "GlobalTheory.SplitFlip.isMulRightInvariant_of_haar",
+      "user_name": "GlobalTheory.SplitFlip.isMulRightInvariant_of_haar"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "def",
+      "end_column": 56,
+      "end_line": 187,
+      "keyword_line": 186,
+      "kind": "def",
+      "label": "D17",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 186,
+      "name": "GlobalTheory.SplitFlip.haarVol",
+      "user_name": "GlobalTheory.SplitFlip.haarVol"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 102,
+      "end_line": 191,
+      "keyword_line": 189,
+      "kind": "theorem",
+      "label": "D18",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 189,
+      "name": "GlobalTheory.SplitFlip.haar_ne_zero_ne_top",
+      "user_name": "GlobalTheory.SplitFlip.haar_ne_zero_ne_top"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 85,
+      "end_line": 196,
+      "keyword_line": 193,
+      "kind": "theorem",
+      "label": "D19",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 193,
+      "name": "GlobalTheory.SplitFlip.isHaarMeasure_haarVol",
+      "user_name": "GlobalTheory.SplitFlip.isHaarMeasure_haarVol"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 48,
+      "end_line": 201,
+      "keyword_line": 198,
+      "kind": "theorem",
+      "label": "D20",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 198,
+      "name": "GlobalTheory.SplitFlip.haarVol_self",
+      "user_name": "GlobalTheory.SplitFlip.haarVol_self"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 93,
+      "end_line": 209,
+      "keyword_line": 203,
+      "kind": "theorem",
+      "label": "D21",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 203,
+      "name": "GlobalTheory.SplitFlip.eq_haarVol",
+      "user_name": "GlobalTheory.SplitFlip.eq_haarVol"
+    },
+    {
+      "column": 0,
+      "compiled_kind": "theorem",
+      "end_column": 110,
+      "end_line": 211,
+      "keyword_line": 211,
+      "kind": "instance",
+      "label": "D22",
+      "level_params": [
+        "u_1",
+        "u_2"
+      ],
+      "line": 211,
+      "name": "GlobalTheory.SplitFlip.isHaarMeasure_haarVol_KO",
+      "user_name": "GlobalTheory.SplitFlip.isHaarMeasure_haarVol_KO"
+    }
+  ]
+}

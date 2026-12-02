@@ -1,0 +1,14 @@
+{
+  "first": {
+    "admissible": false,
+    "reason": "copies a run of 17 Lean tokens from the source (limit 12)",
+    "longest_copied_run": 17,
+    "backtick_share": 0.3503
+  },
+  "repair": {
+    "admissible": true,
+    "reason": null,
+    "longest_copied_run": 6,
+    "backtick_share": 0.1193
+  }
+}

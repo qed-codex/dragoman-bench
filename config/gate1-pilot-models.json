@@ -1,0 +1,18 @@
+{
+  "claude-opus-5-5": {
+    "api": "anthropic",
+    "key_env": "ANTHROPIC_API_KEY",
+    "max_input_tokens": 200000,
+    "input_usd_per_million": "4.00",
+    "output_usd_per_million": "20.00",
+    "cached_input_usd_per_million": "0.20"
+  },
+  "gpt-6.2-astra": {
+    "api": "openai",
+    "key_env": "OPENAI_API_KEY",
+    "max_input_tokens": 272000,
+    "input_usd_per_million": "8.00",
+    "output_usd_per_million": "40.00",
+    "cached_input_usd_per_million": "0.40"
+  }
+}

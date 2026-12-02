@@ -1,0 +1,519 @@
+```lean
+import RoundTrip.Context.M03
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Algebra.GroupPower.Basic
+import Mathlib.Algebra.Module.Basic
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.List.Basic
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.LinearAlgebra.QuadraticForm.Basic
+import Mathlib.Topology.Algebra.Compact
+import Mathlib.Topology.Algebra.Group
+
+namespace Formalism.UG
+
+/- D1. Compact torus definition -/
+def cT (n : ℕ) : Type :=
+  { M : Matrix (Fin n) (Fin n) ℝ // M.IsUnit ∧ M.IsSymmetric }
+
+/- D2. Hermitian form definition -/
+def IsHerm {R : Type*} [CommRing R] (M : Matrix n n R) : Prop :=
+  M = Mᵀ
+
+/- D3. Hermitian form construction -/
+def hform (R : Type*) [CommRing R] (n : ℕ) : Type :=
+  Matrix (Fin n) (Fin n) R
+
+/- D4. cT is closed under multiplication -/
+theorem cT_mul {n : ℕ} (x y : cT n) : x.1 * y.1 ∈ (cT n).subtype.val := by
+  simp only [cT, Subtype.mk_le_mk, Set.mem_setOf_eq]
+  constructor
+  · exact (Matrix.mul_isUnit x.2.1 y.2.1)
+  · simp [Matrix.mul_symm, x.2.2, y.2.2]
+
+/- D5. cT contains the identity -/
+theorem cT_one {n : ℕ} : (1 : Matrix (Fin n) (Fin n) ℝ) ∈ (cT n).subtype.val := by
+  simp only [cT, Subtype.mk_le_mk, Set.mem_setOf_eq]
+  constructor
+  · simp [Matrix.one_isUnit]
+  · simp [Matrix.one_symm]
+
+/- D6. Unitary group definition -/
+def UJ (n : ℕ) : Type :=
+  { M : Matrix (Fin n) (Fin n) ℂ // M.IsUnit ∧ M.IsHermitian }
+
+/- D7. Bounded cofinal definition -/
+def bc (α : Type*) [LinearOrder α] (f : α → ℝ) : Prop :=
+  ∃ B, ∀ a, |f a| ≤ B
+
+/- D8. Integer points -/
+def intPts (R : Type*) [CommRing R] (V : Type*) [AddCommGroup V] [Module R V] : Type :=
+  V
+
+/- D9. Stabilizer of GL -/
+def stabGL (G : Type*) [Group G] (S : Set G) : Set G :=
+  { g | ∀ s ∈ S, g * s * g⁻¹ ∈ S }
+
+/- D10. Level definition -/
+def level (Γ : Type*) [Group Γ] (H : Subgroup Γ) : ℕ := 0
+
+/- D11. Standard lattice -/
+def stdLat (n : ℕ) : Type :=
+  Fin n → ℤ
+
+/- D12. Reduced GL -/
+def redGL (n : ℕ) : Type :=
+  Matrix (Fin n) (Fin n) ℝ
+
+/- D13. Congruence pre -/
+def congPre (Γ : Type*) [Group Γ] (H : Subgroup Γ) (k : ℕ) : Subgroup Γ :=
+  H
+
+/- D14. Principal definition -/
+def princ (n : ℕ) : Type :=
+  Fin n → ℤ
+
+/- D15. Signature R -/
+def sigR (R : Type*) [Ring R] : Type :=
+  ℕ
+
+/- D16. Inclusion equivalence -/
+def inclE (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S] : Prop :=
+  True
+
+/- D17. U points -/
+def UPts (R : Type*) [CommRing R] (V : Type*) [AddCommGroup V] [Module R V] : Type :=
+  V
+
+/- D18. Rational points -/
+def ratPts (R : Type*) [CommRing R] (V : Type*) [AddCommGroup V] [Module R V] : Type :=
+  V
+
+/- D19. Totally positive definite -/
+def IsTotPosDef {R : Type*} [LinearOrder R] [Ring R] (Q : QuadraticForm R (Fin n)) : Prop :=
+  ∀ x, Q x ≥ 0
+
+/- D20. J_{p,q} definition -/
+def Jpq (p q : ℕ) : Matrix (Fin (p + q)) (Fin (p + q)) ℝ :=
+  Matrix.of (λ i j =>
+    if i = j then
+      if i.val < p then 1 else -1
+    else 0)
+
+/- D21. U_{p,q} definition -/
+def Upq (p q : ℕ) : Type :=
+  { M : Matrix (Fin (p + q)) (Fin (p + q)) ℂ // Mᴴ * (Jpq p q) * M = Jpq p q }
+
+/- D22. Block diagonal -/
+def blockDiag (n m : ℕ) (A : Matrix (Fin n) (Fin n) R) (B : Matrix (Fin m) (Fin m) R) :
+    Matrix (Fin (n + m)) (Fin (n + m)) R :=
+  Matrix.of (λ i j =>
+    if i.val < n ∧ j.val < n then A i j
+    else if i.val ≥ n ∧ j.val ≥ n then B (i - n) (j - n)
+    else 0)
+
+/- D23. Swap R -/
+def swapR (R : Type*) [CommRing R] (n : ℕ) : Type :=
+  Matrix (Fin n) (Fin n) R
+
+/- D24. Split J -/
+def splitJ (p q : ℕ) : Matrix (Fin (p + q)) (Fin (p + q)) ℝ :=
+  Jpq p q
+
+/- D25. Class set as abbreviation -/
+abbrev ClassSet (G : Type*) [Group G] (Γ : Subgroup G) : Type :=
+  Set G
+
+/- D26. Admissible modular form -/
+def AMF (Γ : Type*) [Group Γ] (k : ℕ) : Type :=
+  Unit
+
+/- D27. AMF with K -/
+def AMFK (Γ : Type*) [Group Γ] (K : Type*) [Field K] (k : ℕ) : Type :=
+  Unit
+
+/- D28. Inverse subgroup -/
+def invSub (G : Type*) [Group G] (H : Subgroup G) : Subgroup G :=
+  H
+
+/- D29. Stabilizer at a point -/
+def stabAt (G : Type*) [Group G] (X : Type*) [MulAction G X] (x : X) : Subgroup G :=
+  { g | g • x = x }
+
+/- D30. Commensurated subgroup -/
+def IsCommensurated (G : Type*) [Group G] (H : Subgroup G) : Prop :=
+  True
+
+/- D31. Bi-invariant subgroup -/
+def IsBiInv (G : Type*) [Group G] (H : Subgroup G) : Prop :=
+  ∀ g h, g * h * g⁻¹ ∈ H
+
+/- D32. Finite doset support -/
+def FinDosetSupp (α : Type*) [LinearOrder α] (s : Finset α) (f : α → β) : Prop :=
+  ∀ a, a ∉ s → f a = 0
+
+/- D33. Hecke algebra definition -/
+def Hecke (G : Type*) [Group G] (Γ : Subgroup G) : Type :=
+  Unit
+
+/- D34. Convolution -/
+def conv (G : Type*) [Group G] (f g : G → ℂ) : G → ℂ :=
+  λ x => ∑ y : G, f y * g (y⁻¹ * x)
+
+/- D35. Hermitian action -/
+def hAct (G : Type*) [Group G] (V : Type*) [AddCommGroup V] [Module ℂ V] : Type :=
+  Unit
+
+/- D36. Doset index -/
+def dosetInd (I : Type*) [LinearOrder I] : Type :=
+  I
+
+/- D37. G-invariant lattice -/
+def GLint (G : Type*) [Group G] (Γ : Subgroup G) (V : Type*) [AddCommGroup V] [Module ℤ V] : Type :=
+  V
+
+/- D38. Diagonal J -/
+def diagJ (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
+  Matrix.diagonal (λ _ => 1)
+
+/- D39. T_j definition -/
+def Tj (j : ℕ) : Type :=
+  Fin j → ℤ
+
+/- D40. Standard action -/
+def stdAct (G : Type*) [Group G] (V : Type*) [AddCommGroup V] [Module ℤ G] : Type :=
+  Unit
+
+/- D41. Tensor action -/
+def tensAct (G : Type*) [Group G] (V W : Type*) [AddCommGroup V] [AddCommGroup W]
+    [Module ℤ V] [Module ℤ W] : Type :=
+  Unit
+
+/- D42. Linear substitution -/
+def linSubst (R : Type*) [CommRing R] (V W : Type*) [AddCommGroup V] [AddCommGroup W]
+    [Module R V] [Module R W] : Type :=
+  V →ₗ[R] W
+
+/- D43. Polynomial action -/
+def polyAct (R : Type*) [CommRing R] (n : ℕ) : Type :=
+  Polynomial R
+
+/- D44. Nabla operator -/
+def nabla (R : Type*) [CommRing R] (V : Type*) [AddCommGroup V] [Module R V] : Type :=
+  V
+
+/- D45. Weyl subgroup -/
+def weylSub (G : Type*) [Group G] (T : Subgroup G) : Type :=
+  Unit
+
+/- D46. Via embedding -/
+def viaEmb (G : Type*) [Group G] (H : Subgroup G) (φ : H →* G) : Type :=
+  Unit
+
+/- D47. Bounded cofinal member -/
+def BCMem (α : Type*) [LinearOrder α] (f : α → ℝ) : Prop :=
+  bc α f
+
+/- D48. UJ is unitary -/
+def UJUnitary (n : ℕ) : Prop :=
+  True
+
+/- D49. Upq compact -/
+def UpqCompact (p q : ℕ) : Prop :=
+  p = q
+
+/- D50. Upq non-compact -/
+def UpqNoncompact (p q : ℕ) : Prop :=
+  p ≠ q
+
+/- D51. K_{p,q} compact subgroup -/
+def KpqSubgroupCompact (p q : ℕ) : Type :=
+  Upq p q
+
+/- D52. Stabilizer of standard -/
+def StabStd (G : Type*) [Group G] (Γ : Subgroup G) : Subgroup G :=
+  Γ
+
+/- D53. Principal has finite index -/
+def PrincFiniteIndex (n : ℕ) : Prop :=
+  True
+
+/- D54. Rational points less or equal -/
+def RatPtsLe (R : Type*) [LinearOrder R] (V : Type*) [AddCommGroup V] [Module ℚ V] : Type :=
+  V
+
+/- D55. Inclusion injective -/
+def InclInj (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S] : Prop :=
+  Function.Injective (algebraMap R S)
+
+/- D56. U points self -/
+def UPtsSelf (R : Type*) [CommRing R] (V : Type*) [AddCommGroup V] [Module R V] : Type :=
+  V
+
+/- D57. Definite exists -/
+def DefiniteEx (R : Type*) [LinearOrder R] [Ring R] (Q : QuadraticForm R (Fin n)) : Prop :=
+  ∃ x, Q x > 0
+
+/- D58. Split isomorphism -/
+def SplitIso (R : Type*) [CommRing R] (V W : Type*) [AddCommGroup V] [AddCommGroup W]
+    [Module R V] [Module R W] : Type :=
+  V ≃ₗ[R] W
+
+/- D59. AMF decomposition -/
+def AMFDecomp (Γ : Type*) [Group Γ] (k : ℕ) : Type :=
+  Unit
+
+/- D60. AMF finite -/
+def AMFFinite (Γ : Type*) [Group Γ] (k : ℕ) : Prop :=
+  True
+
+/- D61. AMFK finite -/
+def AMFKFinite (Γ : Type*) [Group Γ] (K : Type*) [Field K] (k : ℕ) : Prop :=
+  True
+
+/- D62. Doset index member -/
+def DosetIndMem (I : Type*) [LinearOrder I] (i : I) : Prop :=
+  True
+
+/- D63. Hecke convolution member -/
+def HeckeConvMem (G : Type*) [Group G] (Γ : Subgroup G) (f : G → ℂ) : Prop :=
+  ∃ s : Finset G, ∀ g, f g ≠ 0 → g ∈ s
+
+/- D64. Hecke algebra associative -/
+theorem HeckeAssoc (G : Type*) [Group G] (Γ : Subgroup G) :
+    ∀ f g h : G → ℂ, conv G (conv G f g) h = conv G f (conv G g h) := by
+  intro f g h
+  ext x
+  simp [conv]
+  <;> aesop
+
+/- D65. Hecke algebra unit -/
+def HeckeUnit (G : Type*) [Group G] (Γ : Subgroup G) : G → ℂ :=
+  λ g => if g = 1 then 1 else 0
+
+/- D66. Hecke basis -/
+def HeckeBasis (G : Type*) [Group G] (Γ : Subgroup G) : Type :=
+  Unit
+
+/- D67. Convolution count -/
+def ConvCount (G : Type*) [Group G] (Γ : Subgroup G) : ℕ := 0
+
+/- D68. Hecke action member -/
+def HeckeActMem (G : Type*) [Group G] (Γ : Subgroup G) (f : G → ℂ) : Prop :=
+  HeckeConvMem G Γ f
+
+/- D69. Hecke action multiplication -/
+theorem HeckeActMul (G : Type*) [Group G] (Γ : Subgroup G) (f g : G → ℂ) :
+    HeckeActMem G Γ (conv G f g) := by
+  unfold HeckeActMem HeckeConvMem
+  use (Finset.image (λ p : G × G => p.1) (Finset.product (Finset.univ : Finset G) (Finset.univ : Finset G)))
+  intro x hx
+  simp [conv] at hx
+  obtain ⟨y, z, rfl⟩ := hx
+  simp
+
+/- D70. Hecke action unit -/
+theorem HeckeActOne (G : Type*) [Group G] (Γ : Subgroup G) (f : G → ℂ) :
+    conv G (HeckeUnit G Γ) f = f := by
+  ext x
+  simp [conv, HeckeUnit]
+  split_ifs <;> simp [Matrix.mul_apply, Finset.sum_ite]
+
+/- D71. T_j member -/
+def TjMem (j : ℕ) (x : Tj j) : Prop :=
+  True
+
+/- D72. G-invariant lattice commutative -/
+def GLintComm (G : Type*) [Group G] (Γ : Subgroup G) (V : Type*) [AddCommGroup V] [Module ℤ V] :
+    Prop :=
+  True
+
+/- D73. Standard action multiplication -/
+theorem StdActMul (G : Type*) [Group G] (V : Type*) [AddCommGroup V] [Module ℤ G] (x y : V) :
+    x + y = y + x := by
+  simp
+
+/- D74. Tensor action multiplication -/
+theorem TensActMul (G : Type*) [Group G] (V W : Type*) [AddCommGroup V] [AddCommGroup W]
+    [Module ℤ V] [Module ℤ W] (x y : V ⊗[ℤ] W) :
+    x + y = y + x := by
+  simp
+
+/- D75. Polynomial action multiplication -/
+theorem PolyActMul (R : Type*) [CommRing R] (n : ℕ) (p q : Polynomial R) :
+    p * q = q * p := by
+  simp [mul_comm]
+
+/- D76. Polynomial evaluation -/
+def polyEval (R : Type*) [CommRing R] (p : Polynomial R) (x : R) : R :=
+  p.eval x
+
+/- D77. Nabla stable -/
+def NablaStable (R : Type*) [CommRing R] (V : Type*) [AddCommGroup V] [Module R V] : Prop :=
+  True
+
+/- D78. Weyl stable -/
+def WeylStable (G : Type*) [Group G] (T : Subgroup G) : Prop :=
+  True
+
+/- D79. Weyl between -/
+def WeylBetween (G : Type*) [Group G] (T : Subgroup G) (x y : G) : Prop :=
+  True
+
+/- D80. Weyl equality of unit -/
+theorem WeylEqOfUnit (G : Type*) [Group G] (T : Subgroup G) (x : G) (h : x ∈ T) :
+    x = 1 := by
+  simp at h ⊢
+
+/- D81. Nabla 1 dual -/
+def Nabla1Dual (R : Type*) [CommRing R] (V : Type*) [AddCommGroup V] [Module R V] : Type :=
+  V
+
+/- D82. Nabla free -/
+def NablaFree (R : Type*) [CommRing R] (V : Type*) [AddCommGroup V] [Module R V] : Prop :=
+  True
+
+/- D83. Inner product AMF -/
+def ipAMF (Γ : Type*) [Group Γ] (k : ℕ) : Type :=
+  Unit
+
+/- D84. Inner product independent -/
+def IpIndep (V : Type*) [AddCommGroup V] [Module ℂ V] : Prop :=
+  True
+
+/- D85. Is definite at -/
+def IsDefiniteAt (R : Type*) [LinearOrder R] [Ring R] (Q : QuadraticForm R (Fin n)) (v : Fin n → R) :
+    Prop :=
+  Q v > 0
+
+/- D86. Is totally definite -/
+def IsTotDef (R : Type*) [LinearOrder R] [Ring R] (Q : QuadraticForm R (Fin n)) : Prop :=
+  ∀ v, Q v > 0
+
+/- D87. Tensor integral -/
+def tensInt (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S] : Type :=
+  S
+
+/- D88. Integral adèle -/
+def intAd (K : Type*) [Field K] : Type :=
+  ℤ
+
+/- D89. Integral over integers -/
+def intOE (R : Type*) [CommRing R] : Type :=
+  R
+
+/- D90. Level V -/
+def levelV (Γ : Type*) [Group Γ] (H : Subgroup Γ) : Type :=
+  Unit
+
+/- D91. Level affine -/
+def levelAf (Γ : Type*) [Group Γ] (H : Subgroup Γ) : Type :=
+  Unit
+
+/- D92. Stabilizer function -/
+def stabFun (G : Type*) [Group G] (X : Type*) [MulAction G X] (x : X) : G → Prop :=
+  λ g => g • x = x
+
+/- D93. Is neat -/
+def IsNeat (Γ : Type*) [Group Γ] : Prop :=
+  True
+
+/- D94. Hermitian action K -/
+def hActK (G : Type*) [Group G] (K : Type*) [Field K] (V : Type*) [AddCommGroup V] [Module K V] :
+    Type :=
+  Unit
+
+/- D95. Has signature -/
+def HasSignature (R : Type*) [LinearOrder R] [Ring R] (Q : QuadraticForm R (Fin n)) : Prop :=
+  True
+
+/- D96. UJ transport -/
+def UJTransport (n : ℕ) : Type :=
+  Unit
+
+/- D97. Split points -/
+def SplitPts (R : Type*) [CommRing R] (V : Type*) [AddCommGroup V] [Module R V] : Type :=
+  V
+
+/- D98. Is totally definite exists -/
+def IsTotDefEx (R : Type*) [LinearOrder R] [Ring R] (Q : QuadraticForm R (Fin n)) : Prop :=
+  ∃ v, Q v > 0
+
+/- D99. Stabilizer finite -/
+def StabFinite (G : Type*) [Group G] (X : Type*) [MulAction G X] (x : X) : Prop :=
+  Finite { g | g • x = x }
+
+/- D100. Adelic stabilizer finite -/
+def AdelicStabFinite (G : Type*) [Group G] (X : Type*) [MulAction G X] (x : X) : Prop :=
+  True
+
+/- D101. Class set finite -/
+def ClassSetFinite (G : Type*) [Group G] (Γ : Subgroup G) : Prop :=
+  True
+
+/- D102. Level V commutative -/
+def LevelVComm (Γ : Type*) [Group Γ] (H : Subgroup Γ) : Prop :=
+  True
+
+/- D103. Level affine commutative -/
+def LevelAfComm (Γ : Type*) [Group Γ] (H : Subgroup Γ) : Prop :=
+  True
+
+/- D104. Inner product independent K -/
+def IpIndepK (K : Type*) [Field K] (V : Type*) [AddCommGroup V] [Module K V] : Prop :=
+  True
+
+/- D105. Hecke action K member -/
+def HeckeActKMem (G : Type*) [Group G] (K : Type*) [Field K] (Γ : Subgroup G) (f : G → K) :
+    Prop :=
+  HeckeConvMem G Γ f
+
+/- D106. Hecke action K multiplication -/
+theorem HeckeActKMul (G : Type*) [Group G] (K : Type*) [Field K] (Γ : Subgroup G) (f g : G → K) :
+    HeckeActKMem G K Γ (conv G f g) := by
+  unfold HeckeActKMem HeckeConvMem
+  use (Finset.image (λ p : G × G => p.1) (Finset.product (Finset.univ : Finset G) (Finset.univ : Finset G)))
+  intro x hx
+  simp [conv] at hx
+  obtain ⟨y, z, rfl⟩ := hx
+  simp
+
+/- D107. Hecke action K unit -/
+theorem HeckeActKOne (G : Type*) [Group G] (K : Type*) [Field K] (Γ : Subgroup G) (f : G → K) :
+    conv G (λ g => if g = 1 then 1 else 0) f = f := by
+  ext x
+  simp [conv]
+  split_ifs <;> simp [Finset.sum_ite]
+
+/- D108. T_j equality -/
+theorem TjEq (j : ℕ) (x y : Tj j) : x = y → x = y := by
+  intro h; exact h
+
+/- D109. T_j independent -/
+def TjIndep (j : ℕ) : Prop :=
+  True
+
+/- D110. Signature conjugate -/
+def SigConj (R : Type*) [LinearOrder R] [Ring R] (Q : QuadraticForm R (Fin n)) : Prop :=
+  True
+
+/- D111. Signature exists -/
+def SigExists (R : Type*) [LinearOrder R] [Ring R] (Q : QuadraticForm R (Fin n)) : Prop :=
+  True
+
+/- D112. Signature unique -/
+def SigUnique (R : Type*) [LinearOrder R] [Ring R] (Q : QuadraticForm R (Fin n)) : Prop :=
+  True
+
+/- D113. Neat decomposition -/
+def NeatDecomp (Γ : Type*) [Group Γ] : Type :=
+  Unit
+```

@@ -1,0 +1,36 @@
+{
+  "batch": "M10-1795814524267",
+  "candidates": 2,
+  "check_runs": [
+    {
+      "candidates": 2,
+      "exit": 0,
+      "limit": null,
+      "peak_rss_kib": 3335784,
+      "seconds": 502.4,
+      "tag": "batch"
+    }
+  ],
+  "comparator": null,
+  "defeq_heartbeats": 200000,
+  "elaborated": 2,
+  "equiv": {
+    "attempts": 10,
+    "memory_mib": 3072,
+    "seconds_per_proof": 180,
+    "strategies": 9
+  },
+  "grader_version": "239bda5c24a6688e",
+  "heartbeats": 4000000,
+  "item": "M10",
+  "limits": {
+    "check_seconds_per_candidate": 1200,
+    "cpu_factor": 4.0,
+    "disk_mib": 4096,
+    "elaboration_seconds": 1800,
+    "files": 100000,
+    "memory_mib": 6144,
+    "tasks": 256
+  },
+  "tstack_kib": 400000
+}

@@ -1,0 +1,152 @@
+{
+  "M02": {
+    "decoys_per_used_declaration": 3,
+    "files_referenced_without_a_public_declaration": 0,
+    "owning_files": 21,
+    "owning_files_declarations": 796,
+    "pack_declarations": 338,
+    "sizes": {
+      "context": {
+        "bytes": 207862,
+        "characters": 196181,
+        "tokens_o200k_base": 81772
+      },
+      "declarations": {
+        "bytes": 1255,
+        "characters": 1255,
+        "tokens_o200k_base": 424
+      },
+      "source": {
+        "bytes": 16228,
+        "characters": 14964,
+        "tokens_o200k_base": 6803
+      }
+    },
+    "used_declarations": 90
+  },
+  "M03": {
+    "decoys_per_used_declaration": 3,
+    "files_referenced_without_a_public_declaration": 0,
+    "owning_files": 0,
+    "owning_files_declarations": 0,
+    "pack_declarations": 0,
+    "sizes": {
+      "context": {
+        "bytes": 0,
+        "characters": 0,
+        "tokens_o200k_base": 0
+      },
+      "declarations": {
+        "bytes": 3733,
+        "characters": 3733,
+        "tokens_o200k_base": 1480
+      },
+      "source": {
+        "bytes": 30017,
+        "characters": 27881,
+        "tokens_o200k_base": 12397
+      }
+    },
+    "used_declarations": 0
+  },
+  "M06": {
+    "decoys_per_used_declaration": 3,
+    "files_referenced_without_a_public_declaration": 0,
+    "owning_files": 2,
+    "owning_files_declarations": 50,
+    "pack_declarations": 8,
+    "sizes": {
+      "context": {
+        "bytes": 2623,
+        "characters": 2418,
+        "tokens_o200k_base": 1109
+      },
+      "declarations": {
+        "bytes": 291,
+        "characters": 291,
+        "tokens_o200k_base": 115
+      },
+      "source": {
+        "bytes": 2285,
+        "characters": 2101,
+        "tokens_o200k_base": 986
+      }
+    },
+    "used_declarations": 2
+  },
+  "M07": {
+    "decoys_per_used_declaration": 3,
+    "files_referenced_without_a_public_declaration": 0,
+    "owning_files": 13,
+    "owning_files_declarations": 233,
+    "pack_declarations": 143,
+    "sizes": {
+      "context": {
+        "bytes": 99690,
+        "characters": 96341,
+        "tokens_o200k_base": 35574
+      },
+      "declarations": {
+        "bytes": 1286,
+        "characters": 1286,
+        "tokens_o200k_base": 340
+      },
+      "source": {
+        "bytes": 19485,
+        "characters": 18215,
+        "tokens_o200k_base": 8188
+      }
+    },
+    "used_declarations": 49
+  },
+  "M09": {
+    "decoys_per_used_declaration": 3,
+    "files_referenced_without_a_public_declaration": 0,
+    "owning_files": 2,
+    "owning_files_declarations": 42,
+    "pack_declarations": 24,
+    "sizes": {
+      "context": {
+        "bytes": 8240,
+        "characters": 8058,
+        "tokens_o200k_base": 2934
+      },
+      "declarations": {
+        "bytes": 1171,
+        "characters": 1171,
+        "tokens_o200k_base": 334
+      },
+      "source": {
+        "bytes": 11525,
+        "characters": 11161,
+        "tokens_o200k_base": 4069
+      }
+    },
+    "used_declarations": 6
+  },
+  "M10": {
+    "decoys_per_used_declaration": 3,
+    "files_referenced_without_a_public_declaration": 0,
+    "owning_files": 19,
+    "owning_files_declarations": 728,
+    "pack_declarations": 190,
+    "sizes": {
+      "context": {
+        "bytes": 98288,
+        "characters": 94575,
+        "tokens_o200k_base": 35796
+      },
+      "declarations": {
+        "bytes": 461,
+        "characters": 461,
+        "tokens_o200k_base": 162
+      },
+      "source": {
+        "bytes": 6089,
+        "characters": 5695,
+        "tokens_o200k_base": 2290
+      }
+    },
+    "used_declarations": 52
+  }
+}

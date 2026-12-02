@@ -1,0 +1,550 @@
+{
+  "all_checks_pass": true,
+  "archive": {
+    "import_lines": 909822,
+    "imported_names": 909822,
+    "modules_missing_from_rosetta_imports": 0,
+    "modules_whose_full_imports_differ_from_rosetta": 0,
+    "modules_whose_project_imports_differ_from_rosetta": 0,
+    "project_lean_files": 175187
+  },
+  "heads": {
+    "archive": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "rosetta": "c336b98c7459dea5d7e3199f7d5433e2414e2ac8"
+  },
+  "items": [
+    {
+      "anchor": "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter",
+      "anchor_kind": "theorem",
+      "anchor_line_text": "theorem galoisLocalGlobalStrong_recParameter : UpperTheory.GalStar.Row0b recT := galoisRepresentations_of_thetaLift UpperTheory.TP.K.tLiftK",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "theorem",
+        "anchor_line": 6,
+        "anchor_short_name": "galoisLocalGlobalStrong_recParameter",
+        "closure": 66167,
+        "file_name": "RowSrc.lean",
+        "lines": 8,
+        "private_declarations": 0,
+        "public_declarations": 1
+      },
+      "found": {
+        "anchor_kind": "theorem",
+        "anchor_line": 6,
+        "anchor_short_name": "galoisLocalGlobalStrong_recParameter",
+        "bytes": 433,
+        "closure": 66167,
+        "file_name": "RowSrc.lean",
+        "lines": 8
+      },
+      "id": "M01",
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.RowSrc",
+      "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean",
+      "sha256": "0cfbca6cb7d1da543ee9d24c30faeeb3f68838f91c4f6c2c0e682e025c8b9a44",
+      "spine_anchor_line": 6,
+      "spine_rank": 1
+    },
+    {
+      "anchor": "Formalism.BasicNotions.Loc.GoodCoef",
+      "anchor_kind": "def",
+      "anchor_line_text": "def GoodCoef (N : ℕ) (LL : FinExt l) : Prop := ∀ x : Om l, x ^ Nat.lcm l N = 1 → x ∈ LL.1",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "def",
+        "anchor_line": 28,
+        "anchor_short_name": "GoodCoef",
+        "closure": 189,
+        "file_name": "RhoDetPrimeEqMuTildeMulChiPow.lean",
+        "lines": 393,
+        "private_declarations": 0,
+        "public_declarations": 27
+      },
+      "found": {
+        "anchor_kind": "def",
+        "anchor_line": 28,
+        "anchor_short_name": "GoodCoef",
+        "bytes": 17018,
+        "closure": 189,
+        "file_name": "RhoDetPrimeEqMuTildeMulChiPow.lean",
+        "lines": 393
+      },
+      "id": "M02",
+      "module": "Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow",
+      "path": "src/Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean",
+      "sha256": "b31bcce565741e65c97db0341916d5fafcf416c19a1b02515143c9537ed11691",
+      "spine_anchor_line": 28,
+      "spine_rank": 3
+    },
+    {
+      "anchor": "Formalism.UG.hform",
+      "anchor_kind": "def",
+      "anchor_line_text": "def hform (σ : A →+* A) (J : Matrix n n A) (x y : n → A) : A := ∑ i, ∑ j, σ (x i) * J i j * y j",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "def",
+        "anchor_line": 17,
+        "anchor_short_name": "hform",
+        "closure": 0,
+        "file_name": "Statement.lean",
+        "lines": 604,
+        "private_declarations": 0,
+        "public_declarations": 113
+      },
+      "found": {
+        "anchor_kind": "def",
+        "anchor_line": 17,
+        "anchor_short_name": "hform",
+        "bytes": 30033,
+        "closure": 0,
+        "file_name": "Statement.lean",
+        "lines": 604
+      },
+      "id": "M03",
+      "module": "Formalism.SatakeDualWeyl.Statement",
+      "path": "src/Formalism/SatakeDualWeyl/Statement.lean",
+      "sha256": "ff0b4971b2c44e6b9eeac44013ff35e5aeb7a126a87d7640d2fd72277147696c",
+      "spine_anchor_line": 17,
+      "spine_rank": 14
+    },
+    {
+      "anchor": "rhOfAll",
+      "anchor_kind": "theorem",
+      "anchor_line_text": "theorem rhOfAll : RiemannHypothesis := Formalism.VW.rh_of_every allChi",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "theorem",
+        "anchor_line": 9,
+        "anchor_short_name": "rhOfAll",
+        "closure": 175178,
+        "file_name": "MainTheorems.lean",
+        "lines": 16,
+        "private_declarations": 0,
+        "public_declarations": 4
+      },
+      "found": {
+        "anchor_kind": "theorem",
+        "anchor_line": 9,
+        "anchor_short_name": "rhOfAll",
+        "bytes": 740,
+        "closure": 175178,
+        "file_name": "MainTheorems.lean",
+        "lines": 16
+      },
+      "id": "M04",
+      "module": "Supplements.Kernels.MainTheorems",
+      "path": "src/Supplements/Kernels/MainTheorems.lean",
+      "sha256": "1e734200b9b6a6d2a968743bd0c433d614bd6606cf538ac6d4f0ff70044dde53",
+      "spine_anchor_line": 9,
+      "spine_rank": 16
+    },
+    {
+      "anchor": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+      "anchor_kind": "theorem",
+      "anchor_line_text": "theorem UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) (hV : UpperTheory.Top.VWin) : UpperTheory.EveryCharacter :=",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "theorem",
+        "anchor_line": 810,
+        "anchor_short_name": "every_character_of_literature_of_vWin",
+        "bytes": 97393,
+        "closure": 151285,
+        "file_name": "EveryCharacterOfLiteratureOfVWin.lean",
+        "lines": 814,
+        "private_declarations": 0,
+        "public_declarations": 196
+      },
+      "found": {
+        "anchor_kind": "theorem",
+        "anchor_line": 810,
+        "anchor_short_name": "every_character_of_literature_of_vWin",
+        "bytes": 97393,
+        "closure": 151285,
+        "file_name": "EveryCharacterOfLiteratureOfVWin.lean",
+        "lines": 814
+      },
+      "id": "M05",
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin",
+      "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean",
+      "sha256": "246b74eeb03dae250c45b46c155b3590cb53c2bac86f5e35f4b74338db487068",
+      "spine_anchor_line": 810,
+      "spine_rank": 19
+    },
+    {
+      "anchor": "Formalism.REAL.qdet",
+      "anchor_kind": "def",
+      "anchor_line_text": "def qdet {A : Type*} [Ring A] [Algebra ℂ A] {n : ℕ} (E : Fin n → Fin n → A) (u : ℂ) : A :=",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "def",
+        "anchor_line": 17,
+        "anchor_short_name": "qdet",
+        "closure": 2,
+        "file_name": "StatementE.lean",
+        "lines": 52,
+        "private_declarations": 0,
+        "public_declarations": 9
+      },
+      "found": {
+        "anchor_kind": "def",
+        "anchor_line": 17,
+        "anchor_short_name": "qdet",
+        "bytes": 2332,
+        "closure": 2,
+        "file_name": "StatementE.lean",
+        "lines": 52
+      },
+      "id": "M06",
+      "module": "Formalism.RealPlaceAnalysis.StatementE",
+      "path": "src/Formalism/RealPlaceAnalysis/StatementE.lean",
+      "sha256": "3b60de5092e93a6eaba57b08e06bc0726b713f1d2c4d0d6bc1724497597fce01",
+      "spine_anchor_line": 17,
+      "spine_rank": 97
+    },
+    {
+      "anchor": "ReciprocityTheory.ChartRestriction.G.Geo.Tor.pull_isLB",
+      "anchor_kind": "theorem",
+      "anchor_line_text": "theorem pull_isLB {L : LB X} (hL : L.IsLB) (F : Y ⟶ X) : (L.pull F).IsLB where",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "theorem",
+        "anchor_line": 102,
+        "anchor_short_name": "pull_isLB",
+        "closure": 51,
+        "file_name": "BCTools.lean",
+        "lines": 324,
+        "private_declarations": 6,
+        "public_declarations": 18
+      },
+      "found": {
+        "anchor_kind": "theorem",
+        "anchor_line": 102,
+        "anchor_short_name": "pull_isLB",
+        "bytes": 19691,
+        "closure": 51,
+        "file_name": "BCTools.lean",
+        "lines": 324
+      },
+      "id": "M07",
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.BCTools",
+      "path": "src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/ToroidalCompactification/BCTools.lean",
+      "sha256": "7af49b9d846c2f7c11f34edd54becbf3c7fa11a485e80aad45cf54347cfed380",
+      "spine_anchor_line": 102,
+      "spine_rank": 107
+    },
+    {
+      "anchor": "GlobalTheory.arithHilbertSamuel_of_principalisation",
+      "anchor_kind": "theorem",
+      "anchor_line_text": "theorem arithHilbertSamuel_of_principalisation :",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "theorem",
+        "anchor_line": 11,
+        "anchor_short_name": "arithHilbertSamuel_of_principalisation",
+        "closure": 20335,
+        "file_name": "ArithHilbertSamuelOfPrincipalisation.lean",
+        "lines": 16,
+        "private_declarations": 0,
+        "public_declarations": 1
+      },
+      "found": {
+        "anchor_kind": "theorem",
+        "anchor_line": 11,
+        "anchor_short_name": "arithHilbertSamuel_of_principalisation",
+        "bytes": 1013,
+        "closure": 20335,
+        "file_name": "ArithHilbertSamuelOfPrincipalisation.lean",
+        "lines": 16
+      },
+      "id": "M08",
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ArithHilbertSamuelOfPrincipalisation",
+      "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ArithHilbertSamuelOfPrincipalisation.lean",
+      "sha256": "8ac08cd84738b4c5e2787ed7614013822e1b0f2e8cba2a3d1012c5f8bfacf367",
+      "spine_anchor_line": 11,
+      "spine_rank": 108
+    },
+    {
+      "anchor": "GlobalTheory.SplitFlip.isOpen_KO",
+      "anchor_kind": "theorem",
+      "anchor_line_text": "theorem isOpen_KO : IsOpen (KO k n : Set (GL n k)) := by",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "theorem",
+        "anchor_line": 67,
+        "anchor_short_name": "isOpen_KO",
+        "closure": 2,
+        "file_name": "T2SpaceGeneralLinearGroup.lean",
+        "lines": 213,
+        "private_declarations": 0,
+        "public_declarations": 22
+      },
+      "found": {
+        "anchor_kind": "theorem",
+        "anchor_line": 67,
+        "anchor_short_name": "isOpen_KO",
+        "bytes": 11636,
+        "closure": 2,
+        "file_name": "T2SpaceGeneralLinearGroup.lean",
+        "lines": 213
+      },
+      "id": "M09",
+      "module": "Development.AbelianVarietyTheory.Definitions.Divisors.T2SpaceGeneralLinearGroup",
+      "path": "src/Development/AbelianVarietyTheory/Definitions/Divisors/T2SpaceGeneralLinearGroup.lean",
+      "sha256": "a2402143ca30413553866c281062b110f03f20072ee7542701d7fb5659aab4a5",
+      "spine_anchor_line": 67,
+      "spine_rank": 185
+    },
+    {
+      "anchor": "UpperTheory.Zero.LLC.IsRecT",
+      "anchor_kind": "def",
+      "anchor_line_text": "def IsRecT (rc : IrrGL (w.adicCompletion E) → WD h) : Prop := ∃ a ha, LawsT (h := h) a ha rc",
+      "checks": {
+        "anchor_declared_once_in_source": true,
+        "anchor_keyword_matches_spine_kind": true,
+        "anchor_kind": true,
+        "anchor_line": true,
+        "anchor_line_matches_spine": true,
+        "anchor_short_name": true,
+        "bytes_match_inventory": true,
+        "closure": true,
+        "closure_matches_rosetta_graph": true,
+        "file_name": true,
+        "lines": true,
+        "lines_match_inventory": true,
+        "sha256_matches_inventory": true
+      },
+      "expected": {
+        "anchor_kind": "def",
+        "anchor_line": 76,
+        "anchor_short_name": "IsRecT",
+        "closure": 1063,
+        "file_name": "IsRecTOfIsRec.lean",
+        "lines": 116,
+        "private_declarations": 0,
+        "public_declarations": 11
+      },
+      "found": {
+        "anchor_kind": "def",
+        "anchor_line": 76,
+        "anchor_short_name": "IsRecT",
+        "bytes": 6283,
+        "closure": 1063,
+        "file_name": "IsRecTOfIsRec.lean",
+        "lines": 116
+      },
+      "id": "M10",
+      "module": "Development.AutomorphicArithmetic.Foundations.LocalLanglands.IsRecTOfIsRec",
+      "path": "src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/IsRecTOfIsRec.lean",
+      "sha256": "4054d69535a55b8df339dee1ed766d38cb271ae87ce6033a8e0195ac577d9931",
+      "spine_anchor_line": 76,
+      "spine_rank": 195
+    }
+  ],
+  "phases": [
+    {
+      "expected_modules": 1116,
+      "items": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M09",
+        "M10"
+      ],
+      "match": true,
+      "matches_rosetta_graph": true,
+      "modules": 1116,
+      "name": "A"
+    },
+    {
+      "expected_modules": 20395,
+      "items": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M08"
+      ],
+      "match": true,
+      "matches_rosetta_graph": true,
+      "modules": 20395,
+      "name": "B1"
+    },
+    {
+      "expected_modules": 70203,
+      "items": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M08",
+        "M01"
+      ],
+      "match": true,
+      "matches_rosetta_graph": true,
+      "modules": 70203,
+      "name": "B2"
+    },
+    {
+      "expected_modules": 175179,
+      "items": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M08",
+        "M01",
+        "M04",
+        "M05"
+      ],
+      "match": true,
+      "matches_rosetta_graph": true,
+      "modules": 175179,
+      "name": "B3"
+    }
+  ],
+  "totals": {
+    "bytes": 186572,
+    "lines": 2556
+  },
+  "totals_expected": {
+    "bytes": 186572,
+    "lines": 2556
+  },
+  "totals_match": {
+    "bytes": true,
+    "lines": true
+  }
+}

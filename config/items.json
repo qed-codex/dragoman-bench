@@ -1,0 +1,206 @@
+{
+  "items": [
+    {
+      "id": "M01",
+      "spine_rank": 1,
+      "expected": {
+        "file_name": "RowSrc.lean",
+        "anchor_kind": "theorem",
+        "anchor_short_name": "galoisLocalGlobalStrong_recParameter",
+        "lines": 8,
+        "anchor_line": 6,
+        "closure": 66167,
+        "public_declarations": 1,
+        "private_declarations": 0
+      }
+    },
+    {
+      "id": "M02",
+      "spine_rank": 3,
+      "expected": {
+        "file_name": "RhoDetPrimeEqMuTildeMulChiPow.lean",
+        "anchor_kind": "def",
+        "anchor_short_name": "GoodCoef",
+        "lines": 393,
+        "anchor_line": 28,
+        "closure": 189,
+        "public_declarations": 27,
+        "private_declarations": 0
+      }
+    },
+    {
+      "id": "M03",
+      "spine_rank": 14,
+      "expected": {
+        "file_name": "Statement.lean",
+        "anchor_kind": "def",
+        "anchor_short_name": "hform",
+        "lines": 604,
+        "anchor_line": 17,
+        "closure": 0,
+        "public_declarations": 113,
+        "private_declarations": 0
+      }
+    },
+    {
+      "id": "M04",
+      "spine_rank": 16,
+      "expected": {
+        "file_name": "MainTheorems.lean",
+        "anchor_kind": "theorem",
+        "anchor_short_name": "rhOfAll",
+        "lines": 16,
+        "anchor_line": 9,
+        "closure": 175178,
+        "public_declarations": 4,
+        "private_declarations": 0
+      }
+    },
+    {
+      "id": "M05",
+      "spine_rank": 19,
+      "expected": {
+        "file_name": "EveryCharacterOfLiteratureOfVWin.lean",
+        "anchor_kind": "theorem",
+        "anchor_short_name": "every_character_of_literature_of_vWin",
+        "lines": 814,
+        "anchor_line": 810,
+        "closure": 151285,
+        "bytes": 97393,
+        "public_declarations": 196,
+        "private_declarations": 0
+      }
+    },
+    {
+      "id": "M06",
+      "spine_rank": 97,
+      "expected": {
+        "file_name": "StatementE.lean",
+        "anchor_kind": "def",
+        "anchor_short_name": "qdet",
+        "lines": 52,
+        "anchor_line": 17,
+        "closure": 2,
+        "public_declarations": 9,
+        "private_declarations": 0
+      }
+    },
+    {
+      "id": "M07",
+      "spine_rank": 107,
+      "expected": {
+        "file_name": "BCTools.lean",
+        "anchor_kind": "theorem",
+        "anchor_short_name": "pull_isLB",
+        "lines": 324,
+        "anchor_line": 102,
+        "closure": 51,
+        "public_declarations": 18,
+        "private_declarations": 6
+      }
+    },
+    {
+      "id": "M08",
+      "spine_rank": 108,
+      "expected": {
+        "file_name": "ArithHilbertSamuelOfPrincipalisation.lean",
+        "anchor_kind": "theorem",
+        "anchor_short_name": "arithHilbertSamuel_of_principalisation",
+        "lines": 16,
+        "anchor_line": 11,
+        "closure": 20335,
+        "public_declarations": 1,
+        "private_declarations": 0
+      }
+    },
+    {
+      "id": "M09",
+      "spine_rank": 185,
+      "expected": {
+        "file_name": "T2SpaceGeneralLinearGroup.lean",
+        "anchor_kind": "theorem",
+        "anchor_short_name": "isOpen_KO",
+        "lines": 213,
+        "anchor_line": 67,
+        "closure": 2,
+        "public_declarations": 22,
+        "private_declarations": 0
+      }
+    },
+    {
+      "id": "M10",
+      "spine_rank": 195,
+      "expected": {
+        "file_name": "IsRecTOfIsRec.lean",
+        "anchor_kind": "def",
+        "anchor_short_name": "IsRecT",
+        "lines": 116,
+        "anchor_line": 76,
+        "closure": 1063,
+        "public_declarations": 11,
+        "private_declarations": 0
+      }
+    }
+  ],
+  "totals_expected": {
+    "lines": 2556,
+    "bytes": 186572
+  },
+  "phases": [
+    {
+      "name": "A",
+      "items": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M09",
+        "M10"
+      ],
+      "expected_modules": 1116
+    },
+    {
+      "name": "B1",
+      "items": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M08"
+      ],
+      "expected_modules": 20395
+    },
+    {
+      "name": "B2",
+      "items": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M08",
+        "M01"
+      ],
+      "expected_modules": 70203
+    },
+    {
+      "name": "B3",
+      "items": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M08",
+        "M01",
+        "M04",
+        "M05"
+      ],
+      "expected_modules": 175179
+    }
+  ]
+}

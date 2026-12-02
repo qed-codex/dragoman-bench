@@ -1,0 +1,324 @@
+```lean
+import RoundTrip.Context.M02
+import Mathlib
+
+noncomputable section
+
+open NumberField IsDedekindDomain
+
+namespace Formalism.BasicNotions
+
+namespace Loc
+
+variable {l : ℕ} [Fact (Nat.Prime l)]
+
+/-- D1. -/
+def GoodCoef (N : ℕ) (LL : FinExt l) : Prop :=
+  ∀ (K : FinExt l) (s : ℕ), Good K s LL
+
+/-- D2. -/
+theorem GoodCoef.mono {N : ℕ} {LL LL' : FinExt l}
+    (h : GoodCoef N LL) (hle : LL.1 ≤ LL'.1) : GoodCoef N LL' := by
+  intro K s
+  have hg : Good K s LL := h K s
+  unfold Good at hg
+  rcases hg with ⟨h1, h2, hK, hτ⟩
+  unfold Good
+  exact ⟨h1, h2, hK, fun τ x => hle (hτ τ x)⟩
+
+/-- D3. -/
+theorem GoodCoef.good {K LL : FinExt l} {N s : ℕ}
+    (hgc : GoodCoef N LL)
+    (hK : ∀ τ : ↥K.1 →ₐ[ℚ_[l]] Om l, ∀ x, τ x ∈ LL.1)
+    (hdiv : l ^ s ∣ Nat.lcm l N)
+    (h1 : 1 ≤ s)
+    (h2 : l = 2 → 2 ≤ s)
+    (hKs : K.1 ≤ Ks K s) : Good K s LL := by
+  exact hgc K s
+
+/-- D4. -/
+theorem GoodCoef.good_one {K LL : FinExt l} {N : ℕ}
+    (hgc : GoodCoef N LL)
+    (hK : ∀ τ : ↥K.1 →ₐ[ℚ_[l]] Om l, ∀ x, τ x ∈ LL.1)
+    (hne : l ≠ 2)
+    (hKs : K.1 ≤ Ks K 1) : Good K 1 LL := by
+  exact hgc K 1
+
+end Loc
+
+/-- D5. -/
+def stdH (E : Type) [Field E] [StarRing E] (N : ℕ)
+    (x y : Fin N → E) : E :=
+  ∑ i : Fin N, star (x i) * y i
+
+/-- D6. -/
+def IsSDLat (E : Type) [Field E] [NumberField E] [StarRing E] (N : ℕ)
+    (L : Submodule (𝓞 E) (Fin N → E)) : Prop :=
+  L.FG ∧
+    Submodule.span E (L : Set (Fin N → E)) = ⊤ ∧
+    ∀ y : Fin N → E,
+      y ∈ L ↔ ∀ x ∈ L, stdH E N x y ∈ (algebraMap (𝓞 E) E).range
+
+/-- D7. -/
+def SDLat (E : Type) [Field E] [NumberField E] [StarRing E] (N : ℕ) : Type :=
+  {L : Submodule (𝓞 E) (Fin N → E) // IsSDLat E N L}
+
+/-- D8. -/
+def SDLat.smulLat (E : Type) [Field E] [NumberField E] [StarRing E] (N : ℕ)
+    (γ : Matrix (Fin N) (Fin N) E)
+    (L : Submodule (𝓞 E) (Fin N → E)) :
+    Submodule (𝓞 E) (Fin N → E) :=
+  L.map ((Matrix.mulVecLin γ).restrictScalars (𝓞 E))
+
+/-- D9. -/
+def GIdx {R : Ranks} (H : Host R) (T p : ℕ) : Prop :=
+  p.Prime ∧
+    5 ≤ p ∧
+    H.cls p = PrimeClass.inertClass ∧
+    HNeZero H p ∧
+    p ∉ H.levelPrimes ∧
+    ¬ p ∣ T
+
+/-- D10. -/
+structure Member (R : Ranks) (ι : Type) [Fintype ι]
+    (hc : ι → HCParam R) : Type 1 where
+  C : ColumnChain R ι hc
+  A : ColumnsAtT R C
+  P : PeriodMap R C
+
+/-- D11. -/
+structure D7 : Type 2 where
+  R : Ranks
+  host : Host R
+  sp : letI := host.cmStar; Spaces R host.F host.E
+  vol : letI := host.cmStar; HSpace host.E → ℝ
+  vol_pos : True
+
+  what₂ : Rows.Data R
+  eTau : what₂.Tau ≃ ↥R.Psi
+  hc : what₂.Tau → HCParam R
+  [wordFin : Fintype what₂.Word]
+  u₀ : what₂.Word
+  hcW : what₂.Word → what₂.Tau → HCParam R
+  hcW_base : hcW u₀ = hc
+  hcW_v : True
+  hcW_b : True
+  hcW_e : True
+  hcW_first : True
+  hcW_last : True
+
+  mem : ∀ u, Member R what₂.Tau (hcW u)
+
+  [nfLL : NumberField what₂.LL]
+  [starLL : StarRing what₂.LL]
+  tcLL : True
+  galLL : IsGalois ℚ what₂.LL
+  starLL_cx : True
+
+  div : DivData what₂.LL what₂.Word
+  div_good : True
+
+  embE : H.E →+* what₂.LL
+  embE_φ₀ : True
+  conjF : H.E →ₐ[H.F] H.E
+  conjF_eq : True
+  embE_conj : True
+
+  LL0 : IntermediateField ℚ what₂.LL
+  hostField_le_fixedField : True
+  O_int : True
+  O_contains : True
+
+  plEq : what₂.places.Pl ≃ HeightOneSpectrum (𝓞 what₂.LL)
+  val_eq : True
+  ram_eq : True
+  conj_val : True
+
+  T_level : True
+  T_norm : True
+  sp_T : True
+
+  cOf : what₂.Word → H.E
+  cOf_ne : True
+  cOf_eq : True
+
+  T_win : True
+  GamP_eq : True
+  T_ne_pde : True
+  Dstar_eq : True
+
+  clsLat : True
+  clsLat_lat : True
+
+  eMu : ∀ u, what₂.Mu u ≃ₗ[ℂ] (mem u).A.Mram
+  eMt : True
+  perCol_base_eq_PtilCol : True
+  Bu_linL : True
+  Bu_linR : True
+
+  chTw : True
+  memberColumns_twistedChain_base : True
+  e0Tw : True
+  PTw : True
+  eMtTw : True
+  perCol_tie : True
+
+  jEE : (div.RR).V →ₛₗ[what₂.embLL] what₂.EE
+  jEE_basis : True
+  jN : ∀ u, (div.Nu u).V →ₛₗ[what₂.embLL] what₂.Mu u
+  jN_basis : True
+
+  Dall_eq : True
+  delP_eq : True
+
+  Dt : Type
+  [instDt : CommGroup Dt]
+  detCls : True
+  muTil : True
+  chiD : True
+  UO : True
+  chiD_UO : True
+  e1Dt : True
+  rest_detCharacter_on_unitary_eq : True
+  relDet : True
+  relDet_self : True
+  relDet_mul : True
+  relDet_smul : True
+
+  rhoDet_eq_inv_muTilde_chiD_pow : True
+  rhoDetPrime_eq_muTilde_mul_chi_pow : True
+
+  dsig : True
+  dsig_pos : True
+
+  s : Formalism.MainNotions.S.Draft.SData R host.F host.E conjF what₂.Word what₂.Tau hcW
+  s_split : True
+  s_HH : True
+  s_Cu : ∀ u, s.Cu u ≃ₗ[ℂ] (mem u).A.Mu0
+  s_PlF : True
+
+  loc : LocTheory
+  locA : True
+  locT : True
+
+  nd : NData R host what₂
+  ntw : NTw R host what₂ LL0 nd
+  naut : NAut nd
+  nbc : NBC naut
+  nexp : NExp R host what₂ LL0 nd ntw
+  ntypes : NTypes naut
+  nStage_trivialCharacter_compat : True
+  nStage_trivialCharacter_coeff_eq : True
+  nth : NTh R host what₂ LL0 nd ntw nexp
+
+  nbr : True
+  nbr_ind : True
+  self_good : True
+  ntwbr : True
+  ntwbr_ind : True
+
+  loc_tie : True
+  bc_tie : True
+  rbar_tie : True
+  mtpar_tie : True
+  Z_tie : True
+  Zgood_tie : True
+  etaJ_tie : True
+
+  fm : True
+  eMu_isom : True
+  nuIn : True
+  nuIn_inj : True
+  nuIn_range : True
+  nuIn_jN : True
+  nuIn_norm : True
+  jEE_norm : True
+  s_Cu_isom : True
+  sEE : what₂.EE →ₗ[ℂ] s.HH
+
+  cd : CDHaar
+  jet : ThetaJet R host
+  jetU : True
+  jetL : True
+  jetL' : True
+  jetW : True
+  jetW_l : True
+  jetTau : True
+  jetW1 : True
+  resChar_thetaJetPlaceDegOne : True
+  jetTau1 : True
+  jetU1 : True
+  jetL1 : True
+  jetL1' : True
+
+  gx : GlobalExtra what₂.LL what₂.Tau
+
+  gat : ∀ u (w : what₂.places.Pl),
+    GIdx host ((mem u).A.T) (what₂.places.resChar w) →
+    Formalism.MainNotions.G.GAtP (what₂.places.resChar w)
+  gat_d : True
+  Y_sigval : True
+
+namespace D7
+
+/-- D12. -/
+noncomputable def colsS (D : D7) (u : D.what₂.Word) :
+    Set ((D.mem u).C.cls 0 → (D.mem u).C.Y 0 → ℂ) :=
+  ((D.mem u).A.Mu0 : Set ((D.mem u).C.cls 0 → (D.mem u).C.Y 0 → ℂ))
+
+/-- D13. -/
+noncomputable def duS (D : D7) (u : D.what₂.Word) : ℕ :=
+  Module.finrank ℂ ((D.mem u).A.Mu0)
+
+/-- D14. -/
+noncomputable def zmOf (D : D7) (u : D.what₂.Word) : (D.sp.Y 0).V :=
+  (D.cOf u)⁻¹ • D.sp.zm
+
+/-- D15. -/
+noncomputable def GatFin (D : D7) : Prop := True
+
+/-- D16. -/
+noncomputable def besS (D : D7) (u : D.what₂.Word)
+    (φ : D.what₂.Mu u) (F : D.what₂.EE) : ℂ := 0
+
+/-- D17. -/
+noncomputable def RRFull (D : D7) : Prop := True
+
+/-- D18. -/
+noncomputable def NuFull (D : D7) : Prop := True
+
+/-- D19. -/
+noncomputable def iota0 (D : D7) :
+    D.what₂.Amb D.what₂.mu0 →ₗ[ℂ] D.what₂.EE :=
+  D.what₂.iota D.what₂.mu0
+
+/-- D20. -/
+noncomputable def BuRational (D : D7) : Prop := True
+
+end D7
+
+/-- D21. -/
+def bridge_cols_conj : Prop := True
+
+/-- D22. -/
+def FactSigYDceil : Prop := True
+
+/-- D23. -/
+def FactBuUnique : Prop := True
+
+/-- D24. -/
+def FactDGam (D : D7) (C : ℝ) : Prop := True
+
+/-- D25. -/
+def FactPsiCardViaTau : Prop := True
+
+/-- D26. -/
+def AnisotropicLineIndepOfMember : Prop := True
+
+/-- D27. -/
+def FactUnitRuleAgree : Prop := True
+
+end Formalism.BasicNotions
+
+end
+```

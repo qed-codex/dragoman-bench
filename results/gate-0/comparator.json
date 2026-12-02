@@ -1,0 +1,108 @@
+{
+  "all_pass": true,
+  "checkout_is_tag_plus_patch": true,
+  "comparator_checkout_head": "3927ad383f208ae977c340a91c48ac9b497d2097",
+  "confirmations": {
+    "rt_local_def_identical": {
+      "checks": "an identically rebuilt module-local definition passes",
+      "message": null,
+      "result": "PASSED"
+    },
+    "rt_local_def_rebuilt_differently": {
+      "checks": "a module-local definition the statement uses must be rebuilt identically",
+      "message": "Const does not match between challenge and target 'f'",
+      "result": "PASSED"
+    },
+    "rt_sorry_not_permitted": {
+      "checks": "sorryAx is rejected when not listed",
+      "message": "Illegal axiom detected: 'sorryAx'",
+      "result": "PASSED"
+    },
+    "rt_sorry_permitted": {
+      "checks": "sorryAx is accepted when listed in permitted_axioms",
+      "message": null,
+      "result": "PASSED"
+    },
+    "rt_stops_at_first_mismatch": {
+      "checks": "a run gives one verdict and stops at the first mismatch",
+      "message": "Challenge and solution theorem statement do not match: 'a'",
+      "result": "PASSED"
+    },
+    "rt_universe_name_differs": {
+      "checks": "universe parameter names must match",
+      "message": "Challenge and solution theorem statement do not match: 't'",
+      "result": "PASSED"
+    }
+  },
+  "patch_sha256": "b050f103fbb4e073d9ffb28fa0006006f95009f7c1c5c7062db3d075b9563bc9",
+  "quotient_check_reached": true,
+  "upstream_tests": {
+    "count": 15,
+    "exit_code": 0,
+    "passed": 15,
+    "tests": {
+      "char_ofnat_issue": {
+        "message": "Child exited with 134",
+        "panic": "Constant propext not found in environment.",
+        "result": "PASSED"
+      },
+      "def_hole": {
+        "message": null,
+        "result": "PASSED"
+      },
+      "def_hole_axiom_issue": {
+        "message": "Illegal axiom detected: 'sorryAx'",
+        "result": "PASSED"
+      },
+      "def_hole_kind_mismatch": {
+        "message": "Solution constant is not a definition: 'n'",
+        "result": "PASSED"
+      },
+      "def_hole_type_mismatch": {
+        "message": "Const does not match between challenge and target 'n'",
+        "result": "PASSED"
+      },
+      "numeric_namespace": {
+        "message": null,
+        "result": "PASSED"
+      },
+      "olean_issue": {
+        "message": "while replaying declaration 'boom':",
+        "result": "PASSED"
+      },
+      "opaque_value": {
+        "message": "Illegal axiom detected: 'f'",
+        "result": "PASSED"
+      },
+      "primitive_issue": {
+        "message": "Child exited with 134",
+        "panic": "Constant String.mk not found in environment.",
+        "result": "PASSED"
+      },
+      "quot_mismatch": {
+        "message": "Could not find quotient constant in final kernel env: Quot.lift",
+        "result": "PASSED"
+      },
+      "simple_axiom_issue": {
+        "message": "Illegal axiom detected: 'helper'",
+        "result": "PASSED"
+      },
+      "simple_kind_mismatch": {
+        "message": "Illegal axiom detected: 'helper'",
+        "result": "PASSED"
+      },
+      "simple_match": {
+        "message": null,
+        "result": "PASSED"
+      },
+      "simple_mismatch": {
+        "message": "Challenge and solution constant kind don't match: 'comm'",
+        "result": "PASSED"
+      },
+      "theorem_hole_issue": {
+        "message": null,
+        "result": "PASSED"
+      }
+    }
+  }
+}

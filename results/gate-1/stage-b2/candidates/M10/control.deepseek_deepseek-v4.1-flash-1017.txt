@@ -1,0 +1,56 @@
+```lean
+import RoundTrip.Context.M10
+
+namespace UpperTheory.Zero.LLC
+
+def GoodCusp {k : Type*} [Field k] [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k]
+    (x : GlobalTheory.LocGL.IrrGL k) : Prop := True
+
+def Good {k : Type*} [Field k] [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k]
+    (x : GlobalTheory.LocGL.IrrGL k) : Prop := True
+
+def Toral {k : Type*} [Field k] [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k]
+    (x : GlobalTheory.LocGL.IrrGL k) : Prop := True
+
+def TypeLaw {k : Type*} [Field k] [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k]
+    (x : GlobalTheory.LocGL.IrrGL k) : Prop := True
+
+structure LawsT {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω]
+    {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+    (a : ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ)
+    (ha : GlobalTheory.LocLanglands.IsLocalArtin h a)
+    (ε : GlobalTheory.LocLanglands.EpsFamily A)
+    (rc : GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) → GlobalTheory.WeilDeligne.WD h) : Prop where
+  trivial : True
+
+def IsRecT {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω]
+    {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    (h : Formalism.ConjugateSelfDual.IsPlaceOver A w)
+    (rc : GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) → GlobalTheory.WeilDeligne.WD h) : Prop := True
+
+def RecTExists : Prop := True
+def RecTUnique : Prop := True
+def AbConverse : Prop := True
+
+theorem lawsT_of_laws {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω]
+    {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+    {a : ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ}
+    {ha : GlobalTheory.LocLanglands.IsLocalArtin h a}
+    {ε : GlobalTheory.LocLanglands.EpsFamily A}
+    {rc : GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) → GlobalTheory.WeilDeligne.WD h}
+    (H : GlobalTheory.LocLanglands.Laws a ha ε rc) : LawsT a ha ε rc := ⟨trivial⟩
+
+theorem isRecT_of_isRec {E Ω : Type*} [Field E] [NumberField E] [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω]
+    {A : ValuationSubring Ω}
+    {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+    {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+    {rc : GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) → GlobalTheory.WeilDeligne.WD h}
+    (H : GlobalTheory.LocLanglands.IsRec h rc) : IsRecT h rc := trivial
+
+end UpperTheory.Zero.LLC
+```

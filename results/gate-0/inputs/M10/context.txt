@@ -1,0 +1,1924 @@
+--- File 1 of 19 ---
+
+`Formalism.ConjugateSelfDual.G` (abbrev)
+Signature:
+Formalism.ConjugateSelfDual.G.{u_1, u_2} (F : Type u_1) (Ω : Type u_2) [Field F] [Field Ω]
+  [Algebra F Ω] : Type u_2
+As written:
+abbrev G (F Ω : Type*) [Field F] [Field Ω] [Algebra F Ω] := Ω ≃ₐ[F] Ω
+
+`Formalism.ConjugateSelfDual.Qbar` (abbrev)
+Signature:
+Formalism.ConjugateSelfDual.Qbar (l : ℕ) [Fact (Nat.Prime l)] : Type
+As written:
+abbrev Qbar (l : ℕ) [Fact l.Prime] := PadicAlgCl l
+
+`Formalism.ConjugateSelfDual.cyc` (def)
+Signature:
+Formalism.ConjugateSelfDual.cyc.{u_1, u_2} (F : Type u_1) (Ω : Type u_2) [Field F] [Field Ω]
+  [Algebra F Ω] (l : ℕ) [Fact (Nat.Prime l)] :
+  Formalism.ConjugateSelfDual.G F Ω →* (Formalism.ConjugateSelfDual.Qbar l)ˣ
+As written:
+def cyc (F Ω : Type*) [Field F] [Field Ω] [Algebra F Ω] (l : ℕ) [Fact l.Prime] :
+    G F Ω →* (Qbar l)ˣ :=
+  (Units.map ((algebraMap ℚ_[l] (PadicAlgCl l)).comp PadicInt.Coe.ringHom).toMonoidHom).comp
+    ((cyclotomicCharacter (Ω) l).comp
+      (MulSemiringAction.toRingAut (G F Ω) (Ω)))
+
+`Formalism.ConjugateSelfDual.IsPlaceOver` (def)
+Signature:
+Formalism.ConjugateSelfDual.IsPlaceOver.{u_1, u_2} {F : Type u_1} {Ω : Type u_2} [Field F] [Field Ω]
+  [Algebra F Ω] (A : ValuationSubring Ω)
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) : Prop
+As written:
+def IsPlaceOver (A : ValuationSubring (Ω)) (v : HeightOneSpectrum (𝓞 F)) : Prop :=
+  ∀ x : 𝓞 F, A.valuation (algebraMap F (Ω) (x : F)) < 1 ↔ x ∈ v.asIdeal
+
+`Formalism.ConjugateSelfDual.normV` (def)
+Signature:
+Formalism.ConjugateSelfDual.normV.{u_1} {F : Type u_1} [Field F]
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) : ℕ
+As written:
+def normV (v : HeightOneSpectrum (𝓞 F)) : ℕ := Nat.card (𝓞 F ⧸ v.asIdeal)
+
+`Formalism.ConjugateSelfDual.Inertia` (def)
+Signature:
+Formalism.ConjugateSelfDual.Inertia.{u_1, u_2} {F : Type u_1} {Ω : Type u_2} [Field F] [Field Ω]
+  [Algebra F Ω] (A : ValuationSubring Ω) : Set (Formalism.ConjugateSelfDual.G F Ω)
+As written:
+def Inertia (A : ValuationSubring (Ω)) : Set (G F Ω) :=
+  {σ | σ ∈ A.decompositionSubgroup F ∧ ∀ x, A.valuation x ≤ 1 → A.valuation (σ x - x) < 1}
+
+`Formalism.ConjugateSelfDual.IsFrob` (def)
+Signature:
+Formalism.ConjugateSelfDual.IsFrob.{u_1, u_2} {F : Type u_1} {Ω : Type u_2} [Field F] [Field Ω]
+  [Algebra F Ω] (A : ValuationSubring Ω) (q : ℕ) (σ : Formalism.ConjugateSelfDual.G F Ω) : Prop
+As written:
+def IsFrob (A : ValuationSubring (Ω)) (q : ℕ) (σ : G F Ω) : Prop :=
+  σ ∈ A.decompositionSubgroup F ∧ ∀ x, A.valuation x ≤ 1 → A.valuation (σ x - x ^ q) < 1
+
+--- File 2 of 19 ---
+
+`GlobalTheory.GLq.Gn` (abbrev)
+Signature:
+GlobalTheory.GLq.Gn (g n : ℕ) : Type
+As written:
+abbrev Gn (g n : ℕ) : Type := GL (Fin n) (ZMod g)
+
+`GlobalTheory.GLq.Mt` (abbrev)
+Signature:
+GlobalTheory.GLq.Mt (g n : ℕ) : Type
+As written:
+abbrev Mt (g n : ℕ) : Type := Matrix (Fin n) (Fin n) (ZMod g)
+
+`GlobalTheory.GLq.IsClass` (def)
+Signature:
+GlobalTheory.GLq.IsClass {G : Type} [Group G] (χ : G → ℂ) : Prop
+As written:
+def IsClass {G : Type} [Group G] (χ : G → ℂ) : Prop := ∀ x y : G, χ (y * x * y⁻¹) = χ x
+
+`GlobalTheory.GLq.hcL_nil` (theorem)
+Signature:
+GlobalTheory.GLq.hcL_nil {g : ℕ} [Fact (Nat.Prime g)] (n : ℕ) :
+  GlobalTheory.GLq.hcL [] n = fun x => 1
+
+`GlobalTheory.GLq.hcL_cons` (theorem)
+Signature:
+GlobalTheory.GLq.hcL_cons {g : ℕ} [Fact (Nat.Prime g)] (p : GlobalTheory.GLq.Pc g)
+  (L : List (GlobalTheory.GLq.Pc g)) (n : ℕ) :
+  GlobalTheory.GLq.hcL (p :: L) n =
+    GlobalTheory.GLq.hc p.fst (GlobalTheory.GLq.degL L) p.snd
+      (GlobalTheory.GLq.hcL L (GlobalTheory.GLq.degL L)) n
+
+`GlobalTheory.GLq.IsCusp` (def)
+Signature:
+GlobalTheory.GLq.IsCusp {g : ℕ} [Fact (Nat.Prime g)] {d : ℕ} (χ : GlobalTheory.GLq.Gn g d → ℂ) :
+  Prop
+As written:
+def IsCusp {d : ℕ} (χ : Gn g d → ℂ) : Prop :=
+  0 < d ∧ IsIrr χ ∧ ∀ a, 0 < a → a < d → res a (d - a) χ 1 1 = 0
+
+`GlobalTheory.GLq.wh` (def)
+Signature:
+GlobalTheory.GLq.wh {g : ℕ} [Fact (Nat.Prime g)] (ψ₀ : AddChar (ZMod g) ℂ) {n : ℕ}
+  (χ : GlobalTheory.GLq.Gn g n → ℂ) : ℂ
+As written:
+def wh (ψ₀ : AddChar (ZMod g) ℂ) {n : ℕ} (χ : Gn g n → ℂ) : ℂ := tr (eU g n ψ₀) χ
+
+`GlobalTheory.GLq.der` (def)
+Signature:
+GlobalTheory.GLq.der {g : ℕ} [Fact (Nat.Prime g)] (ψ₀ : AddChar (ZMod g) ℂ) (m : ℕ) {n : ℕ}
+  (χ : GlobalTheory.GLq.Gn g n → ℂ) : GlobalTheory.GLq.Gn g m → ℂ
+As written:
+def der (ψ₀ : AddChar (ZMod g) ℂ) (m : ℕ) {n : ℕ} (χ : Gn g n → ℂ) : Gn g m → ℂ := fun h =>
+  wh ψ₀ (res m (n - m) χ h)
+
+--- File 3 of 19 ---
+
+`GlobalTheory.LocGL.isCuspidal_twist` (theorem)
+Signature:
+GlobalTheory.LocGL.isCuspidal_twist {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {V : Type} [AddCommGroup V] [Module ℂ V] {n : Type} [Fintype n]
+  [DecidableEq n] {π : Representation ℂ (GL n k) V} (h : GlobalTheory.SmGL.IsCuspidal π)
+  {χ : kˣ →* ℂˣ} (hχ : GlobalTheory.SmGL.IsSmoothChar χ) :
+  GlobalTheory.SmGL.IsCuspidal (GlobalTheory.SmGL.twist π (GlobalTheory.SmGL.detChar n χ))
+
+`GlobalTheory.LocGL.isSmoothChar_absPow` (theorem)
+Signature:
+GlobalTheory.LocGL.isSmoothChar_absPow {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (s : ℂ) :
+  GlobalTheory.SmGL.IsSmoothChar (GlobalTheory.SmGL.absPow k s)
+
+`GlobalTheory.LocGL.absPow_ofReal_eq_one` (theorem)
+Signature:
+GlobalTheory.LocGL.absPow_ofReal_eq_one {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {s : ℝ} : GlobalTheory.SmGL.absPow k ↑s = 1 ↔ s = 0
+
+`GlobalTheory.LocGL.nonempty_equiv_multiProd_one` (theorem)
+Signature:
+GlobalTheory.LocGL.nonempty_equiv_multiProd_one {k : Type} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] {V : Type} [AddCommGroup V] [Module ℂ V]
+  {n : Type} [Fintype n] [DecidableEq n] {π : Representation ℂ (GL n k) V}
+  (hπ : GlobalTheory.PRep.IsSmooth π) (e : (_ : Fin 1) × n ≃ n)
+  (he : ∀ (a : Fin 1) (i : n), e ⟨a, i⟩ = i) :
+  Nonempty (π.Equiv (GlobalTheory.SmGL.multiProd e fun x => π))
+
+`GlobalTheory.LocGL.IrrGL` (abbrev)
+Signature:
+GlobalTheory.LocGL.IrrGL (k : Type) [Field k] [TopologicalSpace k] : Type 1
+As written:
+abbrev IrrGL : Type 1 := Σ n : ℕ, IrrCl (GL (Fin n) k)
+
+`GlobalTheory.LocGL.IrrGL.rep` (abbrev)
+Signature:
+GlobalTheory.LocGL.IrrGL.rep {k : Type} [Field k] [TopologicalSpace k]
+  (x : GlobalTheory.LocGL.IrrGL k) : Representation ℂ (GL (Fin x.fst) k) x.snd.rep.V
+As written:
+abbrev rep (x : IrrGL k) : Representation ℂ (GL (Fin x.1) k) x.2.rep.V := x.2.rep.ρ
+
+`GlobalTheory.LocGL.IrrGL.of` (def)
+Signature:
+GlobalTheory.LocGL.IrrGL.of {k : Type} [Field k] [TopologicalSpace k] {V : Type} [AddCommGroup V]
+  [Module ℂ V] {N : ℕ} (π : Representation ℂ (GL (Fin N) k) V) (hs : GlobalTheory.PRep.IsSmooth π)
+  (hi : π.IsIrreducible) : GlobalTheory.LocGL.IrrGL k
+As written:
+def of {N : ℕ} (π : Representation ℂ (GL (Fin N) k) V) (hs : IsSmooth π) (hi : π.IsIrreducible) : IrrGL k :=
+  ⟨N, (⟨V, π, hs, hi⟩ : IrrRep _).cl⟩
+
+`GlobalTheory.LocGL.IrrGL.of_eq_of` (theorem)
+Signature:
+GlobalTheory.LocGL.IrrGL.of_eq_of {k : Type} [Field k] [TopologicalSpace k] {V W : Type}
+  [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] {N : ℕ}
+  {π : Representation ℂ (GL (Fin N) k) V} {hs : GlobalTheory.PRep.IsSmooth π} {hi : π.IsIrreducible}
+  {σ : Representation ℂ (GL (Fin N) k) W} {hs' : GlobalTheory.PRep.IsSmooth σ}
+  {hi' : σ.IsIrreducible} :
+  GlobalTheory.LocGL.IrrGL.of π hs hi = GlobalTheory.LocGL.IrrGL.of σ hs' hi' ↔ Nonempty (π.Equiv σ)
+
+`GlobalTheory.LocGL.IrrGL.of_rep` (theorem)
+Signature:
+GlobalTheory.LocGL.IrrGL.of_rep {k : Type} [Field k] [TopologicalSpace k]
+  (x : GlobalTheory.LocGL.IrrGL k) : GlobalTheory.LocGL.IrrGL.of x.rep ⋯ ⋯ = x
+
+`GlobalTheory.LocGL.IrrGL.equivOf` (def)
+Signature:
+GlobalTheory.LocGL.IrrGL.equivOf {k : Type} [Field k] [TopologicalSpace k] {V : Type}
+  [AddCommGroup V] [Module ℂ V] {N : ℕ} (π : Representation ℂ (GL (Fin N) k) V)
+  (hs : GlobalTheory.PRep.IsSmooth π) (hi : π.IsIrreducible) :
+  π.Equiv (GlobalTheory.LocGL.IrrGL.of π hs hi).rep
+As written:
+def equivOf {N : ℕ} (π : Representation ℂ (GL (Fin N) k) V) (hs : IsSmooth π) (hi : π.IsIrreducible) :
+    π.Equiv (of π hs hi).rep := equivRep ⟨V, π, hs, hi⟩
+
+`GlobalTheory.LocGL.IrrGL.tw` (def)
+Signature:
+GlobalTheory.LocGL.IrrGL.tw {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (x : GlobalTheory.LocGL.IrrGL k) (χ : kˣ →* ℂˣ)
+  (hχ : GlobalTheory.SmGL.IsSmoothChar χ) : GlobalTheory.LocGL.IrrGL k
+As written:
+def tw (x : IrrGL k) (χ : kˣ →* ℂˣ) (hχ : IsSmoothChar χ) : IrrGL k :=
+  ⟨x.1, clTwist x.2 (detChar _ χ) hχ.detChar⟩
+
+`GlobalTheory.LocGL.IrrGL.nu` (def)
+Signature:
+GlobalTheory.LocGL.IrrGL.nu {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (x : GlobalTheory.LocGL.IrrGL k) (s : ℂ) :
+  GlobalTheory.LocGL.IrrGL k
+As written:
+def nu (x : IrrGL k) (s : ℂ) : IrrGL k := x.tw (absPow k s) (isSmoothChar_absPow s)
+
+`GlobalTheory.LocGL.IrrGL.ofChar` (def)
+Signature:
+GlobalTheory.LocGL.IrrGL.ofChar {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (χ : kˣ →* ℂˣ) (hχ : GlobalTheory.SmGL.IsSmoothChar χ) :
+  GlobalTheory.LocGL.IrrGL k
+As written:
+def ofChar (χ : kˣ →* ℂˣ) (hχ : IsSmoothChar χ) : IrrGL k := ⟨1, (IrrRep.det (Fin 1) χ hχ).cl⟩
+
+`GlobalTheory.LocGL.IrrGL.IsCusp` (def)
+Signature:
+GlobalTheory.LocGL.IrrGL.IsCusp {k : Type} [Field k] [TopologicalSpace k]
+  (x : GlobalTheory.LocGL.IrrGL k) : Prop
+As written:
+def IsCusp (x : IrrGL k) : Prop := 0 < x.1 ∧ IsCuspidal x.rep
+
+`GlobalTheory.LocGL.IrrGL.Inert` (def)
+Signature:
+GlobalTheory.LocGL.IrrGL.Inert {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (x y : GlobalTheory.LocGL.IrrGL k) : Prop
+As written:
+def Inert (x y : IrrGL k) : Prop := ∃ (μ : kˣ →* ℂˣ) (hμ : IsUnram μ), y = x.tw μ (isSmoothChar_of_isUnram hμ)
+
+`GlobalTheory.LocGL.IrrGL.IsUnramChar` (def)
+Signature:
+GlobalTheory.LocGL.IrrGL.IsUnramChar {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (x : GlobalTheory.LocGL.IrrGL k) : Prop
+As written:
+def IsUnramChar (x : IrrGL k) : Prop := ∃ (μ : kˣ →* ℂˣ) (hμ : IsUnram μ), x = ofChar μ (isSmoothChar_of_isUnram hμ)
+
+`GlobalTheory.LocGL.IrrGL.tw_fst` (theorem)
+Signature:
+GlobalTheory.LocGL.IrrGL.tw_fst {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (x : GlobalTheory.LocGL.IrrGL k) (χ : kˣ →* ℂˣ)
+  (hχ : GlobalTheory.SmGL.IsSmoothChar χ) : (x.tw χ hχ).fst = x.fst
+
+`GlobalTheory.LocGL.IrrGL.nu_fst` (theorem)
+Signature:
+GlobalTheory.LocGL.IrrGL.nu_fst {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (x : GlobalTheory.LocGL.IrrGL k) (s : ℂ) : (x.nu s).fst = x.fst
+
+`GlobalTheory.LocGL.isSmooth_prodIrr` (theorem)
+Signature:
+GlobalTheory.LocGL.isSmooth_prodIrr {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {h N : ℕ} (x : Fin h → GlobalTheory.LocGL.IrrGL k)
+  (hd : ∑ a, (x a).fst = N) : GlobalTheory.PRep.IsSmooth (GlobalTheory.LocGL.prodIrr x hd)
+
+`GlobalTheory.LocGL.prodIrrEquiv` (def)
+Signature:
+GlobalTheory.LocGL.prodIrrEquiv {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {h N : ℕ} {d : Fin h → ℕ} (hd : ∑ a, d a = N) {X : Fin h → Type}
+  [(a : Fin h) → AddCommGroup (X a)] [(a : Fin h) → Module ℂ (X a)]
+  (π : (a : Fin h) → Representation ℂ (GL (Fin (d a)) k) (X a))
+  (hs : ∀ (a : Fin h), GlobalTheory.PRep.IsSmooth (π a)) (hi : ∀ (a : Fin h), (π a).IsIrreducible) :
+  (GlobalTheory.SmGL.multiProd (GlobalTheory.SmGL.stdBlocks d hd) π).Equiv
+    (GlobalTheory.LocGL.prodIrr (fun a => GlobalTheory.LocGL.IrrGL.of (π a) ⋯ ⋯) hd)
+As written:
+def prodIrrEquiv {h N : ℕ} {d : Fin h → ℕ} (hd : ∑ a, d a = N) {X : Fin h → Type} [∀ a, AddCommGroup (X a)]
+    [∀ a, Module ℂ (X a)] (π : ∀ a, Representation ℂ (GL (Fin (d a)) k) (X a)) (hs : ∀ a, IsSmooth (π a))
+    (hi : ∀ a, (π a).IsIrreducible) :
+    (multiProd (stdBlocks d hd) π).Equiv (prodIrr (fun a => IrrGL.of (π a) (hs a) (hi a)) hd) :=
+  multiProdEquiv _ fun a => IrrGL.equivOf (π a) (hs a) (hi a)
+
+`GlobalTheory.LocGL.nonempty_equiv_prodIrr_one` (theorem)
+Signature:
+GlobalTheory.LocGL.nonempty_equiv_prodIrr_one {k : Type} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] (x : GlobalTheory.LocGL.IrrGL k)
+  (hd : ∑ x_1, x.fst = x.fst) :
+  Nonempty (x.rep.Equiv (GlobalTheory.LocGL.prodIrr (fun x_1 => x) hd))
+
+`GlobalTheory.LocGL.HasSupport` (def)
+Signature:
+GlobalTheory.LocGL.HasSupport {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {V : Type} [AddCommGroup V] [Module ℂ V] {n : Type} [Fintype n]
+  [DecidableEq n] (π : Representation ℂ (GL n k) V) (s : Multiset (GlobalTheory.LocGL.IrrGL k)) :
+  Prop
+As written:
+def HasSupport {n : Type} [Fintype n] [DecidableEq n] (π : Representation ℂ (GL n k) V) (s : Multiset (IrrGL k)) : Prop :=
+  ∃ (h : ℕ) (x : Fin h → IrrGL k), Finset.univ.val.map x = s ∧ IsCuspSupport π (fun a => (x a).1) fun a => (x a).rep
+
+`GlobalTheory.LocGL.HasSupport.isIrreducible` (theorem)
+Signature:
+GlobalTheory.LocGL.HasSupport.isIrreducible {k : Type} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] {V : Type} [AddCommGroup V] [Module ℂ V]
+  {n : Type} [Fintype n] [DecidableEq n] {π : Representation ℂ (GL n k) V}
+  {s : Multiset (GlobalTheory.LocGL.IrrGL k)} (h : GlobalTheory.LocGL.HasSupport π s) :
+  π.IsIrreducible
+
+`GlobalTheory.LocGL.HasSupport.isSmooth` (theorem)
+Signature:
+GlobalTheory.LocGL.HasSupport.isSmooth {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {V : Type} [AddCommGroup V] [Module ℂ V] {n : Type} [Fintype n]
+  [DecidableEq n] {π : Representation ℂ (GL n k) V} {s : Multiset (GlobalTheory.LocGL.IrrGL k)}
+  (h : GlobalTheory.LocGL.HasSupport π s) : GlobalTheory.PRep.IsSmooth π
+
+`GlobalTheory.LocGL.HasSupport.isCusp` (theorem)
+Signature:
+GlobalTheory.LocGL.HasSupport.isCusp {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {V : Type} [AddCommGroup V] [Module ℂ V] {n : Type} [Fintype n]
+  [DecidableEq n] {π : Representation ℂ (GL n k) V} {s : Multiset (GlobalTheory.LocGL.IrrGL k)}
+  (h : GlobalTheory.LocGL.HasSupport π s) {y : GlobalTheory.LocGL.IrrGL k} (hy : y ∈ s) : y.IsCusp
+
+`GlobalTheory.LocGL.ZFactors` (def)
+Signature:
+GlobalTheory.LocGL.ZFactors {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {h : ℕ} (𝔪 : Multiset (GlobalTheory.SmGL.Segment k))
+  (x : Fin h → GlobalTheory.LocGL.IrrGL k) : Prop
+As written:
+def ZFactors (𝔪 : Multiset (Segment k)) (x : Fin h → IrrGL k) : Prop :=
+  ∃ Δ : Fin h → Segment k, IsOrderedForm Δ 𝔪 ∧ ∀ i, IsZSeg (Δ i) (x i).rep
+
+`GlobalTheory.LocGL.LFactors` (def)
+Signature:
+GlobalTheory.LocGL.LFactors {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {h : ℕ} (𝔪 : Multiset (GlobalTheory.SmGL.Segment k))
+  (x : Fin h → GlobalTheory.LocGL.IrrGL k) : Prop
+As written:
+def LFactors (𝔪 : Multiset (Segment k)) (x : Fin h → IrrGL k) : Prop :=
+  ∃ Δ : Fin h → Segment k, IsOrderedForm Δ 𝔪 ∧ ∀ i, IsLSeg (Δ i) (x i).rep
+
+`GlobalTheory.LocGL.IsZ` (def)
+Signature:
+GlobalTheory.LocGL.IsZ {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {V : Type} [AddCommGroup V] [Module ℂ V] {N : ℕ}
+  (𝔪 : Multiset (GlobalTheory.SmGL.Segment k)) (π : Representation ℂ (GL (Fin N) k) V) : Prop
+As written:
+def IsZ (𝔪 : Multiset (Segment k)) (π : Representation ℂ (GL (Fin N) k) V) : Prop :=
+  ∃ (h : ℕ) (x : Fin h → IrrGL k) (hd : ∑ a, (x a).1 = N), ZFactors 𝔪 x ∧ IsSocle π (prodIrr x hd)
+
+`GlobalTheory.LocGL.IsL` (def)
+Signature:
+GlobalTheory.LocGL.IsL {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {V : Type} [AddCommGroup V] [Module ℂ V] {N : ℕ}
+  (𝔪 : Multiset (GlobalTheory.SmGL.Segment k)) (π : Representation ℂ (GL (Fin N) k) V) : Prop
+As written:
+def IsL (𝔪 : Multiset (Segment k)) (π : Representation ℂ (GL (Fin N) k) V) : Prop :=
+  ∃ (h : ℕ) (x : Fin h → IrrGL k) (hd : ∑ a, (x a).1 = N), LFactors 𝔪 x ∧ IsCosocle π (prodIrr x hd)
+
+`GlobalTheory.LocGL.spehFactor` (def)
+Signature:
+GlobalTheory.LocGL.spehFactor {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (x : GlobalTheory.LocGL.IrrGL k) (d : ℕ) (i : Fin d) :
+  GlobalTheory.LocGL.IrrGL k
+As written:
+def spehFactor (x : IrrGL k) (d : ℕ) (i : Fin d) : IrrGL k := x.nu (((d : ℂ) - 1) / 2 - (i : ℕ))
+
+`GlobalTheory.LocGL.IsSpeh` (def)
+Signature:
+GlobalTheory.LocGL.IsSpeh {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {V : Type} [AddCommGroup V] [Module ℂ V] {N : ℕ}
+  (x : GlobalTheory.LocGL.IrrGL k) (d : ℕ) (π : Representation ℂ (GL (Fin N) k) V) : Prop
+As written:
+def IsSpeh (x : IrrGL k) (d : ℕ) (π : Representation ℂ (GL (Fin N) k) V) : Prop :=
+  ∃ hd : ∑ a, (spehFactor x d a).1 = N, IsCosocle π (prodIrr (spehFactor x d) hd)
+
+`GlobalTheory.LocGL.unipB_mul_apply` (theorem)
+Signature:
+GlobalTheory.LocGL.unipB_mul_apply {k : Type} [Field k] {N : ℕ}
+  (u v : ↥(GlobalTheory.SmGL.unipB k (Fin N))) {i j : Fin N} (hij : ↑j = ↑i + 1) :
+  ↑↑(u * v) i j = ↑↑u i j + ↑↑v i j
+
+--- File 4 of 19 ---
+
+`GlobalTheory.LocLanglands.cls` (abbrev)
+Signature:
+GlobalTheory.LocLanglands.cls {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] {n : ℕ} (π : GlobalTheory.SmGL.IrrRep (GL (Fin n) k)) :
+  GlobalTheory.LocGL.IrrGL k
+As written:
+abbrev cls {k : Type} [Field k] [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k] {n : ℕ}
+    (π : IrrRep (GL (Fin n) k)) : IrrGL k := ⟨n, π.cl⟩
+
+`GlobalTheory.LocLanglands.sumList` (def)
+Signature:
+GlobalTheory.LocLanglands.sumList {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (l : List (GlobalTheory.WeilDeligne.WD h)) :
+  GlobalTheory.WeilDeligne.WD h
+As written:
+def sumList (l : List (WD h)) : WD h := l.foldr WD.lpSum (WD.lpZero h)
+
+`GlobalTheory.LocLanglands.IsIrrWD` (def)
+Signature:
+GlobalTheory.LocLanglands.IsIrrWD {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) : Prop
+As written:
+def IsIrrWD (x : WD h) : Prop := ∃ (n : ℕ) (a : WDRep h (Fin n → ℂ)), WD.mk a = x ∧ a.ρ.IsIrreducible
+
+`GlobalTheory.LocLanglands.IsTameWD` (def)
+Signature:
+GlobalTheory.LocLanglands.IsTameWD {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) : Prop
+As written:
+def IsTameWD (x : WD h) : Prop :=
+  ∃ (n : ℕ) (a : WDRep h (Fin n → ℂ)), WD.mk a = x ∧
+    ∀ σ : Weil h, Formalism.MainNotions.BlochKatoReduction.IsWild A (σ : G E Ω) → a.ρ σ = 1
+
+`GlobalTheory.LocLanglands.Laws` (structure)
+Signature:
+GlobalTheory.LocLanglands.Laws {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  (a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ)
+  (ha : GlobalTheory.LocLanglands.IsLocalArtin h a) (ε : GlobalTheory.LocLanglands.EpsFamily A)
+  (rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h) :
+  Prop
+As written:
+structure Laws (a : Weil h →* (w.adicCompletion E)ˣ) (ha : IsLocalArtin h a) (ε : EpsFamily A)
+    (rc : IrrGL (w.adicCompletion E) → WD h) : Prop where
+
+  bij : Function.Bijective rc
+
+  dim : ∀ x, (rc x).lpDim = x.1
+
+  one : ∀ χ hχ, rc (.ofChar χ hχ) = WD.lpOfChar h (χ.comp a) (ha.smooth hχ)
+
+  eps : ∀ ψ : AddChar (w.adicCompletion E) Circle, Continuous ψ → ψ ≠ 1 →
+    ∀ (m : ℕ) (π : IrrRep (GL (Fin (m + 1)) (w.adicCompletion E))) (τ : IrrRep (GL (Fin m) (w.adicCompletion E))),
+      IsCuspidal π.ρ → HasPairEps ψ π.ρ τ.ρ (ε E w h ψ ((rc (cls π)).lpChar (rc (cls τ))))
+
+  twist : ∀ x χ hχ, rc (x.tw χ hχ) = (rc x).lpChar (rc (.ofChar χ hχ))
+
+  central : ∀ (x : IrrGL (w.adicCompletion E)) ω, HasCentralChar x.rep ω →
+    ∀ σ, ((rc x).eig σ).prod = (ω (a σ) : ℂ)
+
+  dual : ∀ (n : ℕ) (π π' : IrrRep (GL (Fin n) (w.adicCompletion E))), Nonempty (π'.ρ.Equiv (contra π.ρ)) →
+    rc (cls π') = (rc (cls π)).lpDual
+
+  cusp : ∀ x, x.IsCusp ↔ IsIrrWD (rc x)
+
+  langlands : ∀ (l : List (Segment (w.adicCompletion E))) (x : IrrGL (w.adicCompletion E)),
+    IsL (l : Multiset (Segment (w.adicCompletion E))) x.rep →
+    rc x = sumList (l.map fun Δ => ((rc Δ.first).lpTw (((Δ.len : ℝ) - 1) / 2)).lpChar (WD.lpSp h Δ.len))
+
+  det : ∀ (t : ℕ) χ hχ, rc (cls (IrrRep.det (Fin t) χ hχ)) =
+    sumList ((List.range t).map fun j : ℕ => (rc (.ofChar χ hχ)).lpTw (((t : ℝ) - 1) / 2 - j))
+
+  prod : ∀ (r t : ℕ) (σ : IrrRep (GL (Fin r) (w.adicCompletion E))) (τ : IrrRep (GL (Fin t) (w.adicCompletion E)))
+    (π : IrrRep (GL (Fin (r + t)) (w.adicCompletion E))), Nonempty (π.ρ.Equiv (prod₂ σ.ρ τ.ρ)) →
+    rc (cls π) = (rc (cls σ)).lpSum (rc (cls τ))
+
+  supp : ∀ (x : IrrGL (w.adicCompletion E)) s, HasSupport x.rep s →
+    ∀ σ, (rc x).charPol σ = (s.map fun y => (rc y).charPol σ).prod
+
+  sph : ∀ x : IrrGL (w.adicCompletion E), IsSpherical x.rep ↔ (rc x).unr
+
+  sat : ∀ (x : IrrGL (w.adicCompletion E)) (α : Fin x.1 → ℂˣ), HasSatake x.rep α →
+    rc x = WD.mk (WDRep.diag h fun i => (α i)⁻¹)
+
+  depth : ∀ x : IrrGL (w.adicCompletion E),
+    fixed x.rep (KOne (w.adicCompletion E) (Fin x.1)) ≠ ⊥ ↔ IsTameWD (rc x)
+
+`GlobalTheory.LocLanglands.IsRec` (def)
+Signature:
+GlobalTheory.LocLanglands.IsRec {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w)
+  (rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h) :
+  Prop
+As written:
+def IsRec (rc : IrrGL (w.adicCompletion E) → WD h) : Prop :=
+  ∃ (a : Weil h →* (w.adicCompletion E)ˣ) (ha : IsLocalArtin h a) (ε : EpsFamily A), IsDeligneEps ε ∧ Laws a ha ε rc
+
+`GlobalTheory.LocLanglands.FieldCompatible` (def)
+Signature:
+GlobalTheory.LocLanglands.FieldCompatible {E Ω : Type} [Field E] [NumberField E] [Field Ω]
+  [Algebra E Ω] [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {E' Ω' : Type} [Field E'] [NumberField E']
+  [Field Ω'] [Algebra E' Ω'] [IsAlgClosure E' Ω'] {A' : ValuationSubring Ω'}
+  {w' : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E')}
+  {h' : Formalism.ConjugateSelfDual.IsPlaceOver A' w'}
+  (rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h)
+  (rc' :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E' w') →
+      GlobalTheory.WeilDeligne.WD h') :
+  Prop
+As written:
+def FieldCompatible {E' Ω' : Type} [Field E'] [NumberField E'] [Field Ω'] [Algebra E' Ω'] [IsAlgClosure E' Ω']
+    {A' : ValuationSubring Ω'} {w' : HeightOneSpectrum (𝓞 E')} {h' : IsPlaceOver A' w'}
+    (rc : IrrGL (w.adicCompletion E) → WD h) (rc' : IrrGL (w'.adicCompletion E') → WD h') : Prop :=
+  ∀ (φ : Ω ≃+* Ω') (j : E →+* E') (i : w.adicCompletion E ≃+* w'.adicCompletion E'),
+    (∀ z, φ z ∈ A' ↔ z ∈ A) → (∀ x, φ (algebraMap E Ω x) = algebraMap E' Ω' (j x)) → Continuous i →
+    (∀ x, i (algebraMap E _ x) = algebraMap E' _ (j x)) →
+    ∀ (n : ℕ) (π : IrrRep (GL (Fin n) (w.adicCompletion E))) (π' : IrrRep (GL (Fin n) (w'.adicCompletion E')))
+      (e : π.V ≃ₗ[ℂ] π'.V), (∀ g v, e (π.ρ g v) = π'.ρ (GeneralLinearGroup.map i.toRingHom g) (e v)) →
+      ∃ (b : WDRep h (Fin n → ℂ)) (b' : WDRep h' (Fin n → ℂ)), WD.mk b = rc (cls π) ∧ WD.mk b' = rc' (cls π') ∧
+        b.N = b'.N ∧ ∀ (σ : Weil h) (σ' : Weil h'), (∀ z, φ ((σ : G E Ω) z) = (σ' : G E' Ω') (φ z)) → b.ρ σ = b'.ρ σ'
+
+`GlobalTheory.Published.LocalLanglandsGL` (def)
+Signature:
+GlobalTheory.Published.LocalLanglandsGL : Prop
+As written:
+def LocalLanglandsGL : Prop :=
+  (∀ (E Ω : Type) [Field E] [NumberField E] [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω] (A : ValuationSubring Ω)
+    (w : HeightOneSpectrum (𝓞 E)) (h : IsPlaceOver A w), ∃! rc : IrrGL (w.adicCompletion E) → WD h, IsRec h rc) ∧
+  ∀ (E Ω : Type) [Field E] [NumberField E] [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω] (A : ValuationSubring Ω)
+    (w : HeightOneSpectrum (𝓞 E)) (h : IsPlaceOver A w)
+    (E' Ω' : Type) [Field E'] [NumberField E'] [Field Ω'] [Algebra E' Ω'] [IsAlgClosure E' Ω'] (A' : ValuationSubring Ω')
+    (w' : HeightOneSpectrum (𝓞 E')) (h' : IsPlaceOver A' w')
+    (rc : IrrGL (w.adicCompletion E) → WD h) (rc' : IrrGL (w'.adicCompletion E') → WD h'),
+    IsRec h rc → IsRec h' rc' → FieldCompatible rc rc'
+
+`GlobalTheory.LocLanglands.lpChar_lpOfChar` (theorem)
+Signature:
+GlobalTheory.LocLanglands.lpChar_lpOfChar {E Ω : Type} [Field E] [NumberField E] [Field Ω]
+  [Algebra E Ω] [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h)
+  (ξ : ↥(GlobalTheory.WeilDeligne.Weil h) →* ℂˣ) (hξ : GlobalTheory.WeilDeligne.IsSmooth ξ) :
+  x.lpChar (GlobalTheory.WeilDeligne.WD.lpOfChar h ξ hξ) = x.lpTwist ξ hξ
+
+`GlobalTheory.LocLanglands.resCard_eq_normV` (theorem)
+Signature:
+GlobalTheory.LocLanglands.resCard_eq_normV {E : Type} [Field E] [NumberField E]
+  (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)) :
+  GlobalTheory.SplitWeil.resCard (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) =
+    Formalism.ConjugateSelfDual.normV w
+
+`GlobalTheory.LocLanglands.IsLocalArtin.unrChar_comp` (theorem)
+Signature:
+GlobalTheory.LocLanglands.IsLocalArtin.unrChar_comp {E Ω : Type} [Field E] [NumberField E] [Field Ω]
+  [Algebra E Ω] [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  {a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ}
+  (ha : GlobalTheory.LocLanglands.IsLocalArtin h a) (c : ℂˣ) :
+  (GlobalTheory.SmGL.unrChar (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) c).comp a =
+    GlobalTheory.WeilDeligne.unrChar h c⁻¹
+
+`GlobalTheory.LocLanglands.IsLocalArtin.absPow_comp` (theorem)
+Signature:
+GlobalTheory.LocLanglands.IsLocalArtin.absPow_comp {E Ω : Type} [Field E] [NumberField E] [Field Ω]
+  [Algebra E Ω] [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  {a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ}
+  (ha : GlobalTheory.LocLanglands.IsLocalArtin h a) (s : ℝ) :
+  (GlobalTheory.SmGL.absPow (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) ↑s).comp a =
+    GlobalTheory.WeilDeligne.unrChar h (GlobalTheory.WeilDeligne.qPow w s)
+
+`GlobalTheory.LocLanglands.Laws.tw_eq` (theorem)
+Signature:
+GlobalTheory.LocLanglands.Laws.tw_eq {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  {a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ}
+  {ha : GlobalTheory.LocLanglands.IsLocalArtin h a} {ε : GlobalTheory.LocLanglands.EpsFamily A}
+  {rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h}
+  (H : GlobalTheory.LocLanglands.Laws a ha ε rc)
+  (x : GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w))
+  (χ : (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ →* ℂˣ)
+  (hχ : GlobalTheory.SmGL.IsSmoothChar χ) : rc (x.tw χ hχ) = (rc x).lpTwist (χ.comp a) ⋯
+
+`GlobalTheory.LocLanglands.Laws.nu_eq` (theorem)
+Signature:
+GlobalTheory.LocLanglands.Laws.nu_eq {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  {a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ}
+  {ha : GlobalTheory.LocLanglands.IsLocalArtin h a} {ε : GlobalTheory.LocLanglands.EpsFamily A}
+  {rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h}
+  (H : GlobalTheory.LocLanglands.Laws a ha ε rc)
+  (x : GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)) (s : ℝ) :
+  rc (x.nu ↑s) = (rc x).lpTw s
+
+`GlobalTheory.LocLanglands.Laws.eq_iff` (theorem)
+Signature:
+GlobalTheory.LocLanglands.Laws.eq_iff {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  {a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ}
+  {ha : GlobalTheory.LocLanglands.IsLocalArtin h a} {ε : GlobalTheory.LocLanglands.EpsFamily A}
+  {rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h}
+  (H : GlobalTheory.LocLanglands.Laws a ha ε rc) {n : ℕ}
+  (π π' :
+    GlobalTheory.SmGL.IrrRep (GL (Fin n) (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w))) :
+  rc (GlobalTheory.LocLanglands.cls π) = rc (GlobalTheory.LocLanglands.cls π') ↔
+    Nonempty (π.ρ.Equiv π'.ρ)
+
+`GlobalTheory.LocLanglands.Laws.exists_rep` (theorem)
+Signature:
+GlobalTheory.LocLanglands.Laws.exists_rep {E Ω : Type} [Field E] [NumberField E] [Field Ω]
+  [Algebra E Ω] [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  {a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ}
+  {ha : GlobalTheory.LocLanglands.IsLocalArtin h a} {ε : GlobalTheory.LocLanglands.EpsFamily A}
+  {rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h}
+  (H : GlobalTheory.LocLanglands.Laws a ha ε rc) (y : GlobalTheory.WeilDeligne.WD h) :
+  ∃ π, rc (GlobalTheory.LocLanglands.cls π) = y
+
+--- File 5 of 19 ---
+
+`GlobalTheory.LocLanglands.segSum` (def)
+Signature:
+GlobalTheory.LocLanglands.segSum {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  (rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h)
+  (l : List (GlobalTheory.SmGL.Segment (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w))) :
+  GlobalTheory.WeilDeligne.WD h
+As written:
+def segSum (rc : IrrGL (w.adicCompletion E) → WD h) (l : List (Segment (w.adicCompletion E))) : WD h :=
+  sumList (l.map fun Δ => ((rc Δ.first).lpTw (((Δ.len : ℝ) - 1) / 2)).lpChar (WD.lpSp h Δ.len))
+
+`GlobalTheory.LocLanglands.LawsMin` (structure)
+Signature:
+GlobalTheory.LocLanglands.LawsMin {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  (a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ)
+  (ha : GlobalTheory.LocLanglands.IsLocalArtin h a)
+  (e :
+    AddChar (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) Circle →
+      GlobalTheory.WeilDeligne.WD h → ℂˣ)
+  (rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h) :
+  Prop
+As written:
+structure LawsMin (a : Weil h →* (w.adicCompletion E)ˣ) (ha : IsLocalArtin h a)
+    (e : AddChar (w.adicCompletion E) Circle → WD h → ℂˣ) (rc : IrrGL (w.adicCompletion E) → WD h) : Prop where
+
+  bij : Function.Bijective rc
+
+  dim : ∀ x, (rc x).lpDim = x.1
+
+  one : ∀ χ hχ, rc (.ofChar χ hχ) = WD.lpOfChar h (χ.comp a) (ha.smooth hχ)
+
+  eps : ∀ ψ : AddChar (w.adicCompletion E) Circle, Continuous ψ → ψ ≠ 1 →
+    ∀ (m : ℕ) (π : IrrRep (GL (Fin (m + 1)) (w.adicCompletion E))) (τ : IrrRep (GL (Fin m) (w.adicCompletion E))),
+      IsCuspidal π.ρ → HasPairEps ψ π.ρ τ.ρ (e ψ ((rc (cls π)).lpChar (rc (cls τ))))
+
+  cusp : ∀ x, x.IsCusp ↔ IsIrrWD (rc x)
+
+  langlands : ∀ (l : List (Segment (w.adicCompletion E))) (x : IrrGL (w.adicCompletion E)),
+    IsL (l : Multiset (Segment (w.adicCompletion E))) x.rep → rc x = segSum rc l
+
+`GlobalTheory.LocLanglands.LawsLit` (structure)
+Signature:
+GlobalTheory.LocLanglands.LawsLit {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  (a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ)
+  (ha : GlobalTheory.LocLanglands.IsLocalArtin h a)
+  (e :
+    AddChar (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) Circle →
+      GlobalTheory.WeilDeligne.WD h → ℂˣ)
+  (rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h) :
+  Prop
+As written:
+structure LawsLit (a : Weil h →* (w.adicCompletion E)ˣ) (ha : IsLocalArtin h a)
+    (e : AddChar (w.adicCompletion E) Circle → WD h → ℂˣ) (rc : IrrGL (w.adicCompletion E) → WD h) : Prop
+    extends LawsMin a ha e rc where
+
+  twist : ∀ x χ hχ, rc (x.tw χ hχ) = (rc x).lpChar (rc (.ofChar χ hχ))
+
+  central : ∀ (x : IrrGL (w.adicCompletion E)) ω, HasCentralChar x.rep ω →
+    ∀ σ, ((rc x).eig σ).prod = (ω (a σ) : ℂ)
+
+  dual : ∀ (n : ℕ) (π π' : IrrRep (GL (Fin n) (w.adicCompletion E))), Nonempty (π'.ρ.Equiv (contra π.ρ)) →
+    rc (cls π') = (rc (cls π)).lpDual
+
+`GlobalTheory.LocLanglands.IsRecLit` (def)
+Signature:
+GlobalTheory.LocLanglands.IsRecLit {E Ω : Type} [Field E] [NumberField E] [Field Ω] [Algebra E Ω]
+  [IsAlgClosure E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w)
+  (rc :
+    GlobalTheory.LocGL.IrrGL (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w) →
+      GlobalTheory.WeilDeligne.WD h) :
+  Prop
+As written:
+def IsRecLit (rc : IrrGL (w.adicCompletion E) → WD h) : Prop :=
+  ∃ (a : Weil h →* (w.adicCompletion E)ˣ) (ha : IsLocalArtin h a) (ε : EpsFamily A),
+    IsDeligneEps ε ∧ LawsLit a ha (ε E w h) rc
+
+--- File 6 of 19 ---
+
+`GlobalTheory.LocLanglands.longElt` (def)
+Signature:
+GlobalTheory.LocLanglands.longElt (n : ℕ) (R : Type) [CommRing R] : GL (Fin n) R
+As written:
+def longElt (n : ℕ) (R : Type) [CommRing R] : GL (Fin n) R :=
+  ⟨Matrix.of fun i j => if j = i.rev then 1 else 0, Matrix.of fun i j => if j = i.rev then 1 else 0,
+    antidiag_mul_self n R, antidiag_mul_self n R⟩
+
+`GlobalTheory.LocLanglands.tilde` (def)
+Signature:
+GlobalTheory.LocLanglands.tilde {n : ℕ} {R : Type} [CommRing R] (g : GL (Fin n) R) : GL (Fin n) R
+As written:
+def tilde {n : ℕ} {R : Type} [CommRing R] (g : GL (Fin n) R) : GL (Fin n) R :=
+  longElt n R * GlobalTheory.CuspRep.invT n R g
+
+`GlobalTheory.LocLanglands.corner` (def)
+Signature:
+GlobalTheory.LocLanglands.corner {m : ℕ} {R : Type} [CommRing R] (g : GL (Fin m) R) :
+  GL (Fin (m + 1)) R
+As written:
+def corner {m : ℕ} {R : Type} [CommRing R] (g : GL (Fin m) R) : GL (Fin (m + 1)) R :=
+  emb₂ R (stdSum (rfl : m + 1 = m + 1)) (g, 1)
+
+`GlobalTheory.LocLanglands.IsTestFun` (def)
+Signature:
+GlobalTheory.LocLanglands.IsTestFun {k : Type} [Field k] [TopologicalSpace k] {m : ℕ}
+  (f : GL (Fin m) k → ℂ) : Prop
+As written:
+def IsTestFun (f : GL (Fin m) k → ℂ) : Prop :=
+  (∀ u ∈ unipB k (Fin m), ∀ g, f (u * g) = f g) ∧ IsLocallyConstant f ∧
+    ∃ C : Set (GL (Fin m) k), IsCompact C ∧ ∀ g, f g ≠ 0 → ∃ u ∈ unipB k (Fin m), ∃ c ∈ C, g = u * c
+
+`GlobalTheory.LocLanglands.IsInvIntegral` (def)
+Signature:
+GlobalTheory.LocLanglands.IsInvIntegral {k : Type} [Field k] [TopologicalSpace k] {m : ℕ}
+  (I : (GL (Fin m) k → ℂ) →ₗ[ℂ] ℂ) : Prop
+As written:
+def IsInvIntegral (I : (GL (Fin m) k → ℂ) →ₗ[ℂ] ℂ) : Prop :=
+  ∀ f, IsTestFun f → ∀ x, I (fun g => f (g * x)) = I f
+
+`GlobalTheory.LocLanglands.HasPairEps` (def)
+Signature:
+GlobalTheory.LocLanglands.HasPairEps {k : Type} [Field k] [TopologicalSpace k] {m : ℕ} {V V' : Type}
+  [AddCommGroup V] [Module ℂ V] [AddCommGroup V'] [Module ℂ V'] (ψ : AddChar k Circle)
+  (π : Representation ℂ (GL (Fin (m + 1)) k) V) (τ : Representation ℂ (GL (Fin m) k) V') (e : ℂ) :
+  Prop
+As written:
+def HasPairEps (ψ : AddChar k Circle) (π : Representation ℂ (GL (Fin (m + 1)) k) V)
+    (τ : Representation ℂ (GL (Fin m) k) V') (e : ℂ) : Prop :=
+  ∀ ω : kˣ →* ℂˣ, HasCentralChar τ ω →
+    ∀ (l : Module.Dual ℂ V) (l' : Module.Dual ℂ V'), IsFunctional ψ π l → IsFunctional ψ⁻¹ τ l' →
+      ∀ I : (GL (Fin m) k → ℂ) →ₗ[ℂ] ℂ, IsInvIntegral I → ∀ (v : V) (v' : V'),
+        I (fun g => l (π (tilde (corner g)) v) * l' (τ (tilde g) v')) =
+          (ω (-1) : ℂ) ^ m * e * I (fun g => l (π (corner g) v) * l' (τ g v'))
+
+`GlobalTheory.LocLanglands.isInvIntegral_zero` (theorem)
+Signature:
+GlobalTheory.LocLanglands.isInvIntegral_zero {k : Type} [Field k] [TopologicalSpace k] :
+  GlobalTheory.LocLanglands.IsInvIntegral (LinearMap.proj 1)
+
+`GlobalTheory.LocLanglands.hasPairEps_zero_iff` (theorem)
+Signature:
+GlobalTheory.LocLanglands.hasPairEps_zero_iff {k : Type} [Field k] [TopologicalSpace k]
+  (ψ : AddChar k Circle) (χ : kˣ →* ℂˣ) (e : ℂ) :
+  GlobalTheory.LocLanglands.HasPairEps ψ (GlobalTheory.SmGL.detRep (Fin (0 + 1)) χ)
+      (GlobalTheory.SmGL.detRep (Fin 0) 1) e ↔
+    e = 1
+
+`GlobalTheory.LocLanglands.IsLocalArtin` (structure)
+Signature:
+GlobalTheory.LocLanglands.IsLocalArtin {Ω : Type} [Field Ω] {A : ValuationSubring Ω} {E : Type}
+  [Field E] [NumberField E] [Algebra E Ω] [IsAlgClosure E Ω]
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w)
+  (a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →*
+      (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ) :
+  Prop
+As written:
+structure IsLocalArtin {E : Type} [Field E] [NumberField E] [Algebra E Ω] [IsAlgClosure E Ω]
+    {w : HeightOneSpectrum (𝓞 E)} (h : IsPlaceOver A w) (a : Weil h →* (w.adicCompletion E)ˣ) : Prop where
+  surj : Function.Surjective a
+  cont : Continuous fun σ : Ine (F := E) A => a (ineIncl h σ)
+  ord_eq : ∀ σ, ord (w.adicCompletion E) (a σ) = -deg σ
+  factor : ∀ ξ : Weil h →* ℂˣ, WeilDeligne.IsSmooth ξ → ∃ χ, IsSmoothChar χ ∧ ξ = χ.comp a
+  glob : ∀ art : Ideles E →* Gab E Ω, IsGlobalArtin art →
+    ∀ σ : Weil h, art (localIdele E w (a σ)) = toAb E Ω σ
+
+`GlobalTheory.LocLanglands.IsLocalArtin.smooth` (theorem)
+Signature:
+GlobalTheory.LocLanglands.IsLocalArtin.smooth {Ω : Type} [Field Ω] {A : ValuationSubring Ω}
+  {E : Type} [Field E] [NumberField E] [Algebra E Ω] [IsAlgClosure E Ω]
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w}
+  {a :
+    ↥(GlobalTheory.WeilDeligne.Weil h) →* (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ}
+  (ha : GlobalTheory.LocLanglands.IsLocalArtin h a)
+  {χ : (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)ˣ →* ℂˣ}
+  (hχ : GlobalTheory.SmGL.IsSmoothChar χ) : GlobalTheory.WeilDeligne.IsSmooth (χ.comp a)
+
+`GlobalTheory.LocLanglands.IsLocalExt` (def)
+Signature:
+GlobalTheory.LocLanglands.IsLocalExt {Ω : Type} [Field Ω] {A : ValuationSubring Ω} {K : Type}
+  (L : Type) [Field K] [NumberField K] [Algebra K Ω] [Field L] [Algebra L Ω]
+  {v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A v) : Prop
+As written:
+def IsLocalExt (h : IsPlaceOver A v) : Prop :=
+  ∀ σ : G K Ω, ∃ τ : Weil h, ∀ x : L, (τ : G K Ω) (algebraMap L Ω x) = σ (algebraMap L Ω x)
+
+`GlobalTheory.LocLanglands.Induces` (def)
+Signature:
+GlobalTheory.LocLanglands.Induces {Ω : Type} [Field Ω] {A : ValuationSubring Ω} {K L : Type}
+  [Field K] [NumberField K] [Algebra K Ω] [IsAlgClosure K Ω] [Field L] [NumberField L] [Algebra L Ω]
+  [IsAlgClosure L Ω] [Algebra K L]
+  {v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)}
+  {v' : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers L)}
+  {h' : Formalism.ConjugateSelfDual.IsPlaceOver A v'}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A v} (x : GlobalTheory.WeilDeligne.WD h')
+  (y : GlobalTheory.WeilDeligne.WD h) : Prop
+As written:
+def Induces {h' : IsPlaceOver A v'} {h : IsPlaceOver A v} (x : WD h') (y : WD h) : Prop :=
+  ∃ (m n : ℕ) (a : WDRep h' (Fin m → ℂ)) (b : WDRep h (Fin n → ℂ)) (j : (Fin m → ℂ) →ₗ[ℂ] (Fin n → ℂ)),
+    WD.mk a = x ∧ WD.mk b = y ∧ n = Module.finrank K L * m ∧
+    (∀ (σ' : Weil h') (σ : Weil h), (∀ z : Ω, (σ : G K Ω) z = (σ' : G L Ω) z) → ∀ u, j (a.ρ σ' u) = b.ρ σ (j u)) ∧
+    Submodule.span ℂ (Set.range fun p : Weil h × (Fin m → ℂ) => b.ρ p.1 (j p.2)) = ⊤
+
+`GlobalTheory.LocLanglands.isLocalExt_self` (theorem)
+Signature:
+GlobalTheory.LocLanglands.isLocalExt_self {Ω : Type} [Field Ω] {A : ValuationSubring Ω} {K : Type}
+  [Field K] [NumberField K] [Algebra K Ω]
+  {v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A v) : GlobalTheory.LocLanglands.IsLocalExt K h
+
+`GlobalTheory.LocLanglands.induces_self` (theorem)
+Signature:
+GlobalTheory.LocLanglands.induces_self {Ω : Type} [Field Ω] {A : ValuationSubring Ω} {K : Type}
+  [Field K] [NumberField K] [Algebra K Ω] [IsAlgClosure K Ω]
+  {v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)}
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A v} (x : GlobalTheory.WeilDeligne.WD h) :
+  GlobalTheory.LocLanglands.Induces x x
+
+`GlobalTheory.LocLanglands.EpsFamily` (abbrev)
+Signature:
+GlobalTheory.LocLanglands.EpsFamily {Ω : Type} [Field Ω] (A : ValuationSubring Ω) : Type 1
+As written:
+abbrev EpsFamily : Type 1 :=
+  ∀ (L : Type) [Field L] [NumberField L] [Algebra L Ω] [IsAlgClosure L Ω] (v : HeightOneSpectrum (𝓞 L))
+    (h : IsPlaceOver A v), AddChar (v.adicCompletion L) Circle → WD h → ℂˣ
+
+`GlobalTheory.LocLanglands.IsDeligneEps` (structure)
+Signature:
+GlobalTheory.LocLanglands.IsDeligneEps {Ω : Type} [Field Ω] {A : ValuationSubring Ω}
+  (ε : GlobalTheory.LocLanglands.EpsFamily A) : Prop
+As written:
+structure IsDeligneEps (ε : EpsFamily A) : Prop where
+  add : ∀ (L : Type) [Field L] [NumberField L] [Algebra L Ω] [IsAlgClosure L Ω] (v : HeightOneSpectrum (𝓞 L))
+    (h : IsPlaceOver A v) (ψ : AddChar (v.adicCompletion L) Circle), Continuous ψ → ψ ≠ 1 →
+    ∀ x y : WD h, ε L v h ψ (x.lpSum y) = ε L v h ψ x * ε L v h ψ y
+  char : ∀ (L : Type) [Field L] [NumberField L] [Algebra L Ω] [IsAlgClosure L Ω] (v : HeightOneSpectrum (𝓞 L))
+    (h : IsPlaceOver A v) (ψ : AddChar (v.adicCompletion L) Circle), Continuous ψ → ψ ≠ 1 →
+    ∀ (a : Weil h →* (v.adicCompletion L)ˣ) (ha : IsLocalArtin h a) (χ : (v.adicCompletion L)ˣ →* ℂˣ)
+      (hχ : IsSmoothChar χ), IsTateEps ψ χ (ε L v h ψ (WD.lpOfChar h (χ.comp a) (ha.smooth hχ)))
+  ind : ∀ (K L : Type) [Field K] [NumberField K] [Algebra K Ω] [IsAlgClosure K Ω]
+    [Field L] [NumberField L] [Algebra L Ω] [IsAlgClosure L Ω] [Algebra K L] [IsScalarTower K L Ω]
+    (v : HeightOneSpectrum (𝓞 K)) (v' : HeightOneSpectrum (𝓞 L)) (h : IsPlaceOver A v) (h' : IsPlaceOver A v'),
+    IsLocalExt L h →
+    ∀ (ψ : AddChar (v.adicCompletion K) Circle) (ψ' : AddChar (v'.adicCompletion L) Circle),
+      Continuous ψ → ψ ≠ 1 → Continuous ψ' →
+      (∀ z : L, ψ' (algebraMap L _ z) = ψ (algebraMap K _ (Algebra.trace K L z))) →
+      ∀ (x₁ x₂ : WD h') (y₁ y₂ : WD h), Induces x₁ y₁ → Induces x₂ y₂ → x₁.lpDim = x₂.lpDim →
+        ε K v h ψ y₁ * ε L v' h' ψ' x₂ = ε K v h ψ y₂ * ε L v' h' ψ' x₁
+
+--- File 7 of 19 ---
+
+`GlobalTheory.LocalData.padicChar_eq` (theorem)
+Signature:
+GlobalTheory.LocalData.padicChar_eq (l : ℕ) [hl : Fact (Nat.Prime l)] {x : ℚ_[l]} {a : ℚ}
+  (ha : GlobalTheory.LocalData.IsPrincipalPart l x a) :
+  (GlobalTheory.LocalData.padicChar l) x = Complex.exp (2 * ↑Real.pi * Complex.I * ↑a)
+
+`GlobalTheory.LocalData.resChar_prime` (theorem)
+Signature:
+GlobalTheory.LocalData.resChar_prime {F : Type} [Field F] [NumberField F]
+  (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) :
+  Nat.Prime (Formalism.MainNotions.S.Loc.resChar p)
+
+`GlobalTheory.LocalData.resChar_mem` (theorem)
+Signature:
+GlobalTheory.LocalData.resChar_mem {F : Type} [Field F] [NumberField F]
+  (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) :
+  ↑(Formalism.MainNotions.S.Loc.resChar p) ∈ p.asIdeal
+
+`GlobalTheory.LocalData.complRel` (def)
+Signature:
+GlobalTheory.LocalData.complRel {F : Type} [Field F] [NumberField F]
+  (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) :
+  ValuativeRel (IsDedekindDomain.HeightOneSpectrum.adicCompletion F p)
+As written:
+@[reducible] def complRel : ValuativeRel (p.adicCompletion F) :=
+  ValuativeRel.ofValuation (Valued.v : Valuation (p.adicCompletion F) (WithZero (Multiplicative ℤ)))
+
+`GlobalTheory.LocalData.isLocalField` (theorem)
+Signature:
+GlobalTheory.LocalData.isLocalField {F : Type} [Field F] [NumberField F]
+  (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) :
+  IsNonarchimedeanLocalField (IsDedekindDomain.HeightOneSpectrum.adicCompletion F p)
+
+`GlobalTheory.LocalData.norm_resChar_lt_one` (theorem)
+Signature:
+GlobalTheory.LocalData.norm_resChar_lt_one {F : Type} [Field F] [NumberField F]
+  (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) :
+  ‖↑(Formalism.MainNotions.S.Loc.resChar p)‖ < 1
+
+`GlobalTheory.LocalData.complRel_algebraMap` (theorem)
+Signature:
+GlobalTheory.LocalData.complRel_algebraMap {F : Type} [Field F] [NumberField F]
+  (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) (x y : F) :
+  (algebraMap F (IsDedekindDomain.HeightOneSpectrum.adicCompletion F p)) x ≤ᵥ
+      (algebraMap F (IsDedekindDomain.HeightOneSpectrum.adicCompletion F p)) y ↔
+    (IsDedekindDomain.HeightOneSpectrum.valuation F p) x ≤
+      (IsDedekindDomain.HeightOneSpectrum.valuation F p) y
+
+`GlobalTheory.LocalData.exists_locAt` (theorem)
+Signature:
+GlobalTheory.LocalData.exists_locAt (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E]
+  [Algebra F E] (sig : E →ₐ[F] E) :
+  Module.finrank F E = 2 →
+    ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)), ∃ L, L.split = none
+
+--- File 8 of 19 ---
+
+`GlobalTheory.PRep.eig` (def)
+Signature:
+GlobalTheory.PRep.eig {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (ρ : Representation k G V) (H : Subgroup G) (χ : ↥H →* kˣ) : Submodule k V
+As written:
+def eig (ρ : Representation k G V) (H : Subgroup G) (χ : H →* kˣ) : Submodule k V where
+  carrier := {v | ∀ h : H, ρ (h : G) v = (χ h : k) • v}
+  add_mem' := by
+    intro a b ha hb h
+    rw [map_add, ha h, hb h, smul_add]
+  zero_mem' := by intro h; simp
+  smul_mem' := by
+    intro c v hv h
+    rw [map_smul, hv h, smul_comm]
+
+`GlobalTheory.PRep.fixed` (def)
+Signature:
+GlobalTheory.PRep.fixed {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (ρ : Representation k G V) (H : Subgroup G) : Submodule k V
+As written:
+def fixed (ρ : Representation k G V) (H : Subgroup G) : Submodule k V := eig ρ H 1
+
+`GlobalTheory.PRep.twKer` (def)
+Signature:
+GlobalTheory.PRep.twKer {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (ρ : Representation k G V) (N : Subgroup G) (ψ : ↥N →* kˣ) : Submodule k V
+As written:
+def twKer (ρ : Representation k G V) (N : Subgroup G) (ψ : N →* kˣ) : Submodule k V :=
+  Submodule.span k {w | ∃ (n : N) (v : V), w = ρ (n : G) v - (ψ n : k) • v}
+
+`GlobalTheory.PRep.TwJacquet` (abbrev)
+Signature:
+GlobalTheory.PRep.TwJacquet {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (ρ : Representation k G V) (N : Subgroup G) (ψ : ↥N →* kˣ) : Type
+As written:
+abbrev TwJacquet (ρ : Representation k G V) (N : Subgroup G) (ψ : N →* kˣ) : Type := V ⧸ twKer ρ N ψ
+
+`GlobalTheory.PRep.sub` (def)
+Signature:
+GlobalTheory.PRep.sub {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (ρ : Representation k G V) (U : Submodule k V) (hU : ∀ (g : G), ∀ v ∈ U, (ρ g) v ∈ U) :
+  Representation k G ↥U
+As written:
+def sub (ρ : Representation k G V) (U : Submodule k V) (hU : ∀ g, ∀ v ∈ U, ρ g v ∈ U) :
+    Representation k G U where
+  toFun g := (ρ g).restrict (hU g)
+  map_one' := by ext v; simp
+  map_mul' a b := by ext v; simp
+
+`GlobalTheory.PRep.ind` (def)
+Signature:
+GlobalTheory.PRep.ind {k G : Type} [Field k] [Group G] {W : Type} [AddCommGroup W] [Module k W]
+  (H : Subgroup G) (σ : Representation k (↥H) W) :
+  Representation k G ↥(GlobalTheory.PRep.indSpace H σ)
+As written:
+def ind (H : Subgroup G) (σ : Representation k H W) : Representation k G (indSpace H σ) :=
+  sub (rightReg k G W) (indSpace H σ) (by
+    intro g f hf h x
+    have := hf h (x * g)
+    simpa [rightReg, LinearMap.funLeft, mul_assoc] using this)
+
+`GlobalTheory.PRep.smoothPart` (def)
+Signature:
+GlobalTheory.PRep.smoothPart {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  [TopologicalSpace G] [IsTopologicalGroup G] (ρ : Representation k G V) : Submodule k V
+As written:
+def smoothPart (ρ : Representation k G V) : Submodule k V where
+  carrier := {v | IsOpen {g : G | ρ g v = v}}
+  add_mem' := by
+    intro a b ha hb
+    let T : Subgroup G :=
+      { carrier := {g | ρ g (a + b) = a + b}
+        mul_mem' := by intro x y hx hy; simp only [Set.mem_setOf_eq, map_mul, Module.End.mul_apply] at *; rw [hy, hx]
+        one_mem' := by simp
+        inv_mem' := by
+          intro x hx
+          simp only [Set.mem_setOf_eq] at *
+          conv_lhs => rw [← hx]
+          rw [← Module.End.mul_apply, ← map_mul]; simp }
+    refine T.isOpen_of_mem_nhds (g := 1) (Filter.mem_of_superset ((ha.inter hb).mem_nhds (by simp)) ?_)
+    rintro g ⟨h1, h2⟩
+    show ρ g (a + b) = a + b
+    rw [map_add, h1, h2]
+  zero_mem' := by simp
+  smul_mem' := by
+    intro c v hv
+    by_cases hc : c = 0
+    · simp [hc]
+    · have : {g : G | ρ g (c • v) = c • v} = {g : G | ρ g v = v} := by
+        ext g; simp [smul_right_inj hc]
+      show IsOpen {g : G | ρ g (c • v) = c • v}
+      rw [this]; exact hv
+
+`GlobalTheory.PRep.smoothPart_stable` (theorem)
+Signature:
+GlobalTheory.PRep.smoothPart_stable {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  [TopologicalSpace G] [IsTopologicalGroup G] (ρ : Representation k G V) (g : G) (v : V)
+  (hv : v ∈ GlobalTheory.PRep.smoothPart ρ) : (ρ g) v ∈ GlobalTheory.PRep.smoothPart ρ
+
+--- File 9 of 19 ---
+
+`GlobalTheory.Published.DepthZeroTypeInertia` (def)
+Signature:
+GlobalTheory.Published.DepthZeroTypeInertia : Prop
+As written:
+def DepthZeroTypeInertia : Prop :=
+  ∀ (E E' Ω : Type) [Field E] [NumberField E] [Field E'] [NumberField E'] [Field Ω] [Algebra E E'] [Algebra E Ω]
+    [Algebra E' Ω] [IsScalarTower E E' Ω] [IsAlgClosure E Ω] [IsAlgClosure E' Ω] (g : ℕ) [Fact g.Prime]
+    (A : ValuationSubring Ω) (w : HeightOneSpectrum (𝓞 E)) (h : IsPlaceOver A w)
+    (w' : HeightOneSpectrum (𝓞 E')) (h' : IsPlaceOver A w')
+    (rc : IrrGL (w.adicCompletion E) → WD h), IsRec h rc →
+    ∀ (i : ℚ_[g] ≃+* w.adicCompletion E), Continuous i →
+    ∀ n : ℕ, 0 < n → ((g : ℕ) : 𝓞 E') ∉ w'.asIdeal ^ 2 → normV w' = g ^ n →
+    ∀ a' : Weil h' →* (w'.adicCompletion E')ˣ, IsLocalArtin h' a' →
+    ∀ (K : Type) [Field K] [Algebra (ZMod g) K] (red : 𝓞 E' →+* K), Function.Surjective red →
+      RingHom.ker red = w'.asIdeal →
+    ∀ θ : Kˣ →* ℂˣ, IsRegularChar g n θ →
+    ∀ τ : FDRep ℂ (Gn g n), IsCusp τ.character →
+      (∀ y : Gn g n, Irreducible (y : Mt g n).charpoly → ∀ z : Kˣ, aeval (z : K) (y : Mt g n).charpoly = 0 →
+        τ.character y = (-1) ^ (n - 1) * ∑ j ∈ Finset.range n, ((θ (z ^ g ^ j) : ℂˣ) : ℂ)) →
+    ∀ σ : GlobalTheory.SmGL.IrrRep (GL (Fin n) (w.adicCompletion E)),
+      GlobalTheory.SerSys.TameGen.Inflates (σ.ρ.comp (Matrix.GeneralLinearGroup.map i.toRingHom)) τ →
+      (rc (cls σ)).mono0 ∧
+      ∀ (t : Ine (F := E') A) (x : 𝓞 E') (z : Kˣ), red x = z →
+        Valued.v ((a' (ineIncl h' t) : w'.adicCompletion E') - algebraMap E' (w'.adicCompletion E') (x : E')) < 1 →
+        (rc (cls σ)).inePol (AlgEquiv.restrictScalars E (t : G E' Ω)) =
+          ∏ j ∈ Finset.range n, (X - C ((θ (z ^ g ^ j) : ℂˣ) : ℂ))
+
+--- File 10 of 19 ---
+
+`GlobalTheory.Published.IsRegularChar` (def)
+Signature:
+GlobalTheory.Published.IsRegularChar (g d : ℕ) {K : Type} [Field K] (θ : Kˣ →* ℂˣ) : Prop
+As written:
+def IsRegularChar (g d : ℕ) {K : Type} [Field K] (θ : Kˣ →* ℂˣ) : Prop :=
+  ∀ i j, i < d → j < d → θ ^ g ^ i = θ ^ g ^ j → i = j
+
+`GlobalTheory.Published.GreenRegularCharacters` (def)
+Signature:
+GlobalTheory.Published.GreenRegularCharacters : Prop
+As written:
+def GreenRegularCharacters : Prop :=
+  ∀ (g : ℕ) [Fact g.Prime] (d : ℕ), 0 < d → ∀ (K : Type) [Field K] [Algebra (ZMod g) K], Module.finrank (ZMod g) K = d →
+    ∃ τ : (Kˣ →* ℂˣ) → Gn g d → ℂ,
+      (∀ θ, IsRegularChar g d θ → IsCusp (τ θ) ∧ τ θ 1 = ∏ i ∈ Finset.Ico 1 d, ((g : ℂ) ^ i - 1) ∧
+        ∀ y : Gn g d, Irreducible (y : Mt g d).charpoly → ∀ z : Kˣ, aeval (z : K) (y : Mt g d).charpoly = 0 →
+          τ θ y = (-1) ^ (d - 1) * ∑ i ∈ Finset.range d, ((θ (z ^ g ^ i) : ℂˣ) : ℂ)) ∧
+      (∀ θ θ', IsRegularChar g d θ → IsRegularChar g d θ' → (τ θ = τ θ' ↔ ∃ i < d, θ' = θ ^ g ^ i)) ∧
+      ∀ χ : Gn g d → ℂ, IsCusp χ → ∃ θ, IsRegularChar g d θ ∧ χ = τ θ
+
+--- File 11 of 19 ---
+
+`GlobalTheory.SerSys.TameGen.IsSC` (def)
+Signature:
+GlobalTheory.SerSys.TameGen.IsSC {g : ℕ} [Fact (Nat.Prime g)] (ρ : GlobalTheory.GLp.Supp.GLRep g) :
+  Prop
+As written:
+def IsSC (ρ : GLRep g) : Prop := 0 < ρ.1 ∧ IsIrrRep ρ.2.ρ ∧ PRep.IsSupercuspidal ρ.2.ρ
+
+`GlobalTheory.SerSys.TameGen.Inflates` (def)
+Signature:
+GlobalTheory.SerSys.TameGen.Inflates {g : ℕ} [Fact (Nat.Prime g)] {n : ℕ} {V : Type}
+  [AddCommGroup V] [Module ℂ V] (π : Representation ℂ (GL (Fin n) ℚ_[g]) V)
+  (τ : FDRep ℂ (GlobalTheory.GLq.Gn g n)) : Prop
+As written:
+def Inflates {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] (π : Representation ℂ (GL (Fin n) ℚ_[g]) V)
+    (τ : FDRep ℂ (Gn g n)) : Prop :=
+  ∃ φ : τ →ₗ[ℂ] V, φ ≠ 0 ∧ ∀ (k : GL (Fin n) ℤ_[g]) (w : τ), φ (τ.ρ (red g n k) w) = π (inc g n k) (φ w)
+
+`GlobalTheory.SerSys.TameGen.liftPoly` (def)
+Signature:
+GlobalTheory.SerSys.TameGen.liftPoly {g : ℕ} [Fact (Nat.Prime g)]
+  (teich : Formalism.CyclotomicNorms.Fbar g → ℂ) (f : Polynomial (ZMod g)) : Polynomial ℂ
+As written:
+def liftPoly (teich : Formalism.CyclotomicNorms.Fbar g → ℂ) (f : (ZMod g)[X]) : ℂ[X] :=
+  ((Formalism.CyclotomicNorms.rootsBar f).map fun x => X - C (teich x)).prod
+
+`GlobalTheory.SerSys.TameGen.SupportCompat` (def)
+Signature:
+GlobalTheory.SerSys.TameGen.SupportCompat {g : ℕ} [Fact (Nat.Prime g)] {LP : Type}
+  (ine : LP → Polynomial ℂ) (rec : GlobalTheory.GLp.Supp.GLRep g → LP) : Prop
+As written:
+def SupportCompat {LP : Type} (ine : LP → ℂ[X]) (rec : GLRep g → LP) : Prop :=
+  ∀ π : GLRep g, IsIrrRep π.2.ρ → PRep.IsSmooth π.2.ρ →
+    ∃ L : List (GLRep g), InInd π L ∧ (∀ ρ ∈ L, IsSC ρ) ∧ ine (rec π) = (L.map fun ρ => ine (rec ρ)).prod
+
+--- File 12 of 19 ---
+
+`GlobalTheory.SmGL.jhMult_filtration` (theorem)
+Signature:
+GlobalTheory.SmGL.jhMult_filtration {F G V W : Type} [Field F] [Group G] [AddCommGroup V]
+  [Module F V] [AddCommGroup W] [Module F W] {σ : Representation F G W} (hσ : σ.IsIrreducible)
+  {ρ : Representation F G V} {N : ℕ} (S : Fin (N + 1) → Subrepresentation ρ) (hS : Monotone S)
+  (h0 : S 0 = ⊥) (h1 : S (Fin.last N) = ⊤) :
+  GlobalTheory.SmGL.jhMult σ ρ =
+    ∑ t, GlobalTheory.SmGL.jhMult σ (GlobalTheory.SmGL.subQuot (S t.succ) (S t.castSucc))
+
+`GlobalTheory.SmGL.HasFiniteLength.of_equiv` (theorem)
+Signature:
+GlobalTheory.SmGL.HasFiniteLength.of_equiv {F G V U : Type} [Field F] [Group G] [AddCommGroup V]
+  [Module F V] [AddCommGroup U] [Module F U] {ρ : Representation F G V} {τ : Representation F G U}
+  (h : GlobalTheory.SmGL.HasFiniteLength ρ) (φ : ρ.Equiv τ) : GlobalTheory.SmGL.HasFiniteLength τ
+
+`GlobalTheory.SmGL.IrrRep` (structure)
+Signature:
+GlobalTheory.SmGL.IrrRep (G : Type) [Group G] [TopologicalSpace G] : Type 1
+As written:
+structure IrrRep : Type 1 where
+
+  V : Type
+  [acg : AddCommGroup V]
+  [mod : Module ℂ V]
+
+  ρ : Representation ℂ G V
+  smooth : IsSmooth ρ
+  irr : ρ.IsIrreducible
+
+`GlobalTheory.SmGL.IrrRep.ofChar` (def)
+Signature:
+GlobalTheory.SmGL.IrrRep.ofChar {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  (χ : G →* ℂˣ) (h : GlobalTheory.SmGL.IsSmoothChar χ) : GlobalTheory.SmGL.IrrRep G
+As written:
+def IrrRep.ofChar {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (χ : G →* ℂˣ)
+    (h : IsSmoothChar χ) : IrrRep G :=
+  ⟨ℂ, SmGL.ofChar χ, (isSmooth_ofChar_iff χ).2 h, isIrreducible_ofChar χ⟩
+
+`GlobalTheory.SmGL.IrrRep.setoid` (instance)
+Signature:
+GlobalTheory.SmGL.IrrRep.setoid (G : Type) [Group G] [TopologicalSpace G] :
+  Setoid (GlobalTheory.SmGL.IrrRep G)
+As written:
+instance IrrRep.setoid : Setoid (IrrRep G) where
+  r σ τ := Nonempty (σ.ρ.Equiv τ.ρ)
+  iseqv := ⟨fun _ => ⟨.refl _⟩, fun ⟨φ⟩ => ⟨φ.symm⟩, fun ⟨φ⟩ ⟨ψ⟩ => ⟨φ.trans ψ⟩⟩
+
+`GlobalTheory.SmGL.IrrCl` (def)
+Signature:
+GlobalTheory.SmGL.IrrCl (G : Type) [Group G] [TopologicalSpace G] : Type 1
+As written:
+def IrrCl : Type 1 := Quotient (IrrRep.setoid G)
+
+`GlobalTheory.SmGL.Groth` (abbrev)
+Signature:
+GlobalTheory.SmGL.Groth (G : Type) [Group G] [TopologicalSpace G] : Type 1
+As written:
+abbrev Groth : Type 1 := IrrCl G →₀ ℤ
+
+`GlobalTheory.SmGL.IrrRep.cl` (def)
+Signature:
+GlobalTheory.SmGL.IrrRep.cl {G : Type} [Group G] [TopologicalSpace G]
+  (σ : GlobalTheory.SmGL.IrrRep G) : GlobalTheory.SmGL.IrrCl G
+As written:
+def IrrRep.cl (σ : IrrRep G) : IrrCl G := Quotient.mk _ σ
+
+`GlobalTheory.SmGL.IrrRep.cl_eq_iff` (theorem)
+Signature:
+GlobalTheory.SmGL.IrrRep.cl_eq_iff {G : Type} [Group G] [TopologicalSpace G]
+  {σ τ : GlobalTheory.SmGL.IrrRep G} : σ.cl = τ.cl ↔ Nonempty (σ.ρ.Equiv τ.ρ)
+
+`GlobalTheory.SmGL.IrrCl.rep` (def)
+Signature:
+GlobalTheory.SmGL.IrrCl.rep {G : Type} [Group G] [TopologicalSpace G]
+  (c : GlobalTheory.SmGL.IrrCl G) : GlobalTheory.SmGL.IrrRep G
+As written:
+def IrrCl.rep (c : IrrCl G) : IrrRep G := Quotient.out c
+
+`GlobalTheory.SmGL.IrrCl.cl_rep` (theorem)
+Signature:
+GlobalTheory.SmGL.IrrCl.cl_rep {G : Type} [Group G] [TopologicalSpace G]
+  (c : GlobalTheory.SmGL.IrrCl G) : c.rep.cl = c
+
+`GlobalTheory.SmGL.IrrRep.nonempty_equiv_rep` (theorem)
+Signature:
+GlobalTheory.SmGL.IrrRep.nonempty_equiv_rep {G : Type} [Group G] [TopologicalSpace G]
+  (σ : GlobalTheory.SmGL.IrrRep G) : Nonempty (σ.cl.rep.ρ.Equiv σ.ρ)
+
+--- File 13 of 19 ---
+
+`GlobalTheory.SmGL.continuous_glDet` (theorem)
+Signature:
+GlobalTheory.SmGL.continuous_glDet {n : Type} [Fintype n] [DecidableEq n] {R : Type} [CommRing R]
+  [TopologicalSpace R] [IsTopologicalRing R] : Continuous ⇑Matrix.GeneralLinearGroup.det
+
+`GlobalTheory.SmGL.IsSmoothChar.detChar` (theorem)
+Signature:
+GlobalTheory.SmGL.IsSmoothChar.detChar {n : Type} [Fintype n] [DecidableEq n] {R : Type}
+  [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] {χ : Rˣ →* ℂˣ}
+  (h : GlobalTheory.SmGL.IsSmoothChar χ) :
+  GlobalTheory.SmGL.IsSmoothChar (GlobalTheory.SmGL.detChar n χ)
+
+`GlobalTheory.SmGL.HasCentralChar` (def)
+Signature:
+GlobalTheory.SmGL.HasCentralChar {n : Type} [Fintype n] [DecidableEq n] {V : Type} [AddCommGroup V]
+  [Module ℂ V] {R : Type} [CommRing R] (π : Representation ℂ (GL n R) V) (ω : Rˣ →* ℂˣ) : Prop
+As written:
+def HasCentralChar (π : Representation ℂ (GL n R) V) (ω : Rˣ →* ℂˣ) : Prop :=
+  ∀ z v, π (GeneralLinearGroup.scalar n z) v = (ω z : ℂ) • v
+
+`GlobalTheory.SmGL.torusChar` (def)
+Signature:
+GlobalTheory.SmGL.torusChar {R : Type} [CommRing R] {n : Type} [Fintype n] (χ : n → Rˣ →* ℂˣ) :
+  (n → Rˣ) →* ℂˣ
+As written:
+def torusChar {n : Type} [Fintype n] (χ : n → Rˣ →* ℂˣ) : (n → Rˣ) →* ℂˣ :=
+  ∏ i, (χ i).comp (Pi.evalMonoidHom (fun _ => Rˣ) i)
+
+--- File 14 of 19 ---
+
+`GlobalTheory.SmGL.SizeMatrix.nonempty_cols` (theorem)
+Signature:
+GlobalTheory.SmGL.SizeMatrix.nonempty_cols {α β : Type} [Fintype α] [Fintype β] {m : α → Type}
+  [(i : α) → Fintype (m i)] {m' : β → Type} [(j : β) → Fintype (m' j)]
+  (b : GlobalTheory.SmGL.SizeMatrix m m') : Nonempty ((j : β) → (i : α) × Fin (↑b i j) ≃ m' j)
+
+`GlobalTheory.SmGL.GrothGL` (abbrev)
+Signature:
+GlobalTheory.SmGL.GrothGL (k : Type) [Field k] [TopologicalSpace k] : Type 1
+As written:
+abbrev GrothGL : Type 1 := (Σ n : ℕ, IrrCl (GL (Fin n) k)) →₀ ℤ
+
+`GlobalTheory.SmGL.Segment` (structure)
+Signature:
+GlobalTheory.SmGL.Segment (k : Type) [Field k] [TopologicalSpace k] : Type 1
+As written:
+structure Segment : Type 1 where
+
+  d : ℕ
+  d_pos : 0 < d
+
+  start : IrrCl (GL (Fin d) k)
+  cusp : ∃ σ : IrrRep (GL (Fin d) k), σ.cl = start ∧ IsCuspidal σ.ρ
+
+  len : ℕ
+  len_pos : 0 < len
+
+`GlobalTheory.SmGL.clsGL` (def)
+Signature:
+GlobalTheory.SmGL.clsGL {k : Type} [Field k] [TopologicalSpace k] {V : Type} [AddCommGroup V]
+  [Module ℂ V] {n : ℕ} (π : Representation ℂ (GL (Fin n) k) V)
+  (h : GlobalTheory.SmGL.HasFiniteLength π) : GlobalTheory.SmGL.GrothGL k
+As written:
+def clsGL {n : ℕ} (π : Representation ℂ (GL (Fin n) k) V) (h : HasFiniteLength π) : GrothGL k :=
+  (cls π h).mapDomain (Sigma.mk n)
+
+--- File 15 of 19 ---
+
+`GlobalTheory.SmGL.jacquet_mk` (theorem)
+Signature:
+GlobalTheory.SmGL.jacquet_mk {F G H V : Type} [Field F] [Group G] [Group H] [AddCommGroup V]
+  [Module F V] (ρ : Representation F G V) (N : Subgroup G) (s : H →* G)
+  (hs : ∀ (m : H), s m ∈ Subgroup.normalizer ↑N) (m : H) (v : V) :
+  ((GlobalTheory.PRep.jacquet ρ N s hs) m) (Submodule.Quotient.mk v) =
+    Submodule.Quotient.mk ((ρ (s m)) v)
+
+`GlobalTheory.SmGL.isSmooth_iff_isSmoothRep` (theorem)
+Signature:
+GlobalTheory.SmGL.isSmooth_iff_isSmoothRep {G : Type} [Group G] [TopologicalSpace G] {X : Type}
+  [AddCommGroup X] [Module ℂ X] (ρ : Representation ℂ G X) :
+  GlobalTheory.PRep.IsSmooth ρ ↔ GlobalTheory.SplitWeil.IsSmoothRep ρ
+
+`GlobalTheory.SmGL.IsSmoothChar` (def)
+Signature:
+GlobalTheory.SmGL.IsSmoothChar {F G : Type} [Field F] [Group G] [TopologicalSpace G] (χ : G →* Fˣ) :
+  Prop
+As written:
+def IsSmoothChar (χ : G →* Fˣ) : Prop := IsOpen (χ.ker : Set G)
+
+`GlobalTheory.SmGL.isSmooth_comp` (theorem)
+Signature:
+GlobalTheory.SmGL.isSmooth_comp {F G H V : Type} [Field F] [Group G] [Group H] [AddCommGroup V]
+  [Module F V] [TopologicalSpace G] [TopologicalSpace H] {ρ : Representation F G V}
+  (hρ : GlobalTheory.PRep.IsSmooth ρ) (s : H →* G) (hs : Continuous ⇑s) :
+  GlobalTheory.PRep.IsSmooth (MonoidHom.comp ρ s)
+
+`GlobalTheory.SmGL.IsSmoothChar.comp` (theorem)
+Signature:
+GlobalTheory.SmGL.IsSmoothChar.comp {F G H : Type} [Field F] [Group G] [Group H]
+  [TopologicalSpace G] [TopologicalSpace H] {χ : G →* Fˣ} (hχ : GlobalTheory.SmGL.IsSmoothChar χ)
+  (s : H →* G) (hs : Continuous ⇑s) : GlobalTheory.SmGL.IsSmoothChar (χ.comp s)
+
+`GlobalTheory.SmGL.isSmooth_piTensor` (theorem)
+Signature:
+GlobalTheory.SmGL.isSmooth_piTensor {F : Type} [Field F] {α : Type} [Finite α] {Γ X : α → Type}
+  [(a : α) → Group (Γ a)] [(a : α) → TopologicalSpace (Γ a)] [∀ (a : α), IsTopologicalGroup (Γ a)]
+  [(a : α) → AddCommGroup (X a)] [(a : α) → Module F (X a)]
+  {ρ : (a : α) → Representation F (Γ a) (X a)} (hρ : ∀ (a : α), GlobalTheory.PRep.IsSmooth (ρ a)) :
+  GlobalTheory.PRep.IsSmooth (GlobalTheory.SmGL.piTensor ρ)
+
+`GlobalTheory.SmGL.contra` (def)
+Signature:
+GlobalTheory.SmGL.contra {F G V : Type} [Field F] [Group G] [AddCommGroup V] [Module F V]
+  [TopologicalSpace G] [IsTopologicalGroup G] (ρ : Representation F G V) :
+  Representation F G ↥(GlobalTheory.PRep.smoothPart ρ.dual)
+As written:
+def contra (ρ : Representation F G V) : Representation F G (smoothPart ρ.dual) := smoothRep ρ.dual
+
+`GlobalTheory.SmGL.contra_apply` (theorem)
+Signature:
+GlobalTheory.SmGL.contra_apply {F G V : Type} [Field F] [Group G] [AddCommGroup V] [Module F V]
+  [TopologicalSpace G] [IsTopologicalGroup G] (ρ : Representation F G V) (g : G)
+  (l : ↥(GlobalTheory.PRep.smoothPart ρ.dual)) (v : V) :
+  ↑(((GlobalTheory.SmGL.contra ρ) g) l) v = ↑l ((ρ g⁻¹) v)
+
+--- File 16 of 19 ---
+
+`GlobalTheory.SplitWeil.resCard` (def)
+Signature:
+GlobalTheory.SplitWeil.resCard.{u_1} (k : Type u_1) [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] : ℕ
+As written:
+def resCard : ℕ := Nat.card 𝓀[k]
+
+`GlobalTheory.SplitWeil.KO` (def)
+Signature:
+GlobalTheory.SplitWeil.KO.{u_1, u_2} (k : Type u_1) [Field k] [ValuativeRel k] (n : Type u_2)
+  [Fintype n] [DecidableEq n] : Subgroup (GL n k)
+As written:
+def KO (n : Type*) [Fintype n] [DecidableEq n] : Subgroup (GL n k) :=
+  (Matrix.GeneralLinearGroup.map (n := n) (algebraMap 𝒪[k] k)).range
+
+`GlobalTheory.SplitWeil.KOne` (def)
+Signature:
+GlobalTheory.SplitWeil.KOne.{u_1, u_2} (k : Type u_1) [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] (n : Type u_2) [Fintype n] [DecidableEq n] :
+  Subgroup (GL n k)
+As written:
+def KOne (n : Type*) [Fintype n] [DecidableEq n] : Subgroup (GL n k) :=
+  ((Matrix.GeneralLinearGroup.map (n := n) (IsLocalRing.residue 𝒪[k])).ker).map
+    (Matrix.GeneralLinearGroup.map (n := n) (algebraMap 𝒪[k] k))
+
+`GlobalTheory.SplitWeil.HasConductor` (def)
+Signature:
+GlobalTheory.SplitWeil.HasConductor.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  (ψ : AddChar k Circle) (c : kˣ) : Prop
+As written:
+def HasConductor (ψ : AddChar k Circle) (c : kˣ) : Prop :=
+  ∀ x : k, (∀ y : k, valuation k y ≤ valuation k x → ψ y = 1) ↔ valuation k x ≤ valuation k (c : k)
+
+--- File 17 of 19 ---
+
+`GlobalTheory.WeilDeligne.WDRep.unr_diag` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WDRep.unr_diag.{u_1, u_2, u_7} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {ι : Type u_7} [Finite ι] (c : ι → ℂˣ) :
+  (GlobalTheory.WeilDeligne.WDRep.diag h c).Unr
+
+`GlobalTheory.WeilDeligne.WDRep.tempered_sp` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WDRep.tempered_sp.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (n : ℕ) :
+  (GlobalTheory.WeilDeligne.WDRep.sp h n).Tempered
+
+`GlobalTheory.WeilDeligne.isoSetoid` (def)
+Signature:
+GlobalTheory.WeilDeligne.isoSetoid.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) :
+  Setoid ((n : ℕ) × GlobalTheory.WeilDeligne.WDRep h (Fin n → ℂ))
+As written:
+def isoSetoid (h : IsPlaceOver A w) : Setoid (Σ n : ℕ, WDRep h (Fin n → ℂ)) where
+  r a b := a.2.Iso b.2
+  iseqv := ⟨fun a => .refl a.2, WDRep.Iso.symm, WDRep.Iso.trans⟩
+
+`GlobalTheory.WeilDeligne.WD` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) : Type u_2
+As written:
+def WD (h : IsPlaceOver A w) : Type _ := Quotient (isoSetoid h)
+
+`GlobalTheory.WeilDeligne.WD.std` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.std.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V) :
+  (n : ℕ) × GlobalTheory.WeilDeligne.WDRep h (Fin n → ℂ)
+As written:
+def std (a : WDRep h V) : Σ n : ℕ, WDRep h (Fin n → ℂ) :=
+  ⟨finrank ℂ V, a.transport (finBasis ℂ V).equivFun⟩
+
+`GlobalTheory.WeilDeligne.WD.iso_std` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.iso_std.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V) :
+  a.Iso (GlobalTheory.WeilDeligne.WD.std a).snd
+
+`GlobalTheory.WeilDeligne.WD.mk` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.mk.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V) : GlobalTheory.WeilDeligne.WD h
+As written:
+def mk (a : WDRep h V) : WD h := Quotient.mk (isoSetoid h) (std a)
+
+`GlobalTheory.WeilDeligne.WD.ind` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.ind.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {P : GlobalTheory.WeilDeligne.WD h → Prop}
+  (hP :
+    ∀ (n : ℕ) (a : GlobalTheory.WeilDeligne.WDRep h (Fin n → ℂ)),
+      P (GlobalTheory.WeilDeligne.WD.mk a))
+  (x : GlobalTheory.WeilDeligne.WD h) : P x
+
+`GlobalTheory.WeilDeligne.WD.exists_ofMatrix` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.exists_ofMatrix.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) :
+  ∃ n ρ N,
+    ∃ (h1 : GlobalTheory.WeilDeligne.IsSmooth ρ) (h2 :
+      ∀ (σ : ↥(GlobalTheory.WeilDeligne.Weil h)), Module.End.IsSemisimple (Matrix.toLin' ↑(ρ σ)))
+      (h3 : IsNilpotent N) (h4 :
+      ∀ (σ : ↥(GlobalTheory.WeilDeligne.Weil h)),
+        ↑(ρ σ) * N =
+          ↑(Formalism.ConjugateSelfDual.normV w) ^ GlobalTheory.WeilDeligne.deg σ • (N * ↑(ρ σ))),
+      GlobalTheory.WeilDeligne.WD.mk (GlobalTheory.WeilDeligne.WDRep.ofMatrix ρ N h1 h2 h3 h4) = x
+
+`GlobalTheory.WeilDeligne.WD.lpDim` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpDim.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) : ℕ
+As written:
+def lpDim (x : WD h) : ℕ :=
+  Quotient.lift (s := isoSetoid h) (fun a => finrank ℂ (Fin a.1 → ℂ))
+    (fun _ _ hab => WDRep.Iso.finrank_eq hab) x
+
+`GlobalTheory.WeilDeligne.WD.lpDim_mk` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpDim_mk.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V) :
+  (GlobalTheory.WeilDeligne.WD.mk a).lpDim = Module.finrank ℂ V
+
+`GlobalTheory.WeilDeligne.WD.lpSum` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpSum.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x y : GlobalTheory.WeilDeligne.WD h) :
+  GlobalTheory.WeilDeligne.WD h
+As written:
+def lpSum (x y : WD h) : WD h :=
+  Quotient.lift₂ (s₁ := isoSetoid h) (s₂ := isoSetoid h) (fun a b => mk (a.2.sum b.2))
+    (fun _ _ _ _ ha hb => sound (WDRep.Iso.sum ha hb)) x y
+
+`GlobalTheory.WeilDeligne.WD.lpTwist` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpTwist.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h)
+  (χ : ↥(GlobalTheory.WeilDeligne.Weil h) →* ℂˣ) (hχ : GlobalTheory.WeilDeligne.IsSmooth χ) :
+  GlobalTheory.WeilDeligne.WD h
+As written:
+def lpTwist (x : WD h) (χ : Weil h →* ℂˣ) (hχ : IsSmooth χ) : WD h :=
+  Quotient.lift (s := isoSetoid h) (fun a => mk (a.2.twist χ hχ))
+    (fun _ _ hab => sound (WDRep.Iso.twist hab χ hχ)) x
+
+`GlobalTheory.WeilDeligne.WD.lpTwist_mk` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpTwist_mk.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V)
+  (χ : ↥(GlobalTheory.WeilDeligne.Weil h) →* ℂˣ) (hχ : GlobalTheory.WeilDeligne.IsSmooth χ) :
+  (GlobalTheory.WeilDeligne.WD.mk a).lpTwist χ hχ = GlobalTheory.WeilDeligne.WD.mk (a.twist χ hχ)
+
+`GlobalTheory.WeilDeligne.WD.lpTw` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpTw.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) (s : ℝ) :
+  GlobalTheory.WeilDeligne.WD h
+As written:
+def lpTw (x : WD h) (s : ℝ) : WD h := lpTwist x (unrChar h (qPow w s)) (isSmooth_unrChar h _)
+
+`GlobalTheory.WeilDeligne.WD.lpTw_mk` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpTw_mk.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V) (s : ℝ) :
+  (GlobalTheory.WeilDeligne.WD.mk a).lpTw s = GlobalTheory.WeilDeligne.WD.mk (a.tw s)
+
+`GlobalTheory.WeilDeligne.WD.lpChar` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpChar.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x y : GlobalTheory.WeilDeligne.WD h) :
+  GlobalTheory.WeilDeligne.WD h
+As written:
+def lpChar (x y : WD h) : WD h :=
+  Quotient.lift₂ (s₁ := isoSetoid h) (s₂ := isoSetoid h) (fun a b => mk (a.2.tensor b.2))
+    (fun _ _ _ _ ha hb => sound (WDRep.Iso.tensor ha hb)) x y
+
+`GlobalTheory.WeilDeligne.WD.lpChar_mk` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpChar_mk.{u_1, u_2, u_3, u_4} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} {V' : Type u_4} [AddCommGroup V]
+  [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup V'] [Module ℂ V'] [FiniteDimensional ℂ V']
+  (a : GlobalTheory.WeilDeligne.WDRep h V) (b : GlobalTheory.WeilDeligne.WDRep h V') :
+  (GlobalTheory.WeilDeligne.WD.mk a).lpChar (GlobalTheory.WeilDeligne.WD.mk b) =
+    GlobalTheory.WeilDeligne.WD.mk (a.tensor b)
+
+`GlobalTheory.WeilDeligne.WD.lpDual` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpDual.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) :
+  GlobalTheory.WeilDeligne.WD h
+As written:
+def lpDual (x : WD h) : WD h :=
+  Quotient.lift (s := isoSetoid h) (fun a => mk a.2.dual)
+    (fun _ _ hab => sound (WDRep.Iso.dual hab)) x
+
+`GlobalTheory.WeilDeligne.WD.lpDual_mk` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpDual_mk.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V) :
+  (GlobalTheory.WeilDeligne.WD.mk a).lpDual = GlobalTheory.WeilDeligne.WD.mk a.dual
+
+`GlobalTheory.WeilDeligne.WD.lpZero` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpZero.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) : GlobalTheory.WeilDeligne.WD h
+As written:
+def lpZero : WD h := mk (WDRep.diag h (ι := Fin 0) fun i => i.elim0)
+
+`GlobalTheory.WeilDeligne.WD.lpOfChar` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpOfChar.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) (χ : ↥(GlobalTheory.WeilDeligne.Weil h) →* ℂˣ)
+  (hχ : GlobalTheory.WeilDeligne.IsSmooth χ) : GlobalTheory.WeilDeligne.WD h
+As written:
+def lpOfChar (χ : Weil h →* ℂˣ) (hχ : IsSmooth χ) : WD h :=
+  mk (WDRep.ofChars h (ι := Fin 1) (fun _ => χ) fun _ => hχ)
+
+`GlobalTheory.WeilDeligne.WD.unitOf` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.unitOf (z : ℂ) : ℂˣ
+As written:
+def unitOf (z : ℂ) : ℂˣ := if hz : z = 0 then 1 else Units.mk0 z hz
+
+`GlobalTheory.WeilDeligne.WD.coe_unitOf` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.coe_unitOf {z : ℂ} (hz : z ≠ 0) :
+  ↑(GlobalTheory.WeilDeligne.WD.unitOf z) = z
+
+`GlobalTheory.WeilDeligne.WD.lpUnr` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpUnr.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) (m : Multiset ℂ) : GlobalTheory.WeilDeligne.WD h
+As written:
+def lpUnr (m : Multiset ℂ) : WD h := mk (WDRep.diag h fun i : m.ToType => unitOf (i : ℂ))
+
+`GlobalTheory.WeilDeligne.WD.lpSp` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.lpSp.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) (n : ℕ) : GlobalTheory.WeilDeligne.WD h
+As written:
+def lpSp (n : ℕ) : WD h := mk (WDRep.sp h n)
+
+`GlobalTheory.WeilDeligne.WD.mono0` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.mono0.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) : Prop
+As written:
+def mono0 (x : WD h) : Prop :=
+  Quotient.lift (s := isoSetoid h) (fun a => a.2.Mono0)
+    (fun _ _ hab => propext ⟨WDRep.Iso.mono0 hab, (WDRep.Iso.symm hab).mono0⟩) x
+
+`GlobalTheory.WeilDeligne.WD.monodromyZero_ofWeilDeligneRepClass_iff` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.monodromyZero_ofWeilDeligneRepClass_iff.{u_1, u_2, u_3} {E : Type u_1}
+  {Ω : Type u_2} [Field E] [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V) :
+  (GlobalTheory.WeilDeligne.WD.mk a).mono0 ↔ a.N = 0
+
+`GlobalTheory.WeilDeligne.WD.unr` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.unr.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) : Prop
+As written:
+def unr (x : WD h) : Prop :=
+  Quotient.lift (s := isoSetoid h) (fun a => a.2.Unr)
+    (fun _ _ hab => propext ⟨WDRep.Iso.unr hab, (WDRep.Iso.symm hab).unr⟩) x
+
+`GlobalTheory.WeilDeligne.WD.tempered` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.tempered.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) : Prop
+As written:
+def tempered (x : WD h) : Prop :=
+  Quotient.lift (s := isoSetoid h) (fun a => a.2.Tempered)
+    (fun _ _ hab => propext ⟨WDRep.Iso.tempered hab, (WDRep.Iso.symm hab).tempered⟩) x
+
+`GlobalTheory.WeilDeligne.WD.tempered_mk` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.tempered_mk.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V) :
+  (GlobalTheory.WeilDeligne.WD.mk a).tempered ↔ a.Tempered
+
+`GlobalTheory.WeilDeligne.WD.charPol` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.charPol.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h)
+  (σ : ↥(GlobalTheory.WeilDeligne.Weil h)) : Polynomial ℂ
+As written:
+def charPol (x : WD h) (σ : Weil h) : ℂ[X] :=
+  Quotient.lift (s := isoSetoid h) (fun a => (a.2.ρ σ).charpoly)
+    (fun _ _ hab => WDRep.Iso.charpoly_eq hab σ) x
+
+`GlobalTheory.WeilDeligne.WD.charPol_mk` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.charPol_mk.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V)
+  (σ : ↥(GlobalTheory.WeilDeligne.Weil h)) :
+  (GlobalTheory.WeilDeligne.WD.mk a).charPol σ = (a.ρ σ).charpoly
+
+`GlobalTheory.WeilDeligne.WD.eig` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.eig.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h)
+  (σ : ↥(GlobalTheory.WeilDeligne.Weil h)) : Multiset ℂ
+As written:
+def eig (x : WD h) (σ : Weil h) : Multiset ℂ := (charPol x σ).roots
+
+`GlobalTheory.WeilDeligne.WD.eig_mk` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.eig_mk.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V)
+  (σ : ↥(GlobalTheory.WeilDeligne.Weil h)) :
+  (GlobalTheory.WeilDeligne.WD.mk a).eig σ = (a.ρ σ).charpoly.roots
+
+`GlobalTheory.WeilDeligne.WD.frobEig` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.frobEig.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h) : Multiset ℂ
+As written:
+def frobEig (x : WD h) : Multiset ℂ := eig x (frob h)
+
+`GlobalTheory.WeilDeligne.WD.frobEig_mk` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.frobEig_mk.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} {V : Type u_3} [AddCommGroup V] [Module ℂ V]
+  [FiniteDimensional ℂ V] (a : GlobalTheory.WeilDeligne.WDRep h V) :
+  (GlobalTheory.WeilDeligne.WD.mk a).frobEig =
+    (a.ρ (GlobalTheory.WeilDeligne.frob h)).charpoly.roots
+
+`GlobalTheory.WeilDeligne.WD.inePol` (def)
+Signature:
+GlobalTheory.WeilDeligne.WD.inePol.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h)
+  (σ : Formalism.ConjugateSelfDual.G E Ω) : Polynomial ℂ
+As written:
+def inePol (x : WD h) (σ : G E Ω) : ℂ[X] := if hσ : σ ∈ Weil h then charPol x ⟨σ, hσ⟩ else 1
+
+`GlobalTheory.WeilDeligne.WD.inePol_of_mem` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.inePol_of_mem.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h)
+  {σ : Formalism.ConjugateSelfDual.G E Ω} (hσ : σ ∈ GlobalTheory.WeilDeligne.Weil h) :
+  x.inePol σ = x.charPol ⟨σ, hσ⟩
+
+`GlobalTheory.WeilDeligne.WD.inePol_of_not_mem` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.WD.inePol_of_not_mem.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} [IsAlgClosure E Ω]
+  {h : Formalism.ConjugateSelfDual.IsPlaceOver A w} (x : GlobalTheory.WeilDeligne.WD h)
+  {σ : Formalism.ConjugateSelfDual.G E Ω} (hσ : σ ∉ GlobalTheory.WeilDeligne.Weil h) :
+  x.inePol σ = 1
+
+--- File 18 of 19 ---
+
+`GlobalTheory.WeilDeligne.weilSub` (def)
+Signature:
+GlobalTheory.WeilDeligne.weilSub.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] (A : ValuationSubring Ω) (q : ℕ) :
+  Subgroup (Formalism.ConjugateSelfDual.G E Ω)
+As written:
+def weilSub (A : ValuationSubring Ω) (q : ℕ) : Subgroup (G E Ω) where
+  carrier := {σ | ∃ a b, ActsAs A q σ a b}
+  one_mem' := ⟨0, 0, actsAs_zero_iff.mpr (Ine (F := E) A).one_mem⟩
+  mul_mem' := by
+    rintro σ τ ⟨a, b, h⟩ ⟨c, d, h'⟩
+    exact ⟨_, _, h.mul h'⟩
+  inv_mem' := by
+    rintro σ ⟨a, b, h⟩
+    exact ⟨_, _, h.inv⟩
+
+`GlobalTheory.WeilDeligne.one_lt_normV` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.one_lt_normV.{u_1} {E : Type u_1} [Field E] [NumberField E]
+  (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)) :
+  1 < Formalism.ConjugateSelfDual.normV w
+
+`GlobalTheory.WeilDeligne.Weil` (def)
+Signature:
+GlobalTheory.WeilDeligne.Weil.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  (_h : Formalism.ConjugateSelfDual.IsPlaceOver A w) : Subgroup (Formalism.ConjugateSelfDual.G E Ω)
+As written:
+def Weil (_h : IsPlaceOver A w) : Subgroup (G E Ω) := weilSub A (normV w)
+
+`GlobalTheory.WeilDeligne.mem_Weil` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.mem_Weil.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) {σ : Formalism.ConjugateSelfDual.G E Ω} :
+  σ ∈ GlobalTheory.WeilDeligne.Weil h ↔
+    ∃ a b, GlobalTheory.WeilDeligne.ActsAs A (Formalism.ConjugateSelfDual.normV w) σ a b
+
+`GlobalTheory.WeilDeligne.Weil_le_Dec` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.Weil_le_Dec.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) :
+  GlobalTheory.WeilDeligne.Weil h ≤ ReciprocityTheory.Gal.Dec A
+
+`GlobalTheory.WeilDeligne.mem_Weil_of_isFrob` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.mem_Weil_of_isFrob.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) {σ : Formalism.ConjugateSelfDual.G E Ω}
+  (hσ : Formalism.ConjugateSelfDual.IsFrob A (Formalism.ConjugateSelfDual.normV w) σ) :
+  σ ∈ GlobalTheory.WeilDeligne.Weil h
+
+`GlobalTheory.WeilDeligne.ineIncl` (def)
+Signature:
+GlobalTheory.WeilDeligne.ineIncl.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E] [NumberField E]
+  [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) :
+  ↥(ReciprocityTheory.Gal.Ine A) →* ↥(GlobalTheory.WeilDeligne.Weil h)
+As written:
+def ineIncl : Ine (F := E) A →* Weil h := Subgroup.inclusion (Ine_le_Weil h)
+
+`GlobalTheory.WeilDeligne.coe_ineIncl` (theorem)
+Signature:
+GlobalTheory.WeilDeligne.coe_ineIncl.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Field E]
+  [NumberField E] [Field Ω] [Algebra E Ω] {A : ValuationSubring Ω}
+  {w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)}
+  (h : Formalism.ConjugateSelfDual.IsPlaceOver A w) (σ : ↥(ReciprocityTheory.Gal.Ine A)) :
+  ↑((GlobalTheory.WeilDeligne.ineIncl h) σ) = ↑σ
+
+--- File 19 of 19 ---
+
+`ReciprocityTheory.Gal.valuation_apply_lt_one_iff` (theorem)
+Signature:
+ReciprocityTheory.Gal.valuation_apply_lt_one_iff.{u_1, u_2} {F : Type u_1} {Ω : Type u_2} [Field F]
+  [NumberField F] [Field Ω] [Algebra F Ω] {A : ValuationSubring Ω}
+  {σ : Formalism.ConjugateSelfDual.G F Ω} (hσ : σ ∈ ReciprocityTheory.Gal.Dec A) (y : Ω) :
+  A.valuation (σ y) < 1 ↔ A.valuation y < 1
+
+`ReciprocityTheory.Gal.mul_inv_apply` (theorem)
+Signature:
+ReciprocityTheory.Gal.mul_inv_apply.{u_1, u_2} {F : Type u_1} {Ω : Type u_2} [Field F]
+  [NumberField F] [Field Ω] [Algebra F Ω] {σ : Formalism.ConjugateSelfDual.G F Ω} (x : Ω) :
+  σ (σ⁻¹ x) = x
+
+`ReciprocityTheory.Gal.Ine` (def)
+Signature:
+ReciprocityTheory.Gal.Ine.{u_1, u_2} {F : Type u_1} {Ω : Type u_2} [Field F] [NumberField F]
+  [Field Ω] [Algebra F Ω] (A : ValuationSubring Ω) : Subgroup (Formalism.ConjugateSelfDual.G F Ω)
+As written:
+def Ine (A : ValuationSubring (Ω)) : Subgroup (G F Ω) where
+  carrier := Inertia (F := F) A
+  one_mem' := ⟨(Dec (F := F) A).one_mem, fun x _ => by simp⟩
+  mul_mem' := by
+    rintro σ τ ⟨hσ, hσ'⟩ ⟨hτ, hτ'⟩
+    refine ⟨(Dec (F := F) A).mul_mem hσ hτ, fun x hx => ?_⟩
+    have e : (σ * τ) x - x = σ (τ x - x) + (σ x - x) := by
+      simp [AlgEquiv.mul_apply, map_sub]
+    rw [e]
+    exact Valuation.map_add_lt _ ((valuation_apply_lt_one_iff hσ _).mpr (hτ' x hx)) (hσ' x hx)
+  inv_mem' := by
+    rintro σ ⟨hσ, hσ'⟩
+    refine ⟨(Dec (F := F) A).inv_mem hσ, fun x hx => ?_⟩
+    have hy : A.valuation ((σ⁻¹ : G F Ω) x) ≤ 1 := by
+      rw [A.valuation_le_one_iff, ← apply_mem_iff_of_mem_Dec hσ, mul_inv_apply]
+      exact (A.valuation_le_one_iff x).mp hx
+    have e : (σ⁻¹ : G F Ω) x - x = -(σ ((σ⁻¹ : G F Ω) x) - (σ⁻¹ : G F Ω) x) := by
+      rw [mul_inv_apply]; ring
+    rw [e, Valuation.map_neg]
+    exact hσ' _ hy
+
+`ReciprocityTheory.Gal.mem_Ine` (theorem)
+Signature:
+ReciprocityTheory.Gal.mem_Ine.{u_1, u_2} {F : Type u_1} {Ω : Type u_2} [Field F] [NumberField F]
+  [Field Ω] [Algebra F Ω] {A : ValuationSubring Ω} {σ : Formalism.ConjugateSelfDual.G F Ω} :
+  σ ∈ ReciprocityTheory.Gal.Ine A ↔ σ ∈ Formalism.ConjugateSelfDual.Inertia A

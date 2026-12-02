@@ -1,0 +1,139 @@
+```lean
+import RoundTrip.Context.M02
+
+open NumberField
+
+noncomputable section
+
+namespace Formalism.BasicNotions
+
+namespace Loc
+
+variable {l : ℕ} [Fact (Nat.Prime l)]
+
+/-- `LL` is a good coefficient field for `K`: some level `s` makes `(K, s, LL)` good. -/
+def GoodCoef (K LL : FinExt l) : Prop := ∃ s : ℕ, Good K s LL
+
+theorem GoodCoef.mono {K LL LL' : FinExt l} (h : LL.1 ≤ LL'.1) (hg : GoodCoef K LL) :
+    GoodCoef K LL' := by
+  unfold GoodCoef Good at hg ⊢
+  obtain ⟨s, h1, h2, h3, h4⟩ := hg
+  exact ⟨s, h1, h2, h3, fun τ x => h (h4 τ x)⟩
+
+theorem GoodCoef.good {K LL : FinExt l} (h : GoodCoef K LL) : ∃ s, 1 ≤ s ∧ Good K s LL := by
+  unfold GoodCoef at h
+  obtain ⟨s, hs⟩ := h
+  exact ⟨s, hs.1, hs⟩
+
+theorem GoodCoef.good_one {K LL : FinExt l} (h : CaseA K LL) : GoodCoef K LL := by
+  unfold CaseA at h
+  unfold GoodCoef
+  exact ⟨1, h.2.2⟩
+
+end Loc
+
+/-- The standard hermitian form on `E^n`. -/
+def stdH {E : Type} [Field E] [StarRing E] (n : ℕ) (x y : Fin n → E) : E :=
+  ∑ i, star (x i) * y i
+
+/-- A self-dual lattice for the standard hermitian form. -/
+def IsSDLat {E : Type} [Field E] [NumberField E] [StarRing E] (n : ℕ)
+    (L : Submodule (𝓞 E) (Fin n → E)) : Prop :=
+  ∀ x : Fin n → E, x ∈ L ↔ ∀ y ∈ L, stdH n x y ∈ (algebraMap (𝓞 E) E).range
+
+/-- The type of self-dual lattices in `E^n`. -/
+def SDLat (E : Type) [Field E] [NumberField E] [StarRing E] (n : ℕ) : Type :=
+  {L : Submodule (𝓞 E) (Fin n → E) // IsSDLat n L}
+
+/-- Translate a self-dual lattice by a linear automorphism. -/
+def SDLat.smulLat {E : Type} [Field E] [NumberField E] [StarRing E] {n : ℕ}
+    (g : (Fin n → E) ≃ₗ[E] (Fin n → E)) (L : SDLat E n) : Submodule (𝓞 E) (Fin n → E) :=
+  Submodule.map (((g : (Fin n → E) →ₗ[E] (Fin n → E))).restrictScalars (𝓞 E)) L.1
+
+/-- Index set `{0, …, m}`. -/
+def GIdx (R : Ranks) : Type := Fin (R.m + 1)
+
+/-- A member of the chain of spaces. -/
+structure Member (R : Ranks) (E : Type) [Field E] [NumberField E] [StarRing E] where
+  S : HSpace E
+  j : ℕ
+  j_le : j ≤ R.m
+  rank_eq : S.rank = R.N j
+
+/-- Bundled data. -/
+structure D7 (R : Ranks) (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E]
+    [StarRing E] [Algebra F E] where
+  S : Spaces R F E
+  Tau : Type
+  [finTau : Fintype Tau]
+  hc : Tau → HCParam R
+  C : ColumnChain R Tau hc
+  A : ColumnsAtT R C
+  rows : Rows.Data R
+  Words : Type
+  [finWords : Fintype Words]
+  dd : DivData E Words
+
+namespace D7
+
+variable {R : Ranks} {F E : Type} [Field F] [NumberField F] [Field E] [NumberField E]
+  [StarRing E] [Algebra F E] (D : D7 R F E)
+
+def colsS (φ : D.C.cls 0 → D.C.Y 0 → ℂ) : D.C.cls R.m → D.C.Y R.m → ℂ := D.C.col φ
+
+def duS : ℕ := D.A.du
+
+def zmOf : (D.S.Y 0).V := D.S.zm
+
+def GatFin (v : D.A.vT) : Type := (D.A.Fv v)ˣ
+
+def besS : ℝ := D.A.Xu
+
+def RRFull : HLat E := D.dd.RR
+
+def NuFull : D.Words → HLat E := D.dd.Nu
+
+def iota0 : D.rows.Amb D.rows.mu0 →ₗ[ℂ] D.rows.EE := D.rows.iota D.rows.mu0
+
+def BuRational : Prop :=
+  ∀ u (φ : D.rows.Mu u), ∀ x ∈ D.rows.RRset D.rows.mu0,
+    D.rows.Bu u φ x ∈ Set.range D.rows.embLL
+
+end D7
+
+def bridge_cols_conj : Prop :=
+  ∀ (R : Ranks) (ι : Type) [Fintype ι] (hc : ι → HCParam R) (C : ColumnChain R ι hc)
+    (φ : C.cls 0 → C.Y 0 → ℂ), C.colTw C.ownData φ = C.col φ
+
+def FactSigYDceil : Prop :=
+  ∀ R : Ranks, ∀ j, j ≤ R.m → ((sigYD R j).2 = (R.m - j + 1) / 2 ↔ Even (R.m - j))
+
+def FactBuUnique : Prop :=
+  ∀ (R : Ranks) (D : Rows.Data R) (B' : ∀ u, D.Mu u → D.EE → ℂ),
+    (∀ u (φ : D.Mu u) (F : D.Amb D.mu0), F ∈ D.V0 D.mu0 →
+      D.perCol u D.mu0 φ F = B' u φ (D.iota D.mu0 F)) →
+    ∀ u (φ : D.Mu u), ∀ x ∈ D.RRset D.mu0, B' u φ x = D.Bu u φ x
+
+def FactDGam : Prop :=
+  ∀ (R : Ranks) (ι : Type) [Fintype ι] (hc : ι → HCParam R) (C : ColumnChain R ι hc) i,
+    i ≤ R.m → ∀ c, Nat.card (C.stab i c) ≤ C.DGam
+
+def FactPsiCardViaTau : Prop :=
+  ∀ (R : Ranks) (D : Rows.Data R), Nat.card R.Psi = Fintype.card D.Tau
+
+def AnisotropicLineIndepOfMember : Prop :=
+  ∀ (R : Ranks) (E : Type) [Field E] [NumberField E] [StarRing E] (M : Member R E)
+    (z : M.S.V) (W : Submodule E M.S.V),
+    M.S.hT z z ≠ 0 → (∀ w ∈ W, M.S.hT w z = 0) → z ∉ W
+
+def FactUnitRuleAgree : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K] (P : Rows.Places K) (w : P.Pl)
+    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)),
+    P.ramIdx w = eWL K v → ∀ y : ℚ,
+      ((Formalism.BasicNotions.Rows.unitRule P w y : ℚ) : ℝ) =
+        Formalism.BasicNotions.unitRule K v (y : ℝ)
+
+end Formalism.BasicNotions
+
+end
+```

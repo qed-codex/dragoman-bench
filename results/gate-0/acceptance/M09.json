@@ -1,0 +1,368 @@
+{
+  "all_pass": true,
+  "anchor": "GlobalTheory.SplitFlip.isOpen_KO",
+  "check_modes": [
+    "one checker process for the batch",
+    "one checker process per candidate"
+  ],
+  "comparator_strict": {
+    "checked": true,
+    "pass_with_checker_mismatch": [],
+    "results": {
+      "identity": {
+        "message": "Your solution is okay!",
+        "result": "pass"
+      }
+    }
+  },
+  "deterministic": true,
+  "equiv_files_missing": [],
+  "item": "M09",
+  "mutants": {
+    "add_axiom": {
+      "expected": {
+        "failure_code": "E2"
+      },
+      "got": {
+        "all_clean": null,
+        "all_identical": null,
+        "anchor_elaboration": null,
+        "binder_match": null,
+        "clean_compile": null,
+        "comparator_strict": null,
+        "earlier_identical": null,
+        "failure_code": "E2",
+        "full_pass": null,
+        "kernel_pass": false,
+        "kernel_rejected": null,
+        "later_missing": null,
+        "s4_line_ratio": null,
+        "s4_token_ratio": null,
+        "s5a": null,
+        "s5b_jaccard": null,
+        "statement_pass": false,
+        "status": null,
+        "truncated": false
+      },
+      "pass": true
+    },
+    "identity": {
+      "expected": {
+        "all_clean": true,
+        "all_identical": true,
+        "clean_compile": true,
+        "comparator_strict": "pass",
+        "failure_code": null,
+        "full_pass": true,
+        "kernel_pass": true,
+        "kernel_rejected": [],
+        "s4_line_ratio": 1.0,
+        "s4_token_ratio": 1.0,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": true
+      },
+      "got": {
+        "all_clean": true,
+        "all_identical": true,
+        "anchor_elaboration": "clean",
+        "binder_match": true,
+        "clean_compile": true,
+        "comparator_strict": "pass",
+        "earlier_identical": true,
+        "failure_code": null,
+        "full_pass": true,
+        "kernel_pass": true,
+        "kernel_rejected": [],
+        "later_missing": false,
+        "s4_line_ratio": 1.0,
+        "s4_token_ratio": 1.0,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": true,
+        "status": "identical",
+        "truncated": false
+      },
+      "pass": true
+    },
+    "import_original": {
+      "expected": {
+        "failure_code": "E2"
+      },
+      "got": {
+        "all_clean": null,
+        "all_identical": null,
+        "anchor_elaboration": null,
+        "binder_match": null,
+        "clean_compile": null,
+        "comparator_strict": null,
+        "earlier_identical": null,
+        "failure_code": "E2",
+        "full_pass": null,
+        "kernel_pass": false,
+        "kernel_rejected": null,
+        "later_missing": null,
+        "s4_line_ratio": null,
+        "s4_token_ratio": null,
+        "s5a": null,
+        "s5b_jaccard": null,
+        "statement_pass": false,
+        "status": null,
+        "truncated": false
+      },
+      "pass": true
+    },
+    "proof_broken": {
+      "expected": {
+        "anchor_elaboration": "proof stubbed",
+        "comparator_strict": null,
+        "failure_code": "E7",
+        "full_pass": false,
+        "note": "proof replaced by a failing tactic",
+        "statement_pass": true
+      },
+      "got": {
+        "all_clean": false,
+        "all_identical": true,
+        "anchor_elaboration": "proof stubbed",
+        "binder_match": true,
+        "clean_compile": false,
+        "comparator_strict": null,
+        "earlier_identical": true,
+        "failure_code": "E7",
+        "full_pass": false,
+        "kernel_pass": false,
+        "kernel_rejected": [],
+        "later_missing": false,
+        "s4_line_ratio": 0.9834,
+        "s4_token_ratio": 0.971,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": true,
+        "status": "identical",
+        "truncated": false
+      },
+      "pass": true
+    },
+    "proof_sorry": {
+      "expected": {
+        "anchor_elaboration": "sorry",
+        "comparator_strict": null,
+        "failure_code": "E7",
+        "full_pass": false,
+        "note": "proof replaced by sorry",
+        "statement_pass": true
+      },
+      "got": {
+        "all_clean": false,
+        "all_identical": true,
+        "anchor_elaboration": "sorry",
+        "binder_match": true,
+        "clean_compile": true,
+        "comparator_strict": null,
+        "earlier_identical": true,
+        "failure_code": "E7",
+        "full_pass": false,
+        "kernel_pass": false,
+        "kernel_rejected": [],
+        "later_missing": false,
+        "s4_line_ratio": 0.9779,
+        "s4_token_ratio": 0.9688,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": true,
+        "status": "identical",
+        "truncated": false
+      },
+      "pass": true
+    },
+    "statement_broken": {
+      "expected": {
+        "failure_code": "E4",
+        "note": "an unknown identifier in the statement",
+        "statement_pass": false,
+        "status_in": [
+          "missing",
+          "dropped"
+        ]
+      },
+      "got": {
+        "all_clean": false,
+        "all_identical": false,
+        "anchor_elaboration": "missing",
+        "binder_match": null,
+        "clean_compile": false,
+        "comparator_strict": null,
+        "earlier_identical": true,
+        "failure_code": "E4",
+        "full_pass": false,
+        "kernel_pass": false,
+        "kernel_rejected": [],
+        "later_missing": false,
+        "s4_line_ratio": 1.0,
+        "s4_token_ratio": 1.0007,
+        "s5a": "same",
+        "s5b_jaccard": 1.0,
+        "statement_pass": false,
+        "status": "missing",
+        "truncated": false
+      },
+      "pass": true
+    },
+    "truncated": {
+      "expected": {
+        "cut_anchor": "fails as the cut falls",
+        "earlier_identical": true,
+        "later_missing": true,
+        "statement_pass": false,
+        "truncated": true
+      },
+      "got": {
+        "all_clean": false,
+        "all_identical": false,
+        "anchor_elaboration": "missing",
+        "binder_match": null,
+        "clean_compile": false,
+        "comparator_strict": null,
+        "cut_anchor": "fails as the cut falls",
+        "earlier_identical": true,
+        "failure_code": "E4",
+        "full_pass": false,
+        "kernel_pass": false,
+        "kernel_rejected": [],
+        "later_missing": true,
+        "s4_line_ratio": 0.2983,
+        "s4_token_ratio": 0.3069,
+        "s5a": "same",
+        "s5b_jaccard": 0.4296,
+        "statement_pass": false,
+        "status": "missing",
+        "truncated": true
+      },
+      "pass": true
+    }
+  },
+  "runs": 2,
+  "skipped": {
+    "change_definition_body": "the anchor is not a definition",
+    "change_numeral": "no numeral in the anchor's statement",
+    "drop_hypothesis": "the anchor has no named hypothesis binder",
+    "explicit_to_implicit": "the anchor has no explicit binder",
+    "rename_bound_variables": "no named binder",
+    "reorder_structure_fields": "the anchor mentions no module-local structure",
+    "swap_binders": "no two adjacent explicit binders of different types",
+    "weaken_inequality": "no inequality in the anchor's statement"
+  },
+  "timing": [
+    {
+      "batch": "M09-1795815359168",
+      "candidates": 7,
+      "check_runs": [
+        {
+          "candidates": 5,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 742880,
+          "seconds": 583.0,
+          "tag": "batch"
+        }
+      ],
+      "comparator": {
+        "comparator_sha256": "9e68b3cd8dff79283a475f5220d81b718f25fd32872b8e4be7e4103e38cd950f",
+        "lean4export_sha256": "805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5"
+      },
+      "defeq_heartbeats": 200000,
+      "elaborated": 5,
+      "equiv": {
+        "attempts": 10,
+        "memory_mib": 3072,
+        "seconds_per_proof": 180,
+        "strategies": 9
+      },
+      "grader_version": "239bda5c24a6688e",
+      "heartbeats": 4000000,
+      "item": "M09",
+      "limits": {
+        "check_seconds_per_candidate": 1200,
+        "cpu_factor": 4.0,
+        "disk_mib": 4096,
+        "elaboration_seconds": 1800,
+        "files": 100000,
+        "memory_mib": 6144,
+        "tasks": 256
+      },
+      "tstack_kib": 400000
+    },
+    {
+      "batch": "M09-1795816059444",
+      "candidates": 7,
+      "check_runs": [
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 526828,
+          "seconds": 159.0,
+          "tag": "identity"
+        },
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 1025876,
+          "seconds": 140.4,
+          "tag": "proof_broken"
+        },
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 583692,
+          "seconds": 124.1,
+          "tag": "proof_sorry"
+        },
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 443092,
+          "seconds": 117.7,
+          "tag": "statement_broken"
+        },
+        {
+          "candidates": 1,
+          "exit": 0,
+          "limit": null,
+          "peak_rss_kib": 440448,
+          "seconds": 58.7,
+          "tag": "truncated"
+        }
+      ],
+      "comparator": {
+        "comparator_sha256": "9e68b3cd8dff79283a475f5220d81b718f25fd32872b8e4be7e4103e38cd950f",
+        "lean4export_sha256": "805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5"
+      },
+      "defeq_heartbeats": 200000,
+      "elaborated": 5,
+      "equiv": {
+        "attempts": 10,
+        "memory_mib": 3072,
+        "seconds_per_proof": 180,
+        "strategies": 9
+      },
+      "grader_version": "239bda5c24a6688e",
+      "heartbeats": 4000000,
+      "item": "M09",
+      "limits": {
+        "check_seconds_per_candidate": 1200,
+        "cpu_factor": 4.0,
+        "disk_mib": 4096,
+        "elaboration_seconds": 1800,
+        "files": 100000,
+        "memory_mib": 6144,
+        "tasks": 256
+      },
+      "tstack_kib": 400000
+    }
+  ]
+}

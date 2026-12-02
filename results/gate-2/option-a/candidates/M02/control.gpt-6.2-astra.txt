@@ -1,0 +1,236 @@
+```lean
+import RoundTrip.Context.M02
+import Mathlib
+
+noncomputable section
+
+open scoped BigOperators
+open NumberField IsDedekindDomain
+
+namespace Formalism.BasicNotions
+
+namespace Loc
+
+variable {l : ℕ} [Fact l.Prime]
+
+/-- The splitting condition on the coefficient field, both at level `s` and at
+the first level. -/
+def GoodCoef (K : FinExt l) (s : ℕ) (LL : FinExt l) : Prop :=
+  (∀ τ : ↥(Ks K s) →ₐ[ℚ_[l]] Om l, ∀ x, τ x ∈ LL.1) ∧
+    (∀ τ : ↥(Ks K 1) →ₐ[ℚ_[l]] Om l, ∀ x, τ x ∈ LL.1)
+
+theorem GoodCoef.mono {K : FinExt l} {s : ℕ} {LL LL' : FinExt l}
+    (h : GoodCoef K s LL) (hle : LL.1 ≤ LL'.1) : GoodCoef K s LL' :=
+  ⟨fun τ x => hle (h.1 τ x), fun τ x => hle (h.2 τ x)⟩
+
+theorem GoodCoef.good {K : FinExt l} {s : ℕ} {LL : FinExt l} (h : GoodCoef K s LL)
+    (hs : 1 ≤ s) (h₂ : l = 2 → 2 ≤ s) (hK : K.1 ≤ Ks K s) : Good K s LL :=
+  ⟨hs, h₂, hK, h.1⟩
+
+theorem GoodCoef.good_one {K : FinExt l} {s : ℕ} {LL : FinExt l}
+    (h : GoodCoef K s LL) (hK : K.1 ≤ MaximalUnramifiedExtension l) (hl : l ≠ 2) :
+    Good K 1 LL := by
+  have hk₀ : K.1 ≤ K0 K := le_inf le_rfl hK
+  exact ⟨le_rfl, fun he => (hl he).elim,
+    hk₀.trans (show K0 K ≤ Ks K 1 from le_sup_left), h.2⟩
+
+end Loc
+
+section Standard
+
+variable {E : Type} [CommRing E]
+
+/-- The coordinate hermitian pairing, with the conjugation specified explicitly
+so it can also be used over a split algebra. -/
+def stdH (cj : E →+* E) {n : ℕ} (x y : Fin n → E) : E :=
+  ∑ i, cj (x i) * y i
+
+def IsSDLat (O : Subring E) (cj : E →+* E) {n : ℕ}
+    (L : Submodule (↥O) (Fin n → E)) : Prop :=
+  L.FG ∧ Submodule.span E (L : Set (Fin n → E)) = ⊤ ∧
+    ∀ x, x ∈ L ↔ ∀ y ∈ L, stdH cj x y ∈ O
+
+def SDLat (O : Subring E) (cj : E →+* E) (n : ℕ) : Type :=
+  {L : Submodule (↥O) (Fin n → E) // IsSDLat O cj L}
+
+/-- Transport of a self-dual lattice by an isometry of the coordinate space. -/
+def SDLat.smulLat {O : Subring E} {cj : E →+* E} {n : ℕ}
+    (g : (Fin n → E) ≃ₗ[E] (Fin n → E))
+    (hg : ∀ x y, stdH cj (g x) (g y) = stdH cj x y)
+    (L : SDLat O cj n) : SDLat O cj n := by
+  let f := g.toLinearMap.restrictScalars (↥O)
+  let M := L.val.map f
+  have forward (x : Fin n → E) (hx : x ∈ L.val) : g x ∈ M :=
+    ⟨x, hx, rfl⟩
+  have back (x : Fin n → E) (hx : x ∈ M) : g.symm x ∈ L.val := by
+    obtain ⟨y, hy, hxy⟩ := hx
+    change g y = x at hxy
+    rw [← hxy, g.symm_apply_apply]
+    exact hy
+  refine ⟨M, ?_, ?_, ?_⟩
+  · exact L.property.1.map f
+  · have hle : Submodule.span E (L.val : Set (Fin n → E)) ≤
+        (Submodule.span E (M : Set (Fin n → E))).comap g.toLinearMap := by
+      apply Submodule.span_le.mpr
+      intro x hx
+      exact Submodule.subset_span (forward x hx)
+    rw [L.property.2.1] at hle
+    apply top_unique
+    intro x _
+    have hx := hle (show g.symm x ∈ (⊤ : Submodule E (Fin n → E)) by simp)
+    change g (g.symm x) ∈ Submodule.span E (M : Set (Fin n → E)) at hx
+    simpa only [LinearEquiv.apply_symm_apply] using hx
+  · intro x
+    constructor
+    · intro hx y hy
+      have hh := (L.property.2.2 (g.symm x)).1 (back x hx) (g.symm y) (back y hy)
+      have he := hg (g.symm x) (g.symm y)
+      simpa only [LinearEquiv.apply_symm_apply] using he.symm ▸ hh
+    · intro hx
+      have hmem : g.symm x ∈ L.val := by
+        apply (L.property.2.2 _).2
+        intro y hy
+        rw [← hg (g.symm x) y, g.apply_symm_apply]
+        exact hx (g y) (forward y hy)
+      simpa only [LinearEquiv.apply_symm_apply] using forward _ hmem
+
+end Standard
+
+def GIdx {R : Ranks} (H : Host R) : Type :=
+  {p : ℕ // p.Prime ∧ (H.cls p = .signal ∨ H.cls p = .inertClass)}
+
+/-- The data varying with one member of the family of columns. -/
+structure Member (R : Ranks) (host : Host R) (what₂ : Rows.Data R)
+    [NumberField what₂.LL] [StarRing what₂.LL] where
+  hc : what₂.Tau → HCParam R
+  S :
+    letI : StarRing host.E := host.cmStar
+    Spaces R host.F host.E
+  C : ColumnChain R what₂.Tau hc
+  A : ColumnsAtT R C
+  T_eq : A.T = S.T
+  P : PeriodMap R C
+  forms : MemberForms what₂.LL what₂.embLL what₂.places what₂.Tau hc C A P
+  tuple : what₂.Tup → TupleData C
+  tuple_base : tuple what₂.mu0 = C.ownData
+
+/-- The common data, together with its family of members and the realizations
+of the row and column lattices. -/
+structure D7 where
+  R : Ranks
+  host : Host R
+  what₂ : Rows.Data R
+  [nfLL : NumberField what₂.LL]
+  [starLL : StarRing what₂.LL]
+  [wordFin : Fintype what₂.Word]
+  [wordNE : Nonempty what₂.Word]
+  LL0 : IntermediateField ℚ what₂.LL
+  eTau : what₂.Tau ≃ ↥R.Psi
+  place : what₂.places.Pl ≃ HeightOneSpectrum (RingOfIntegers what₂.LL)
+  place_e : ∀ w, what₂.places.ramIdx w = eWL what₂.LL (place w)
+  mem : what₂.Word → Member R host what₂
+  extra : GlobalExtra what₂.LL what₂.Tau
+  div : DivData what₂.LL what₂.Word
+  rrEmb : div.RR.V →ₛₗ[what₂.embLL] what₂.EE
+  nuEmb : ∀ u, (div.Nu u).V →ₛₗ[what₂.embLL] what₂.Mu u
+  rrLat : rrEmb '' (div.RR.L : Set div.RR.V) = what₂.RRset what₂.mu0
+  N : NData R host what₂
+  tw : NTw R host what₂ LL0 N
+  aut : NAut N
+  bc : NBC aut
+  types : NTypes aut
+  ex : NExp R host what₂ LL0 N tw
+  th : NTh R host what₂ LL0 N tw ex
+  localTheory : LocTheory
+  ainf : ∀ (l : ℕ) [Fact l.Prime], LocAinf l (localTheory l)
+  tied : ∀ (l : ℕ) [Fact l.Prime], LocTied l (localTheory l) (ainf l)
+  nbr : ∀ (i : N.Loc) (w : PlE host), w ∈ placesOver host.E (N.l i) →
+    LocBridge (N.l i) host.E N.Om (ReciprocityTheory.Gal.Dec (F := host.E) (N.plOm.1 w)) (N.O i)
+  coef : ∀ (i : N.Loc) (w : PlE host) (hw : w ∈ placesOver host.E (N.l i)),
+    Loc.GoodCoef (nbr i w hw).Kw (N.s0 i) (nbr i w hw).LL
+  locTie : Formalism.MainNotions.N.LocTie N aut localTheory nbr
+  jet : ThetaJet R host
+  Gat : what₂.Word → ℕ → (p : GIdx host) → Formalism.MainNotions.G.GAtP p.1
+  haar : CDHaar
+  cm :
+    letI : StarRing host.E := host.cmStar
+    CMData host.F host.E
+  sData :
+    letI : StarRing host.E := host.cmStar
+    Formalism.MainNotions.S.Draft.SData R host.F host.E cm.sig what₂.Word what₂.Tau
+      (fun u => (mem u).hc)
+
+attribute [instance] D7.nfLL D7.starLL D7.wordFin D7.wordNE
+
+namespace D7
+
+variable (D : D7)
+
+def colsS (u : D.what₂.Word) (w : D.what₂.places.Pl)
+    (φ : (D.mem u).C.cls 0 → (D.mem u).C.Y 0 → ℂ) :
+    (D.mem u).C.cls D.R.m → (D.mem u).C.Y D.R.m → ℂ :=
+  (D.mem u).C.colTw ((D.mem u).tuple (D.what₂.muAt w)) φ
+
+def duS (u : D.what₂.Word) : ℕ := (D.mem u).A.du
+
+def zmOf (u : D.what₂.Word) : ((D.mem u).S.Y 0).V :=
+  (D.mem u).S.zm
+
+def GatFin (u : D.what₂.Word) (j : Fin D.R.m) (p : GIdx D.host) :
+    Formalism.MainNotions.G.GAtP p.1 :=
+  D.Gat u (j.val + 1) p
+
+def besS (u : D.what₂.Word) (w : D.what₂.places.Pl)
+    (φ : (D.mem u).C.cls 0 → (D.mem u).C.Y 0 → ℂ) (F : (D.mem u).P.Mt) : ℂ :=
+  (D.mem u).P.Ptil (D.colsS u w φ) F
+
+def RRFull : Prop :=
+  Submodule.span ℂ (D.what₂.RRset D.what₂.mu0) = ⊤
+
+def NuFull : Prop :=
+  ∀ u, Submodule.span ℂ
+    (D.nuEmb u '' ((D.div.Nu u).L : Set (D.div.Nu u).V)) = ⊤
+
+def iota0 : D.what₂.Amb D.what₂.mu0 →ₗ[ℂ] D.what₂.EE :=
+  D.what₂.iota D.what₂.mu0
+
+def BuRational : Prop :=
+  ∀ u (x : (D.div.Nu u).V) (y : D.div.RR.V),
+    D.what₂.Bu u (D.nuEmb u x) (D.rrEmb y) = D.what₂.embLL (D.div.Bk u x y)
+
+end D7
+
+def bridge_cols_conj : Prop :=
+  ∀ (D : D7) (u : D.what₂.Word) (w : D.what₂.places.Pl),
+    D.colsS u (D.what₂.places.conj w) = D.colsS u w
+
+def FactSigYDceil : Prop :=
+  ∀ (R : Ranks) (j : ℕ), j ≤ R.m →
+    (sigYD R j).1 = R.N j - 1 + (R.m - j + 1) / 2
+
+def FactBuUnique : Prop :=
+  ∀ (D : D7), D.RRFull → Rows.BuDef D.what₂ →
+    ∀ (u : D.what₂.Word) (φ : D.what₂.Mu u) (b : D.what₂.EE → ℂ),
+      (∀ F ∈ D.what₂.V0 D.what₂.mu0, D.what₂.perCol u D.what₂.mu0 φ F = b (D.iota0 F)) →
+        b = D.what₂.Bu u φ
+
+def FactDGam : Prop :=
+  ∀ (D : D7) (u : D.what₂.Word) (c : (D.mem u).forms.clsP),
+    Nat.card ((D.mem u).forms.stabilizer₂ c) ∣ (D.mem u).C.DGam
+
+def FactPsiCardViaTau : Prop :=
+  ∀ D : D7, Nat.card (↥D.R.Psi) = D.R.f
+
+def AnisotropicLineIndepOfMember : Prop :=
+  ∀ (D : D7) (u u' : D.what₂.Word),
+    ∃ e : ((D.mem u).S.Y 0).V ≃ₗ[D.host.E] ((D.mem u').S.Y 0).V,
+      HSpace.IsIsomEmb ((D.mem u).S.Y 0) ((D.mem u').S.Y 0) e.toLinearMap ∧
+        (Submodule.span D.host.E {D.zmOf u}).map e.toLinearMap =
+          Submodule.span D.host.E {D.zmOf u'}
+
+def FactUnitRuleAgree : Prop :=
+  ∀ (D : D7) (w : D.what₂.places.Pl) (y : ℚ),
+    (Rows.unitRule D.what₂.places w y : ℝ) = unitRule D.what₂.LL (D.place w) (y : ℝ)
+
+end Formalism.BasicNotions
+```

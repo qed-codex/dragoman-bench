@@ -1,0 +1,168 @@
+--- File 1 of 2 ---
+
+`GlobalTheory.SplitWeil.Model.padic_valTop` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.padic_valTop (p : ℕ) [Fact (Nat.Prime p)] : IsValuativeTopology ℚ_[p]
+
+`GlobalTheory.SplitWeil.Model.padic_localField` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.padic_localField (p : ℕ) [Fact (Nat.Prime p)] :
+  IsNonarchimedeanLocalField ℚ_[p]
+
+`GlobalTheory.SplitWeil.Model.secondCountable_and_t2_local_field` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.secondCountable_and_t2_local_field.{u_1} {k : Type u_1} [Field k]
+  [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k] :
+  SecondCountableTopology k ∧ T2Space k
+
+`GlobalTheory.SplitWeil.Model.nabs_pos` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.nabs_pos.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] (x : kˣ) : 0 < GlobalTheory.SplitWeil.nabs k x
+
+`GlobalTheory.SplitWeil.Model.nabs_mul` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.nabs_mul.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] (x y : kˣ) :
+  GlobalTheory.SplitWeil.nabs k (x * y) =
+    GlobalTheory.SplitWeil.nabs k x * GlobalTheory.SplitWeil.nabs k y
+
+`GlobalTheory.SplitWeil.Model.KOne_le_KO` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.KOne_le_KO.{u_1, u_2} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] (n : Type u_2) [Fintype n] [DecidableEq n] :
+  GlobalTheory.SplitWeil.KOne k n ≤ GlobalTheory.SplitWeil.KO k n
+
+`GlobalTheory.SplitWeil.Model.IsUnram.isTame` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.IsUnram.isTame.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] {μ : kˣ →* ℂˣ}
+  (h : GlobalTheory.SplitWeil.IsUnram μ) : GlobalTheory.SplitWeil.IsTame μ
+
+`GlobalTheory.SplitWeil.Model.isOpen_int` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.isOpen_int.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] : IsOpen ↑(ValuativeRel.valuation k).integer
+
+`GlobalTheory.SplitWeil.Model.isCompact_int` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.isCompact_int.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] :
+  IsCompact ↑(ValuativeRel.valuation k).integer
+
+`GlobalTheory.SplitWeil.Model.exists_isUnitVol` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.exists_isUnitVol.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] [MeasurableSpace k] [BorelSpace k] :
+  ∃ ν, GlobalTheory.SplitWeil.IsUnitVol ν
+
+`GlobalTheory.SplitWeil.Model.nabs_vol` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.nabs_vol.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] [MeasurableSpace k] [BorelSpace k]
+  (ν : MeasureTheory.Measure k) (h : GlobalTheory.SplitWeil.IsUnitVol ν) (x : kˣ) :
+  ν (x • ↑(ValuativeRel.valuation k).integer) = ENNReal.ofReal (GlobalTheory.SplitWeil.nabs k x)
+
+`GlobalTheory.SplitWeil.Model.nabs_le_one` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.nabs_le_one.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] [MeasurableSpace k] [BorelSpace k] (x : kˣ)
+  (hx : (ValuativeRel.valuation k) ↑x ≤ 1) : GlobalTheory.SplitWeil.nabs k x ≤ 1
+
+`GlobalTheory.SplitWeil.Model.volM_int` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.volM_int.{u_1, u_2, u_3} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] [MeasurableSpace k] [BorelSpace k]
+  (ν : MeasureTheory.Measure k) (h : GlobalTheory.SplitWeil.IsUnitVol ν) (m : Type u_2)
+  (n : Type u_3) [Fintype m] [Fintype n] :
+  (GlobalTheory.SplitWeil.volM ν m n)
+      {x | ∀ (i : m) (j : n), x i j ∈ ↑(ValuativeRel.valuation k).integer} =
+    1
+
+`GlobalTheory.SplitWeil.Model.measurableEmbedding_val` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.measurableEmbedding_val.{u_1, u_2} {k : Type u_1} [Field k]
+  [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k] [MeasurableSpace k]
+  [BorelSpace k] (n : Type u_2) [Fintype n] [DecidableEq n] : MeasurableEmbedding fun g => ↑g
+
+`GlobalTheory.SplitWeil.Model.indicator_mem_SB` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.indicator_mem_SB.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] :
+  ((↑(ValuativeRel.valuation k).integer).indicator fun x => 1) ∈ GlobalTheory.SplitWeil.SB k
+
+`GlobalTheory.SplitWeil.Model.noncompact` (theorem)
+Signature:
+GlobalTheory.SplitWeil.Model.noncompact.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] : NoncompactSpace k
+
+--- File 2 of 2 ---
+
+`GlobalTheory.SplitWeil.nabs` (def)
+Signature:
+GlobalTheory.SplitWeil.nabs.{u_1} (k : Type u_1) [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] (x : kˣ) : ℝ
+As written:
+def nabs (x : kˣ) : ℝ := (distribHaarChar k x : ℝ≥0)
+
+`GlobalTheory.SplitWeil.resCard` (def)
+Signature:
+GlobalTheory.SplitWeil.resCard.{u_1} (k : Type u_1) [Field k] [ValuativeRel k] [TopologicalSpace k]
+  [IsNonarchimedeanLocalField k] : ℕ
+As written:
+def resCard : ℕ := Nat.card 𝓀[k]
+
+`GlobalTheory.SplitWeil.KO` (def)
+Signature:
+GlobalTheory.SplitWeil.KO.{u_1, u_2} (k : Type u_1) [Field k] [ValuativeRel k] (n : Type u_2)
+  [Fintype n] [DecidableEq n] : Subgroup (GL n k)
+As written:
+def KO (n : Type*) [Fintype n] [DecidableEq n] : Subgroup (GL n k) :=
+  (Matrix.GeneralLinearGroup.map (n := n) (algebraMap 𝒪[k] k)).range
+
+`GlobalTheory.SplitWeil.KOne` (def)
+Signature:
+GlobalTheory.SplitWeil.KOne.{u_1, u_2} (k : Type u_1) [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] (n : Type u_2) [Fintype n] [DecidableEq n] :
+  Subgroup (GL n k)
+As written:
+def KOne (n : Type*) [Fintype n] [DecidableEq n] : Subgroup (GL n k) :=
+  ((Matrix.GeneralLinearGroup.map (n := n) (IsLocalRing.residue 𝒪[k])).ker).map
+    (Matrix.GeneralLinearGroup.map (n := n) (algebraMap 𝒪[k] k))
+
+`GlobalTheory.SplitWeil.HasConductor` (def)
+Signature:
+GlobalTheory.SplitWeil.HasConductor.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  (ψ : AddChar k Circle) (c : kˣ) : Prop
+As written:
+def HasConductor (ψ : AddChar k Circle) (c : kˣ) : Prop :=
+  ∀ x : k, (∀ y : k, valuation k y ≤ valuation k x → ψ y = 1) ↔ valuation k x ≤ valuation k (c : k)
+
+`GlobalTheory.SplitWeil.om` (def)
+Signature:
+GlobalTheory.SplitWeil.om.{u_1, u_2, u_3} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [IsNonarchimedeanLocalField k] {a : Type u_2} {b : Type u_3} [Fintype a]
+  [DecidableEq a] [Fintype b] [DecidableEq b] (μ : kˣ →* ℂˣ) (g : GL a k) (h : GL b k)
+  (Φ : Matrix b a k → ℂ) : Matrix b a k → ℂ
+As written:
+def om {a b : Type*} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] (μ : kˣ →* ℂˣ)
+    (g : GL a k) (h : GL b k) (Φ : Matrix b a k → ℂ) : Matrix b a k → ℂ := fun x =>
+  (μ (Matrix.GeneralLinearGroup.det g) : ℂ) * ((μ (Matrix.GeneralLinearGroup.det h))⁻¹ : ℂˣ) *
+    ((nabs k (Matrix.GeneralLinearGroup.det g) ^ ((Fintype.card b : ℝ) / 2) : ℝ) : ℂ) *
+    ((nabs k (Matrix.GeneralLinearGroup.det h) ^ (-(Fintype.card a : ℝ) / 2) : ℝ) : ℂ) *
+    Φ ((h⁻¹ : GL b k).val * x * g.val)
+
+`GlobalTheory.SplitWeil.matrixMeasurableSpace` (instance)
+Signature:
+GlobalTheory.SplitWeil.matrixMeasurableSpace.{u_2, u_3, u_4} {m : Type u_2} {n : Type u_3}
+  {α : Type u_4} [MeasurableSpace α] : MeasurableSpace (Matrix m n α)
+As written:
+instance matrixMeasurableSpace {m n α : Type*} [MeasurableSpace α] : MeasurableSpace (Matrix m n α) :=
+  (MeasurableSpace.pi : MeasurableSpace (m → n → α))
+
+`GlobalTheory.SplitWeil.IsUnitVol` (def)
+Signature:
+GlobalTheory.SplitWeil.IsUnitVol.{u_1} {k : Type u_1} [Field k] [ValuativeRel k]
+  [TopologicalSpace k] [MeasurableSpace k] (ν : MeasureTheory.Measure k) : Prop
+As written:
+def IsUnitVol (ν : Measure k) : Prop := ν.IsAddHaarMeasure ∧ ν (𝒪[k] : Set k) = 1

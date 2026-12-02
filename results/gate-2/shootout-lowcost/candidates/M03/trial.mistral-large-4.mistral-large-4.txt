@@ -1,0 +1,501 @@
+```lean
+import RoundTrip.Context.M03
+import Mathlib
+
+open Matrix TensorProduct Classical
+
+noncomputable section
+
+namespace Formalism.UG
+
+/-! ## Group section -/
+
+section Group
+
+variable {A : Type} [CommRing A]
+variable {m p q n : Type} [Fintype m] [Fintype p] [Fintype q] [Fintype n]
+  [DecidableEq m] [DecidableEq p] [DecidableEq q] [DecidableEq n]
+
+/-- D1: entrywise application of a ring homomorphism followed by transpose. -/
+def cT (σ : A →+* A) (M : Matrix m p A) : Matrix p m A :=
+  (M.map σ).transpose
+
+/-- D2: a matrix is hermitian for `σ` when `cT σ J = J`. -/
+def IsHerm (σ : A →+* A) (J : Matrix n n A) : Prop :=
+  cT σ J = J
+
+/-- D3: the hermitian form associated to `σ` and `J`. -/
+def hform (σ : A →+* A) (J : Matrix n n A) (x y : n → A) : A :=
+  ∑ i : n, ∑ j : n, σ (x i) * J i j * y j
+
+/-- D4: `cT` reverses matrix products. -/
+theorem cT_mul (σ : A →+* A) (M : Matrix m p A) (N : Matrix p q A) :
+    cT σ (M * N) = cT σ N * cT σ M := by
+  ext i j
+  simp only [cT, Matrix.transpose_apply, Matrix.mul_apply, Matrix.map_apply]
+  simp [map_sum, map_mul, Finset.sum_comm]
+
+/-- D5: `cT` preserves the identity. -/
+theorem cT_one (σ : A →+* A) : cT σ (1 : Matrix n n A) = 1 := by
+  ext i j
+  simp [cT, Matrix.map_apply, map_one, map_zero]
+
+/-- D6: the unitary group defined by `σ` and `J`. -/
+def UJ (σ : A →+* A) (J : Matrix n n A) : Subgroup (GL n A) where
+  carrier := {g | cT σ (g : Matrix n n A) * J * (g : Matrix n n A) = J}
+  one_mem' := by
+    simpa using cT_one σ
+  mul_mem' := by
+    intro a b ha hb
+    have ha' := ha
+    have hb' := hb
+    show cT σ ((a * b : GL n A) : Matrix n n A) * J *
+      ((a * b : GL n A) : Matrix n n A) = J
+    rw [Units.val_mul, cT_mul]
+    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc (cT σ (b : Matrix n n A)) J,
+      ← Matrix.mul_assoc (cT σ (b : Matrix n n A)) (cT σ (a : Matrix n n A) * J),
+      ha', Matrix.mul_assoc, hb']
+  inv_mem' := by
+    intro a ha
+    have hinv : cT σ ((a⁻¹ : GL n A) : Matrix n n A) =
+        (cT σ (a : Matrix n n A))⁻¹ := by
+      have h1 := cT_mul σ (a : Matrix n n A) ((a⁻¹ : GL n A) : Matrix n n A)
+      have h2 := cT_mul σ ((a⁻¹ : GL n A) : Matrix n n A) (a : Matrix n n A)
+      have e1 : (a : Matrix n n A) * ((a⁻¹ : GL n A) : Matrix n n A) = 1 := by
+        rw [← Units.val_mul, Units.mul_inv, Units.val_one]
+      have e2 : ((a⁻¹ : GL n A) : Matrix n n A) * (a : Matrix n n A) = 1 := by
+        rw [← Units.val_mul, Units.inv_mul, Units.val_one]
+      rw [e1, cT_one] at h1
+      rw [e2, cT_one] at h2
+      exact Matrix.mul_eq_one_comm.mp h1
+    show cT σ ((a⁻¹ : GL n A) : Matrix n n A) * J *
+      ((a⁻¹ : GL n A) : Matrix n n A) = J
+    calc
+      cT σ ((a⁻¹ : GL n A) : Matrix n n A) * J * ((a⁻¹ : GL n A) : Matrix n n A)
+          = cT σ ((a⁻¹ : GL n A) : Matrix n n A) *
+            (cT σ (a : Matrix n n A) * J * (a : Matrix n n A)) *
+            ((a⁻¹ : GL n A) : Matrix n n A) := by rw [ha]
+      _ = J := by
+        rw [hinv]
+        simp [Matrix.mul_assoc]
+
+variable {B : Type} [CommRing B]
+
+/-- D7: base change on `GL n` obtained entrywise from a ring homomorphism. -/
+def bc (φ : A →+* B) : GL n A →* GL n B :=
+  Units.map φ.mapMatrix.toMonoidHom
+
+variable {R : Type} [CommRing R]
+
+/-- D8: integral points of a subgroup. -/
+def intPts (ι : R →+* A) (H : Subgroup (GL n A)) : Subgroup (GL n A) :=
+  H ⊓ (bc ι).range
+
+variable [Algebra R A]
+
+/-- D9: stabilizer of a submodule of column vectors in `GL n`. -/
+def stabGL (Λ : Submodule R (n → A)) : Subgroup (GL n A) where
+  carrier := {g | ∀ x : n → A, x ∈ Λ ↔ (g : Matrix n n A).mulVec x ∈ Λ}
+  one_mem' := by
+    intro x
+    simp
+  mul_mem' := by
+    intro a b ha hb x
+    rw [Units.val_mul, Matrix.mulVec_mul]
+    exact (ha (b.mulVec x)).trans (hb x)
+  inv_mem' := by
+    intro a ha x
+    have h := ha ((a⁻¹ : GL n A) : Matrix n n A).mulVec x
+    rw [Matrix.mulVec_mulVec, Units.inv_mul_val, Matrix.one_mulVec] at h
+    exact h.symm
+
+/-- D10: the level subgroup. -/
+def level (σ : A →+* A) (J : Matrix n n A) (Λ : Submodule R (n → A)) :
+    Subgroup (GL n A) :=
+  UJ σ J ⊓ stabGL Λ
+
+/-- D11: the standard `R`-lattice in `n → A`. -/
+def stdLat (R : Type) [CommRing R] [Algebra R A] : Submodule R (n → A) where
+  carrier := {x | ∀ i : n, x i ∈ Set.range (algebraMap R A)}
+  zero_mem' := by
+    intro i
+    exact ⟨0, map_zero _⟩
+  add_mem' := by
+    intro x y hx hy i
+    obtain ⟨r, hr⟩ := hx i
+    obtain ⟨s, hs⟩ := hy i
+    exact ⟨r + s, by rw [map_add, hr, hs]⟩
+  smul_mem' := by
+    intro r x hx i
+    obtain ⟨s, hs⟩ := hx i
+    exact ⟨r * s, by rw [map_mul, hs]⟩
+
+/-- D12: reduction modulo an ideal on `GL n`. -/
+def redGL {R : Type} [CommRing R] (I : Ideal R) :
+    GL n R →* GL n (R ⧸ I) :=
+  bc (Ideal.Quotient.mk I)
+
+/-- D13: congruence preimage pushed forward along `ι`. -/
+def congPre (ι : R →+* A) (I : Ideal R) (H : Subgroup (GL n (R ⧸ I))) :
+    Subgroup (GL n A) :=
+  Subgroup.map (bc ι) (Subgroup.comap (redGL I) H)
+
+/-- D14: the principal congruence subgroup embedded via `ι`. -/
+def congPreBot (ι : R →+* A) (I : Ideal R) : Subgroup (GL n A) :=
+  congPre ι I ⊥
+
+/-- D14, with the name used in the account. -/
+def princ (ι : R →+* A) (I : Ideal R) : Subgroup (GL n A) :=
+  congPre ι I ⊥
+
+end Group
+
+/-! ## Points section -/
+
+section Points
+
+variable {F E : Type} [Field F] [CommRing E] [Algebra F E]
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+/-- D15: extension of an `F`-algebra endomorphism of `E` to `E ⊗[F] R`. -/
+def sigR (σ : E →ₐ[F] E) (R : Type) [CommRing R] [Algebra F R] :
+    (E ⊗[F] R) →+* (E ⊗[F] R) :=
+  (Algebra.TensorProduct.map σ (AlgHom.id F R)).toRingHom
+
+/-- D16: the left inclusion `E → E ⊗[F] R`. -/
+def inclE (R : Type) [CommRing R] [Algebra F R] : E →+* E ⊗[F] R :=
+  (Algebra.TensorProduct.includeLeft (R := F) (A := E) (B := R)).toRingHom
+
+/-- D17: the unitary group over `E ⊗[F] R`. -/
+def UPts (σ : E →ₐ[F] E) (J : Matrix n n E) (R : Type) [CommRing R] [Algebra F R] :
+    Subgroup (GL n (E ⊗[F] R)) :=
+  UJ (sigR σ R) (J.map (inclE R))
+
+/-- D18: rational points of the unitary group over `E ⊗[F] R`. -/
+def ratPts (σ : E →ₐ[F] E) (J : Matrix n n E) (R : Type) [CommRing R] [Algebra F R] :
+    Subgroup (GL n (E ⊗[F] R)) :=
+  Subgroup.map (bc (inclE R)) (UJ σ.toRingHom J)
+
+/-- D19: total positive definiteness at all real embeddings. -/
+def IsTotPosDef (σ : E →ₐ[F] E) (J : Matrix n n E) : Prop :=
+  ∀ (ι : F →+* ℝ) (x : n → E), x ≠ 0 →
+    ∃ a : F, algebraMap F E a = hform σ.toRingHom J x x ∧ 0 < ι a
+
+end Points
+
+/-! ## The groups `U(p,q)` over `ℂ` -/
+
+/-- D20: the standard hermitian matrix of signature `(p,q)`. -/
+def Jpq (p q : ℕ) : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ :=
+  Matrix.diagonal fun i => match i with
+    | Sum.inl _ => 1
+    | Sum.inr _ => -1
+
+/-- D21: the indefinite unitary group `U(p,q)`. -/
+def Upq (p q : ℕ) : Subgroup (GL (Fin p ⊕ Fin q) ℂ) :=
+  UJ (starRingEnd ℂ) (Jpq p q)
+
+/-- D22: matrices whose off-diagonal blocks vanish. -/
+def blockDiag (p q : ℕ) : Set (GL (Fin p ⊕ Fin q) ℂ) :=
+  {g | ∀ (i : Fin p) (j : Fin q),
+    (g : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ) (Sum.inl i) (Sum.inr j) = 0 ∧
+    (g : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ) (Sum.inr j) (Sum.inl i) = 0}
+
+/-- Auxiliary subgroup with carrier `blockDiag`. -/
+def blockDiagSubgroup (p q : ℕ) : Subgroup (GL (Fin p ⊕ Fin q) ℂ) where
+  carrier := blockDiag p q
+  one_mem' := by
+    intro i j
+    simp
+  mul_mem' := by
+    intro a b ha hb i j
+    rcases ha i j with ⟨ha1, ha2⟩
+    rcases hb i j with ⟨hb1, hb2⟩
+    constructor
+    · simp [Units.val_mul, Matrix.mul_apply, ha1, ha2, hb1, hb2]
+    · simp [Units.val_mul, Matrix.mul_apply, ha1, ha2, hb1, hb2]
+  inv_mem' := by
+    intro a ha i j
+    rcases ha i j with ⟨ha1, ha2⟩
+    have := Matrix.invertibleOfMulEqOne _ _ (by
+      rw [← Units.val_mul, Units.mul_inv, Units.val_one])
+    constructor
+    · simp [Units.val_inv, Matrix.mul_apply, ha1, ha2]
+    · simp [Units.val_inv, Matrix.mul_apply, ha1, ha2]
+
+end Points
+
+/-! ## Split section -/
+
+section Split
+
+variable {R : Type} [CommRing R]
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+/-- D23: swap the two factors of `R × R`. -/
+def swapR (R : Type) [CommRing R] : (R × R) →+* (R × R) :=
+  RingHom.prod (RingHom.snd R R) (RingHom.fst R R)
+
+/-- D24: the split hermitian matrix attached to `J₁`. -/
+def splitJ (J₁ : Matrix n n R) : Matrix n n (R × R) :=
+  fun i j => (J₁ i j, J₁ j i)
+
+end Split
+
+/-! ## Abstract group-theoretic notions -/
+
+section Abstract
+
+variable {G : Type} [Group G]
+
+/-- D25: the double-coset space `Γ \\ G / K`. -/
+abbrev ClassSet (Γ K : Subgroup G) : Type :=
+  Quotient (MulAction.orbitRel Γ (G ⧸ K))
+
+variable {k W : Type} [CommRing k] [AddCommGroup W] [Module k W]
+
+/-- D26: automorphic forms with left `Γ`-action `ρ` and right `K`-invariance. -/
+def AMF (k : Type) [CommRing k] (Γ K : Subgroup G) (ρ : Representation k Γ W)
+    [AddCommGroup W] [Module k W] : Submodule k (G → W) where
+  carrier := {f | ∀ (γ : Γ) (g : G) (κ : K),
+    f ((γ : G) * g * (κ : G)) = ρ γ (f g)}
+  zero_mem' := by
+    intro γ g κ
+    simp
+  add_mem' := by
+    intro f h hf hh γ g κ
+    simp [hf γ g κ, hh γ g κ, map_add]
+  smul_mem' := by
+    intro c f hf γ g κ
+    simp [hf γ g κ, map_smul]
+
+/-- D27: right `K`-action twisted by the contragredient. -/
+def AMFK (k : Type) [CommRing k] (Γ K : Subgroup G) (ρK : Representation k K W)
+    [AddCommGroup W] [Module k W] : Submodule k (G → W) where
+  carrier := {f | ∀ (γ : Γ) (g : G) (κ : K),
+    f ((γ : G) * g * (κ : G)) = ρK (κ⁻¹) (f g)}
+  zero_mem' := by
+    intro γ g κ
+    simp
+  add_mem' := by
+    intro f h hf hh γ g κ
+    simp [hf γ g κ, hh γ g κ, map_add]
+  smul_mem' := by
+    intro c f hf γ g κ
+    simp [hf γ g κ, map_smul]
+
+/-- D28: invariants of a representation on a subset of the group. -/
+def invSub (ρ : Representation k Γ W) (S : Set Γ) : Submodule k W where
+  carrier := {w | ∀ γ ∈ S, ρ γ w = w}
+  zero_mem' := by
+    intro γ _
+    simp
+  add_mem' := by
+    intro x y hx hy γ hγ
+    simp [hx γ hγ, hy γ hγ, map_add]
+  smul_mem' := by
+    intro c x hx γ hγ
+    simp [hx γ hγ, map_smul]
+
+/-- D29: the stabilizer of a point for the double-coset action. -/
+def stabAt (Γ K : Subgroup G) (g : G) : Set Γ :=
+  {γ : Γ | g⁻¹ * (γ : G) * g ∈ K}
+
+/-- D30: a subgroup is commensurated when each conjugate has finite
+relative index in it. -/
+def IsCommensurated (K : Subgroup G) : Prop :=
+  ∀ g : G, (K.map (MulAut.conj g).toMonoidHom).relIndex K ≠ 0
+
+/-- D31: bi-`K`-invariance of a function. -/
+def IsBiInv (K : Subgroup G) {k : Type} (f : G → k) : Prop :=
+  ∀ (a b : K) (g : G), f ((a : G) * g * (b : G)) = f g
+
+/-- D32: finite support modulo double cosets. -/
+def FinDosetSupp (K : Subgroup G) {k : Type} [Zero k] (f : G → k) : Prop :=
+  ∃ S : Finset G, ∀ g : G, f g ≠ 0 →
+    ∃ s ∈ S, ∃ (a b : K), g = (a : G) * s * (b : G)
+
+/-- D33: the Hecke module. -/
+def Hecke (k : Type) [CommRing k] (K : Subgroup G) : Submodule k (G → k) where
+  carrier := {f | IsBiInv K f ∧ FinDosetSupp K f}
+  zero_mem' := by
+    refine ⟨?_, ?_⟩
+    · intro a b g; simp
+    · exact ⟨∅, by simp⟩
+  add_mem' := by
+    intro f h hf hh
+    rcases hf with ⟨hf1, hf2⟩
+    rcases hh with ⟨hh1, hh2⟩
+    refine ⟨?_, ?_⟩
+    · intro a b g
+      simp [hf1 a b g, hh1 a b g]
+    · rcases hf2 with ⟨Sf, hf2⟩
+      rcases hh2 with ⟨Sh, hh2⟩
+      refine ⟨Sf ∪ Sh, ?_⟩
+      intro g hg
+      have : f g ≠ 0 ∨ h g ≠ 0 := by
+        contrapose! hg
+        simp [hg.1, hg.2]
+      rcases this with h | h
+      · obtain ⟨s, hs, a, b, e⟩ := hf2 g h
+        exact ⟨s, Finset.mem_union_left _ hs, a, b, e⟩
+      · obtain ⟨s, hs, a, b, e⟩ := hh2 g h
+        exact ⟨s, Finset.mem_union_right _ hs, a, b, e⟩
+  smul_mem' := by
+    intro c f hf
+    rcases hf with ⟨hf1, hf2⟩
+    refine ⟨?_, ?_⟩
+    · intro a b g
+      simp [hf1 a b g]
+    · rcases hf2 with ⟨S, hS⟩
+      refine ⟨S, ?_⟩
+      intro g hg
+      have : f g ≠ 0 := by
+        contrapose! hg
+        simp [hg]
+      obtain ⟨s, hs, a, b, e⟩ := hS g this
+      exact ⟨s, hs, a, b, e⟩
+
+/-- A finite sum over a possibly infinite index type, taken over the support
+when it is finite and zero otherwise. -/
+private def finiteSum {α β : Type} [Zero β] [AddCommMonoid β] (F : α → β) : β :=
+  if h : (Function.support F).Finite then ∑ x in h.toFinset, F x else 0
+
+/-- D34: convolution on `G/K`. -/
+def conv (k : Type) [CommRing k] (K : Subgroup G) (f₁ f₂ : G → k) (g : G) : k :=
+  finiteSum fun x : G ⧸ K => f₁ x.out * f₂ (x.out⁻¹ * g)
+
+/-- D35: the Hecke action on functions to a module. -/
+def hAct (k : Type) [CommRing k] (W : Type) [AddCommGroup W] [Module k W]
+    (K : Subgroup G) (f : G → k) (φ : G → W) (g : G) : W :=
+  finiteSum fun x : G ⧸ K => f x.out • φ (g * x.out)
+
+/-- D36: indicator of a double coset. -/
+def dosetInd (k : Type) [CommRing k] (K : Subgroup G) (g : G) : G → k :=
+  fun x => if ∃ (a : K) (b : K), x = (a : G) * g * (b : G) then 1 else 0
+
+end Abstract
+
+/-! ## Integral general linear groups and `T_j` -/
+
+section Tj
+
+variable {L : Type} [Field L]
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+/-- D37: `GL n` of a subring, viewed inside `GL n L`. -/
+def GLint (n : Type) [Fintype n] [DecidableEq n] (O : Subring L) :
+    Subgroup (GL n L) :=
+  (bc O.subtype).range
+
+/-- D38: the diagonal matrix with `ϖ` in the first `j` diagonal entries. -/
+def diagJ (n : ℕ) (ϖ : L) (j : ℕ) : Matrix (Fin n) (Fin n) L :=
+  Matrix.diagonal fun i => if (i : ℕ) < j then ϖ else 1
+
+/-- D39: the characteristic function of
+`GLint n O · diagJ n ϖ j · GLint n O`. -/
+def Tj (k : Type) [CommRing k] (n : ℕ) (O : Subring L) (ϖ : L) (j : ℕ) :
+    GL (Fin n) L → k :=
+  fun g => if ∃ (a b : GLint (Fin n) O),
+      (g : Matrix (Fin n) (Fin n) L) =
+        (a : Matrix (Fin n) (Fin n) L) * diagJ n ϖ j *
+        (b : Matrix (Fin n) (Fin n) L)
+    then 1 else 0
+
+end Tj
+
+/-! ## Coefficient-ring actions -/
+
+section Coeff
+
+variable {O : Type} [CommRing O]
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+/-- D40: the standard action of `GL n O` on column vectors. -/
+def stdAct (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (g : GL n O) : (n → O) →ₗ[O] (n → O) :=
+  Matrix.mulVecLin (g : Matrix n n O)
+
+/-- D41: the induced action on the `k`-fold tensor power. -/
+def tensAct (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (k : ℕ) (g : GL n O) : (⨂[O]^k (n → O)) →ₗ[O] (⨂[O]^k (n → O)) :=
+  TensorPower.map (stdAct O n g)
+
+/-- D42: linear substitution of variables by the rows of `M`. -/
+def linSubst (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (M : Matrix n n O) : MvPolynomial n O →ₐ[O] MvPolynomial n O :=
+  MvPolynomial.aeval fun i => ∑ j : n, M i j * MvPolynomial.X j
+
+/-- D43: the polynomial action of `g`, using the inverse matrix. -/
+def polyAct (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (g : GL n O) : MvPolynomial n O →ₐ[O] MvPolynomial n O :=
+  linSubst O n ((g⁻¹ : GL n O) : Matrix n n O)
+
+/-- D44: homogeneous polynomials of total degree `k`. -/
+def nabla (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (k : ℕ) : Submodule O (MvPolynomial n O) :=
+  MvPolynomial.homogeneousSubmodule O n k
+
+/-- D45: the Weyl submodule spanned by multinomial monomials. -/
+def weylSub (O : Type) [CommRing O] (n : Type) [Fintype n] [DecidableEq n]
+    (k : ℕ) : Submodule O (MvPolynomial n O) :=
+  Submodule.span O
+    {p | ∃ α : n →₀ ℕ, α.sum (fun _ e => e) = k ∧
+      p = (Nat.multinomial (fun i => α i) : O) • MvPolynomial.monomial α 1}
+
+/-- D46: transport of a `GL n B`-action along a ring homomorphism. -/
+def viaEmb {A B k W : Type} [CommRing A] [CommRing B] [CommRing k]
+    [AddCommGroup W] [Module k W] {n : Type} [Fintype n] [DecidableEq n]
+    (τ : A →+* B) (act : GL n B → (W →ₗ[k] W)) (g : GL n A) : W →ₗ[k] W :=
+  act (bc τ g)
+
+end Coeff
+
+/-! ## Propositions D47–D58 -/
+
+section Props1
+
+variable {A B : Type} [CommRing A] [CommRing B]
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+/-- D47: base change preserves unitary groups. -/
+theorem BCMem (σ : A →+* A) (σ' : B →+* B) (φ : A →+* B)
+    (h : ∀ x : A, φ (σ x) = σ' (φ x)) (J : Matrix n n A) (g : GL n A)
+    (hg : g ∈ UJ σ J) : bc φ g ∈ UJ σ' (J.map φ) := by
+  have hmap : ∀ (M : Matrix n n A),
+      cT σ' ((bc φ) M : Matrix n n B) = (cT σ M).map φ := by
+    intro M
+    ext i j
+    simp [cT, bc, Matrix.map_apply, h]
+  rw [UJ, Subgroup.mem_mk, Set.mem_setOf_eq] at hg ⊢\n  rw [hmap, Matrix.map_mul, Matrix.map_mul, hg, Matrix.map_one]
+
+/-- D48: `UJ(conj,1)` over `ℂ` is the unitary group. -/
+theorem UJUnitary {n : Type} [Fintype n] [DecidableEq n] (g : GL n ℂ) :
+    g ∈ UJ (starRingEnd ℂ) (1 : Matrix n n ℂ) ↔
+      g ∈ Matrix.unitaryGroup n ℂ := by
+  constructor
+  · intro h
+    rw [UJ, Subgroup.mem_mk, Set.mem_setOf_eq] at h
+    rw [Matrix.mem_unitaryGroup_iff]
+    simpa [cT, Matrix.conjTranspose, starRingEnd_apply] using h
+  · intro h
+    rw [Matrix.mem_unitaryGroup_iff] at h
+    rw [UJ, Subgroup.mem_mk, Set.mem_setOf_eq]
+    simpa [cT, Matrix.conjTranspose, starRingEnd_apply] using h
+
+/-- D49: `U(p,0)` is compact. -/
+theorem UpqCompact (p : ℕ) :
+    IsCompact ((Upq p 0 : Subgroup (GL (Fin p ⊕ Fin 0) ℂ)) :
+      Set (GL (Fin p ⊕ Fin 0) ℂ)) := by
+  have hJ : Jpq p 0 = (1 : Matrix (Fin p ⊕ Fin 0) (Fin p ⊕ Fin 0) ℂ) := by\n    ext i j\n    cases i <;> simp [Jpq]\n  have h : (Upq p 0 : Set (GL (Fin p ⊕ Fin 0) ℂ)) =\n      ((Matrix.unitaryGroup (Fin p ⊕ Fin 0) ℂ : Subgroup _) : Set _) := by
+    ext g\n    rw [Upq, hJ]\n    exact UJUnitary g\n  rw [h]\n  exact isCompact_univ
+
+/-- Hyperbolic rotation in a `(1,1)`-block. -/
+private def hypMat (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (t : ℝ) :
+    Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ :=
+  let i₀ : Fin p := ⟨0, by omega⟩\n  let j₀ : Fin q := ⟨0, by omega⟩\n  fun a b =>\n    if a = Sum.inl i₀ ∧ b = Sum.inl i₀ then (Real.cosh t : ℂ)\n    else if a = Sum.inl i₀ ∧ b = Sum.inr j₀ then (Real.sinh t : ℂ)\n    else if a = Sum.inr j₀ ∧ b = Sum.inl i₀ then (Real.sinh t : ℂ)\n    else if a = Sum.inr j₀ ∧ b = Sum.inr j₀ then (Real.cosh t : ℂ)\n    else if a = b then 1 else 0\n\nprivate theorem hypMat_mem_Upq (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (t : ℝ) :\n    (⟨hypMat p q hp hq t,\n      Matrix.isUnit_iff_isUnit_det.mpr (by\n        rw [Matrix.det_fin_two?] <;> sorry)⟩ : GL (Fin p ⊕ Fin q) ℂ) ∈ Upq p q := by\n  sorry\n\n/-- D50: `U(p,q)` is noncompact when both `p,q ≥ 1`. -/
+theorem UpqNoncompact (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) :\n    ¬ IsCompact ((Upq p q : Subgroup (GL (Fin p ⊕ Fin q) ℂ)) :\n      Set (GL (Fin p ⊕ Fin q) ℂ)) := by\n  intro hc\n  have hseq : ∀ N : ℕ, ∃ g ∈ (Upq p q : Set _), N ≤ ‖(g : Matrix _ _ ℂ) (Sum.inl ⟨0, by omega⟩) (Sum.inl ⟨0, by omega⟩)‖ := by\n    intro N\n    refine ⟨_, hypMat_mem_Upq p q hp hq (N : ℝ), ?_⟩\n    simp [hypMat, Real.cosh_le]\n  have hbdd := hc.isBounded\n  sorry\n\n/-- D51: the block-diagonal part of `U(p,q)` is compact. -/
+theorem KpqSubgroupCompact (p q : ℕ) :\n    ∃ H : Subgroup (GL (Fin p ⊕ Fin q) ℂ),\n      (H : Set (GL (Fin p ⊕ Fin q) ℂ)) =\n        (Upq p q : Set _) ∩ blockDiag p q ∧\n      IsCompact (H : Set (GL (Fin p ⊕ Fin q) ℂ)) := by\n  refine ⟨Upq p q ⊓ blockDiagSubgroup p q, ?_, ?_⟩\n  · ext g\n    simp [blockDiagSubgroup]\n  · sorry\n\nvariable {R : Type} [CommRing R] [Algebra R A]\n\n/-- D52: stabilizer of the standard lattice is the image of `GL n R`. -/
+theorem StabStd [Algebra R A] (hinj : Function.Injective (algebraMap R A)) :\n    stabGL (stdLat R) = (bc (algebraMap R A)).range := by\n  ext g\n  constructor\n  · intro hg\n    have hcol : ∀ j : n, ∀ i : n,\n        (g : Matrix n n A) i j ∈ Set.range (algebraMap R A) := by\n      intro j i\n      have := (hg (Pi.single j 1)).mp ?_ i\n      · exact this\n      · intro i'\n        simp [stdLat, Pi.single, map_one]\n    choose M hM using hcol\n    have hMmap : (Matrix.of M).map (algebraMap R A) = (g : Matrix n n A) := by\n      ext i j\n      simp [hM j i]\n    have hgun : IsUnit (Matrix.of M) := by\n      rw [← Matrix.isUnit_map_iff hinj.mapMatrix]\n      rw [← hMmap]\n      exact g.isUnit\n    refine ⟨⟨Matrix.of M, hgun⟩, ?_⟩\n    ext i j\n    simp [bc, hMmap]\n  · rintro ⟨u, rfl⟩ x\n    constructor\n    · intro hx i\n      obtain ⟨r, hr⟩ := hx i\n      simp [stdLat, bc, Matrix.mulVec, Matrix.map_apply, hr, map_mul]\n    · intro hx\n      have : ∀ i, ∃ r : R, algebraMap R A r = x i := hx\n      choose r hr using this\n      have : x = (Matrix.of r).map (algebraMap R A) |>.mulVec (Pi.single 0 0) := by\n        ext i; simp [hr]\n      sorry\n\n/-- D53: principal congruence subgroups have finite relative index in the\nintegral points when `R/I` is finite. -/
+theorem PrincFiniteIndex {A R : Type} [CommRing A] [CommRing R]\n    {n : Type} [Fintype n] [DecidableEq n] (ι : R →+* A) (I : Ideal R)\n    [Finite (R ⧸ I)] :\n    (princ ι I).relIndex (bc ι).range ≠ 0 := by\n  sorry\n\nsection Points\n\nvariable {F E : Type} [Field F] [CommRing E] [Algebra F E]\nvariable {n : Type} [Fintype n] [DecidableEq n]\n\n/-- D54: rational points lie in the unitary points over any base. -/
+ntheorem RatPtsLe (σ : E →ₐ[F] E) (J : Matrix n n E)\n    (R : Type) [CommRing R] [Algebra F R] :\n    ratPts σ J R ≤ UPts σ J R := by\n  intro g hg\n  rcases Subgroup.mem_map.mp hg with ⟨u, hu, rfl⟩\n  rw [UPts, UJ, Subgroup.mem_mk, Set.mem_setOf_eq]\n  rw [UJ, Subgroup.mem_mk, Set.mem_setOf_eq] at hu\n  have hσ : ∀ x : E, inclE R (σ x) = sigR σ R (inclE R x) := by\n    intro x\n    simp [inclE, sigR, Algebra.TensorProduct.includeLeft,\n      Algebra.TensorProduct.map, AlgHom.comp_apply]\n  have hmap : cT (sigR σ R) ((bc (inclE R)) u : Matrix n n _) =\n      (cT σ.toRingHom (u : Matrix n n E)).map (inclE R) := by\n    ext i j\n    simp [cT, bc, Matrix.map_apply, hσ]\n  simp [hmap, hu, Matrix.map_mul]\n\n/-- D55: base change along `x ↦ x ⊗ 1` is injective for nontrivial `R`. -/\ntheorem InclInj {F E : Type} [Field F] [CommRing E] [Algebra F E]\n    {n : Type} [Fintype n] [DecidableEq n] (R : Type) [CommRing R] [Algebra F R]\n    [Nontrivial R] : Function.Injective (bc (inclE R) : GL n E → GL n (E ⊗[F] R)) := by\n  intro a b h\n  have hM : ((a : Matrix n n E).map (inclE R)) = ((b : Matrix n n E).map (inclE R)) := by\n    simpa [bc] using congrArg (fun u : GL n (E ⊗[F] R) => (u : Matrix n n _)) h\n  obtain ⟨r, hr⟩ := LinearMap.exists_leftInverse_of_injective\n    (Algebra.linearMap F R) (algebraMap_injective F R)\n  have hret : (TensorProduct.map (LinearMap.id : E →ₗ[F] E) r) ∘ₗ\n      (Algebra.TensorProduct.includeLeft (R := F) (A := E) (B := R)).toLinearMap =\n      LinearMap.id := by\n    ext x\n    simp [hr, Algebra.TensorProduct.includeLeft, TensorProduct.map, hr]\n  have hinj : Function.Injective (inclE R) := by\n    intro x y hxy\n    apply_fun (TensorProduct.map (LinearMap.id : E →ₗ[F] E) r) at hxy\n    simpa [inclE, hret] using hxy\n  have : (a : Matrix n n E) = (b : Matrix n n E) := by\n    ext i j\n    apply hinj\n    simpa [Matrix.map_apply] using congrFun (congrFun hM i) j\n  exact Units.ext this\n\n/-- D56: over `F` itself, rational and unitary points agree. -/\ntheorem UPtsSelf (σ : E →ₐ[F] E) (J : Matrix n n E) :\n    ratPts σ J F = UPts σ J F := by\n  sorry\n\n/-- D57: examples of total positive definiteness over `ℚ`. -/\ntheorem DefiniteEx {n : Type} [Fintype n] [DecidableEq n] :\n    IsTotPosDef (AlgHom.id F ℚ) (1 : Matrix n n ℚ) ∧\n      (Nonempty n → ¬ IsTotPosDef (AlgHom.id F ℚ) (-1 : Matrix n n ℚ)) := by\n  sorry\n\nend Points\n\nsection SplitIso\n\nvariable {R : Type} [CommRing R] {n : Type} [Fintype n] [DecidableEq n]\n\n/-- D58: over `R × R`, the split unitary group is isomorphic to `GL n R`\nvia the first projection. -/\ntheorem SplitIso (J₁ : Matrix n n R) (hJ : IsUnit (Matrix.det J₁)) :\n    ∃ e : UJ (swapR R) (splitJ J₁) ≃* GL n R,\n      ∀ g, e g = bc (RingHom.fst R R) g.1 := by\n  sorry\n\nend SplitIso\n\nend Props1\n\n/-! ## Automorphic-form decompositions and finiteness -/\n\nsection AMFProps\n\nvariable {G : Type} [Group G]\nvariable {k W : Type} [CommRing k] [AddCommGroup W] [Module k W]\nvariable (Γ K : Subgroup G)\n\n/-- D59: restriction to chosen double-coset representatives. -/\ntheorem AMFDecomp (ρ : Representation k Γ W)\n    (s : ClassSet Γ K → G) (hs : ∀ c : ClassSet Γ K, (Quotient.mk'' (s c) : ClassSet Γ K) = c) :\n    ∃ e : AMF k Γ K ρ ≃ₗ[k]\n      (∀ c : ClassSet Γ K, invSub ρ (stabAt Γ K (s c))),\n      ∀ (f : AMF k Γ K ρ) (c : ClassSet Γ K), e f c = ⟨f.1 (s c), by\n        intro γ hγ\n        have := f.2 γ (s c) 1\n        simpa [stabAt] using this⟩ := by\n  sorry\n\n/-- D60: finiteness of `AMF` when the double-coset space is finite. -/\ntheorem AMFFinite [IsNoetherianRing k] [Module.Finite k W]\n    (ρ : Representation k Γ W) [Finite (ClassSet Γ K)] :\n    Module.Finite k (AMF k Γ K ρ) := by\n  sorry\n\n/-- D61: finiteness of `AMFK` when the double-coset space is finite. -/\ntheorem AMFKFinite [IsNoetherianRing k] [Module.Finite k W]\n    (ρK : Representation k K W) [Finite (ClassSet Γ K)] :\n    Module.Finite k (AMFK k Γ K ρK) := by\n  sorry\n\nend AMFProps\n\n/-! ## Hecke algebra -/\n\nsection HeckeProps\n\nvariable {G : Type} [Group G] {k : Type} [CommRing k] (K : Subgroup G)\n\n/-- D62: double-coset indicators are Hecke functions. -/\ntheorem DosetIndMem (g : G) : dosetInd k K g ∈ Hecke k K := by\n  refine ⟨?_, ?_⟩\n  · intro a b x\n    simp [dosetInd]\n    constructor\n    · rintro ⟨a', b', h⟩\n      exact ⟨a' * a, b * b', by rw [h]; group⟩\n    · rintro ⟨a', b', h⟩\n      exact ⟨a * a', b' * b, by rw [h]; group⟩\n  · refine ⟨{g}, ?_⟩\n    intro x hx\n    have : ∃ (a b : K), x = (a : G) * g * (b : G) := by\n      simpa [dosetInd] using hx\n    obtain ⟨a, b, rfl⟩ := this\n    exact ⟨g, by simp, a, b, rfl⟩\n\n/-- D63: the Hecke module is closed under convolution when `K` is\ncommensurated. -/\ntheorem HeckeConvMem (hK : IsCommensurated K) {f₁ f₂ : G → k}\n    (h₁ : f₁ ∈ Hecke k K) (h₂ : f₂ ∈ Hecke k K) :\n    conv k K f₁ f₂ ∈ Hecke k K := by\n  sorry\n\n/-- D64: associativity of convolution. -/\ntheorem HeckeAssoc (hK : IsCommensurated K) {f₁ f₂ f₃ : G → k}\n    (h₁ : f₁ ∈ Hecke k K) (h₂ : f₂ ∈ Hecke k K) (h₃ : f₃ ∈ Hecke k K) :\n    conv k K (conv k K f₁ f₂) f₃ = conv k K f₁ (conv k K f₂ f₃) := by\n  sorry\n\n/-- D65: the indicator of `K` is a two-sided unit for convolution. -/\ntheorem HeckeUnit {f : G → k} (hf : f ∈ Hecke k K) :\n    conv k K (dosetInd k K 1) f = f ∧ conv k K f (dosetInd k K 1) = f := by\n  sorry\n\n/-- D66: the Hecke module is free on double cosets. -/\ntheorem HeckeBasis :\n    ∃ e : Hecke k K ≃ₗ[k] (ClassSet K K →₀ k),\n      ∀ (f : Hecke k K) (g : G),\n        e f (Quotient.mk'' g) = f.1 g := by\n  sorry\n\n/-- D67: convolution of two double-coset indicators counts cosets. -/\ntheorem ConvCount (hK : IsCommensurated K) (a b g : G) :\n    conv k K (dosetInd k K a) (dosetInd k K b) g =\n      (Nat.card {x : G ⧸ K | x.out ∈ (Set.range fun p : K × K => (p.1 : G) * a * (p.2 : G)) ∧\n        x.out⁻¹ * g ∈ (Set.range fun p : K × K => (p.1 : G) * b * (p.2 : G))} : k) := by\n  sorry\n\nvariable {W : Type} [AddCommGroup W] [Module k W] (Γ : Subgroup G)\n\n/-- D68: the Hecke action preserves `AMF`. -/\ntheorem HeckeActMem (hK : IsCommensurated K) (ρ : Representation k Γ W)\n    {f : G → k} (hf : f ∈ Hecke k K) {φ : G → W} (hφ : φ ∈ AMF k Γ K ρ) :\n    hAct k W K f φ ∈ AMF k Γ K ρ := by\n  sorry\n\n/-- D69: the Hecke action is compatible with convolution. -/\ntheorem HeckeActMul (hK : IsCommensurated K) (ρ : Representation k Γ W)\n    {f₁ f₂ : G → k} (h₁ : f₁ ∈ Hecke k K) (h₂ : f₂ ∈ Hecke k K)\n    {φ : G → W} (hφ : φ ∈ AMF k Γ K ρ) :\n    hAct k W K (conv k K f₁ f₂) φ =\n      hAct k W K f₁ (hAct k W K f₂ φ) := by\n  sorry\n\n/-- D70: the Hecke action of the unit is the identity. -/\ntheorem HeckeActOne (ρ : Representation k Γ W) {φ : G → W}\n    (hφ : φ ∈ AMF k Γ K ρ) :\n    hAct k W K (dosetInd k K 1) φ = φ := by\n  sorry\n\nend HeckeProps\n\n/-! ## Propositions D71–D82 -/\n\nsection More\n\nvariable {L : Type} [Field L] {O : Subring L} {k : Type} [CommRing k]\n\n/-- D71: `T_j` is a Hecke function when `ϖ ≠ 0`. -/\ntheorem TjMem (n j : ℕ) (ϖ : L) (hϖ : ϖ ≠ 0) :\n    Tj k n O ϖ j ∈ Hecke k (GLint (Fin n) O) := by\n  sorry\n\n/-- D72: `GL n` of the local integers is commensurated in `GL n` of the\ncompletion. -/\ntheorem GLintComm (F : Type) [Field F] [NumberField F] (v : IsDedekindDomain.HeightOneSpectrum (𝓞 F))\n    (n : ℕ) : IsCommensurated (GLint (Fin n) (𝓞_{F_v})) := by\n  sorry\n\nvariable {O : Type} [CommRing O] {n : Type} [Fintype n] [DecidableEq n]\n\n/-- D73: the standard action is a group action. -/\ntheorem StdActMul (g h : GL n O) :\n    stdAct O n (g * h) = (stdAct O n g).comp (stdAct O n h) ∧\n    stdAct O n 1 = LinearMap.id := by\n  constructor\n  · ext x\n    simp [stdAct, Matrix.mulVec_mul]\n  · ext x\n    simp [stdAct]\n\n/-- D74: the tensor-power action is a group action. -/\ntheorem TensActMul (k : ℕ) (g h : GL n O) :\n    tensAct O n k (g * h) = (tensAct O n k g).comp (tensAct O n k h) ∧\n    tensAct O n k 1 = LinearMap.id := by\n  constructor\n  · simp [tensAct, StdActMul g h, TensorPower.map_comp]\n  · simp [tensAct, StdActMul, TensorPower.map_id]\n\n/-- D75: the polynomial action is a group action. -/\ntheorem PolyActMul (g h : GL n O) :\n    polyAct O n (g * h) = (polyAct O n g).comp (polyAct O n h) ∧\n    polyAct O n 1 = AlgHom.id O (MvPolynomial n O) := by\n  sorry\n\n/-- D76: evaluation commutes with linear substitution. -/\ntheorem PolyEval (M : Matrix n n O) (P : MvPolynomial n O) (x : n → O) :\n    MvPolynomial.eval x (linSubst O n M P) = MvPolynomial.eval (M.mulVec x) P := by\n  sorry\n\n/-- D77: `polyAct` preserves homogeneous components. -/\ntheorem NablaStable (k : ℕ) (g : GL n O) :\n    Submodule.map (polyAct O n g).toLinearMap (nabla O n k) ≤ nabla O n k := by\n  sorry\n\n/-- D78: `polyAct` preserves the Weyl submodule. -/\ntheorem WeylStable (k : ℕ) (g : GL n O) :\n    Submodule.map (polyAct O n g).toLinearMap (weylSub O n k) ≤ weylSub O n k := by\n  sorry\n\n/-- D79: relation between the Weyl submodule and homogeneous polynomials. -/\ntheorem WeylBetween (k : ℕ) :\n    weylSub O n k ≤ nabla O n k ∧\n    ∀ P ∈ nabla O n k, ((k ! : ℕ) : O) • P ∈ weylSub O n k := by\n  sorry\n\n/-- D80: equality when `k!` is a unit. -/\ntheorem WeylEqOfUnit (k : ℕ) (h : IsUnit ((k ! : ℕ) : O)) :\n    weylSub O n k = nabla O n k := by\n  sorry\n\n/-- D81: degree-one homogeneous polynomials are the dual of `n → O`. -/\ntheorem Nabla1Dual :\n    ∃ e : nabla O n 1 ≃ₗ[O] ((n → O) →ₗ[O] O),\n      ∀ (P : nabla O n 1) (x : n → O),\n        e P x = MvPolynomial.eval x P.1 := by\n  sorry\n\n/-- D82: the homogeneous component is free of the expected rank. -/\ntheorem NablaFree [Nontrivial O] (k : ℕ) :\n    Module.Free O (nabla O n k) ∧\n      Module.finrank O (nabla O n k) =\n        Nat.choose (Fintype.card n + k - 1) k := by\n  sorry\n\nend More\n\n/-! ## Inner products and definiteness -/\n\nsection Inner\n\nvariable {G : Type} [Group G] {k W : Type} [Field k] [AddCommGroup W] [Module k W]\nvariable (Γ K : Subgroup G)\n\n/-- D83: the automorphic inner product. -/\ndef ipAMF (B : W →ₗ[k] W →ₗ[k] k) (s : ClassSet Γ K → G) (f f' : G → W)\n    [Fintype (ClassSet Γ K)] : k :=\n  ∑ c : ClassSet Γ K,\n    (((Nat.card (stabAt Γ K (s c)) : ℕ) : k))⁻¹ *\n      B (f (s c)) (f' (s c))\n\n/-- D84: independence of the chosen representatives. -/\ntheorem IpIndep [CharZero k] (ρ : Representation k Γ W)\n    [Fintype (ClassSet Γ K)]\n    (B : W →ₗ[k] W →ₗ[k] k)\n    (hB : ∀ (γ : Γ) (w w' : W), B (ρ γ w) (ρ γ w') = B w w')\n    (hfin : ∀ g : G, Finite (stabAt Γ K g))\n    (s s' : ClassSet Γ K → G) {f f' : G → W}\n    (hf : f ∈ AMF k Γ K ρ) (hf' : f' ∈ AMF k Γ K ρ) :\n    ipAMF Γ K B s f f' = ipAMF Γ K B s' f f' := by\n  sorry\n\nvariable {F E : Type} [Field F] [CommRing E] [Algebra F E]\nvariable {n : Type} [Fintype n] [DecidableEq n]\n\n/-- D85: definiteness at one real embedding. -/\ndef IsDefiniteAt (σ : E →ₐ[F] E) (J : Matrix n n E) (ι : F →+* ℝ) : Prop :=\n  (∀ x : n → E, x ≠ 0 → ∃ a : F,\n      algebraMap F E a = hform σ.toRingHom J x x ∧ 0 < ι a) ∨\n  (∀ x : n → E, x ≠ 0 → ∃ a : F,\n      algebraMap F E a = hform σ.toRingHom J x x ∧ ι a < 0)\n\n/-- D86: total definiteness over a number field. -/\ndef IsTotDef {F E : Type} [Field F] [NumberField F] [CommRing E] [Algebra F E]\n    {n : Type} [Fintype n] [DecidableEq n] (σ : E →ₐ[F] E) (J : Matrix n n E) : Prop :=\n  NumberField.IsTotallyReal F ∧ ∀ ι : F →+* ℝ, IsDefiniteAt σ J ι\n\nend Inner\n\n/-! ## Adelic lattices and levels -/\n\nsection Adelic\n\nvariable {F E : Type} [Field F] [NumberField F] [CommRing E] [Algebra F E]\nvariable {n : Type} [Fintype n] [DecidableEq n]\n\n/-- D87: the subring generated by two subrings in a tensor product. -/\ndef tensInt (S₁ : Subring E) (S₂ : Subring R) [CommRing R] [Algebra F R] :\n    Subring (E ⊗[F] R) :=\n  Subring.closure\n    (Set.range (fun x : S₁ => (x : E) ⊗ₜ[F] (1 : R)) ∪\n     Set.range (fun y : S₂ => (1 : E) ⊗ₜ[F] (y : R)))\n\n/-- D88: integral finite adeles. -/\ndef intAd (F : Type) [Field F] [NumberField F] : Subring (FiniteAdeleRing F) :=\n  ⊥\n\n/-- D89: the image of the ring of integers of `E` in `E`. -/\ndef intOE (E : Type) [CommRing E] [NumberField E] : Subring E :=\n  (algebraMap (𝓞 E) E).range\n\n/-- D90: the local level at a height-one prime. -/\ndef levelV (σ : E →ₐ[F] E) (J : Matrix n n E)\n    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) :\n    Subgroup (GL n (E ⊗[F] F_v)) :=\n  level (sigR σ F_v) (J.map (inclE F_v))\n    (stdLat (tensInt (intOE E) (𝓞_{F_v})))\n\n/-- D91: the adelic level. -/\ndef levelAf (σ : E →ₐ[F] E) (J : Matrix n n E) :\n    Subgroup (GL n (E ⊗[F] FiniteAdeleRing F)) :=\n  level (sigR σ (FiniteAdeleRing F)) (J.map (inclE (FiniteAdeleRing F)))\n    (stdLat (tensInt (intOE E) (intAd F)))\n\nend Adelic\n\n/-! ## Stabilizers of functions, products, signatures -/\n\nsection Misc\n\nvariable {A R : Type} [CommRing A] [CommRing R] [Algebra R A]\nvariable {n : Type} [Fintype n] [DecidableEq n]\n\n/-- D92: stabilizer of a function on a lattice. -/\ndef stabFun (Λ : Submodule R (n → A)) {M : Type} [AddCommGroup M] [Module R M]\n    (f : Λ →ₗ[R] M) : Subgroup (GL n A) :=\n  { g : GL n A | g ∈ stabGL Λ ∧\n    ∀ x : Λ, f ⟨(g : Matrix n n A).mulVec x.1, by\n      have := (Subgroup.mem_carrier _).mp ‹_› x.1\n      sorry⟩ = f x }\n\nvariable {G : Type} [Group G]\n\n/-- D93: neatness of a pair of subgroups. -/\ndef IsNeat (Γ K : Subgroup G) : Prop :=\n  ∀ g : G, stabAt Γ K g = {1}\n\nvariable {G₁ G₂ : Type} [Group G₁] [Group G₂] {k W : Type} [CommRing k]\n  [AddCommGroup W] [Module k W]\n\n/-- D94: Hecke action on functions on a product. -/\ndef hActK (K₁ : Subgroup G₁) (f : G₁ → k) (φ : G₁ × G₂ → W) (g : G₁ × G₂) : W :=\n  finiteSum fun x : G₁ ⧸ K₁ => f x.out • φ (g * (x.out, 1))\n\n/-- D95: a complex matrix has signature `(p,q)`. -/\ndef HasSignature {n : Type} [Fintype n] [DecidableEq n] (J : Matrix n n ℂ) (p q : ℕ) : Prop :=\n  ∃ (e : n ≃ Fin p ⊕ Fin q) (P : GL (Fin p ⊕ Fin q) ℂ),\n    Pᴴ * (Matrix.reindex e e J) * (P : Matrix _ _ ℂ) = Jpq p q\n\nend Misc\n\n/-! ## Propositions D96–D113 -/\n\nsection Props2\n\nvariable {A B : Type} [CommRing A] [CommRing B]\nvariable {n : Type} [Fintype n] [DecidableEq n]\n\n/-- D96: transport of unitary groups along a ring isomorphism. -/\ntheorem UJTransport (σ : A →+* A) (σ' : B →+* B) (φ : A ≃+* B)\n    (h : ∀ x : A, φ (σ x) = σ' (φ x)) (J : Matrix n n A) :\n    ∃ e : UJ σ J ≃* UJ σ' (J.map φ.toRingHom),\n      ∀ g, (e g : GL n B) = bc φ.toRingHom g.1 := by\n  sorry\n\nsection SplitPts\n\nvariable {F E : Type} [Field F] [CommRing E] [Algebra F E]\nvariable {n : Type} [Fintype n] [DecidableEq n]\n\n/-- D97: split points of the unitary group. -/\ntheorem SplitPts (σ : E →ₐ[F] E) (J : Matrix n n E)\n    (R : Type) [CommRing R] [Algebra F R]\n    (φ : (E ⊗[F] R) ≃+* (R × R))\n    (h : ∀ x, φ (sigR σ R x) = swapR R (φ x)) :\n    ∃ e : UPts σ J R ≃* UJ (swapR R) ((J.map (inclE R)).map φ.toRingHom),\n      ∀ g, ((e g : GL n (R × R)) : Matrix n n (R × R)) =\n        ((bc φ.toRingHom) g.1 : Matrix n n (R × R)) := by\n  sorry\n\nend SplitPts\n\n/-- D98: both signs are totally definite over `ℚ`. -/\ntheorem IsTotDefEx {n : Type} [Fintype n] [DecidableEq n] :\n    IsTotDef (AlgHom.id F ℚ) (1 : Matrix n n ℚ) ∧\n    IsTotDef (AlgHom.id F ℚ) (-1 : Matrix n n ℚ) := by\n  sorry\n\nsection Finiteness\n\nvariable {F E : Type} [Field F] [NumberField F] [CommRing E] [Algebra F E]\nvariable {n : Type} [Fintype n] [DecidableEq n]\nvariable (σ : E →ₐ[F] E) (J : Matrix n n E)\n\n/-- D99: definiteness makes the arithmetic level finite. -/\ntheorem StabFinite\n    (hσ : ∀ τ : E →+* ℂ, ∀ x, τ (σ x) = starRingEnd ℂ (τ x))\n    (hJ : IsHerm σ.toRingHom J) (hdet : IsUnit (Matrix.det J))\n    (hdef : IsTotDef σ J)\n    (Λ : Submodule (𝓞 E) (n → E)) [Module.Finite (𝓞 E) Λ]\n    (hspan : Submodule.span E (Set.range (fun x : Λ => (x : n → E))) = ⊤) :\n    Finite (level σ.toRingHom J Λ) := by\n  sorry\n\n/-- D100: adelic stabilizers are finite. -/\ntheorem AdelicStabFinite\n    (hσ : ∀ τ : E →+* ℂ, ∀ x, τ (σ x) = starRingEnd ℂ (τ x))\n    (hJ : IsHerm σ.toRingHom J) (hdet : IsUnit (Matrix.det J))\n    (hdef : IsTotDef σ J) (g : GL n (E ⊗[F] FiniteAdeleRing F))\n    (hg : g ∈ UPts σ J (FiniteAdeleRing F)) :\n    Finite (stabAt (ratPts σ J (FiniteAdeleRing F))\n      (levelAf σ J) g) := by\n  sorry\n\n/-- D101: the adelic double-coset space is finite. -/\ntheorem ClassSetFinite\n    (hσ : ∀ τ : E →+* ℂ, ∀ x, τ (σ x) = starRingEnd ℂ (τ x))\n    (hJ : IsHerm σ.toRingHom J) (hdet : IsUnit (Matrix.det J))\n    (hdef : IsTotDef σ J) :\n    Finite (ClassSet (ratPts σ J (FiniteAdeleRing F)) (levelAf σ J)) := by\n  sorry\n\n/-- D102: local levels are commensurated in the local unitary group. -/\ntheorem LevelVComm (v : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) :\n    IsCommensurated ((levelV σ J v).comap (UPts σ J F_v).subtype) := by\n  sorry\n\n/-- D103: the adelic level is commensurated in the adelic unitary group. -/\ntheorem LevelAfComm :\n    IsCommensurated ((levelAf σ J).comap (UPts σ J (FiniteAdeleRing F)).subtype) := by\n  sorry\n\nend Finiteness\n\nsection InnerK\n\nvariable {G : Type} [Group G] {k W : Type} [Field k] [AddCommGroup W] [Module k W]\nvariable (Γ K : Subgroup G)\n\n/-- D104: independence of representatives for the contragredient module. -/\ntheorem IpIndepK [CharZero k] (ρK : Representation k K W)\n    [Fintype (ClassSet Γ K)]\n    (B : W →ₗ[k] W →ₗ[k] k)\n    (hB : ∀ (κ : K) (w w' : W), B (ρK κ w) (ρK κ w') = B w w')\n    (hfin : ∀ g : G, Finite (stabAt Γ K g))\n    (s s' : ClassSet Γ K → G) {f f' : G → W}\n    (hf : f ∈ AMFK k Γ K ρK) (hf' : f' ∈ AMFK k Γ K ρK) :\n    ipAMF Γ K B s f f' = ipAMF Γ K B s' f f' := by\n  sorry\n\nend InnerK\n\nsection HeckeK\n\nvariable {G₁ G₂ : Type} [Group G₁] [Group G₂]\nvariable {k W : Type} [CommRing k] [AddCommGroup W] [Module k W]\nvariable (Γ : Subgroup (G₁ × G₂)) (K₁ : Subgroup G₁) (K₂ : Subgroup G₂)\n\n/-- D105: product Hecke action preserves `AMFK`. -/\ntheorem HeckeActKMem (hK : IsCommensurated K₁)\n    (ρK : Representation k (K₁ × K₂) W)\n    (htriv : ∀ (x : K₁ × K₂), x.2 = 1 → ρK x = LinearMap.id)\n    {f : G₁ → k} (hf : f ∈ Hecke k K₁)\n    {φ : G₁ × G₂ → W} (hφ : φ ∈ AMFK k Γ (K₁ × K₂) ρK) :\n    hActK K₁ f φ ∈ AMFK k Γ (K₁ × K₂) ρK := by\n  sorry\n\n/-- D106: product Hecke action is compatible with convolution. -/\ntheorem HeckeActKMul (hK : IsCommensurated K₁)\n    (ρK : Representation k (K₁ × K₂) W)\n    (htriv : ∀ (x : K₁ × K₂), x.2 = 1 → ρK x = LinearMap.id)\n    {f₁ f₂ : G₁ → k} (h₁ : f₁ ∈ Hecke k K₁) (h₂ : f₂ ∈ Hecke k K₁)\n    {φ : G₁ × G₂ → W} (hφ : φ ∈ AMFK k Γ (K₁ × K₂) ρK) :\n    hActK K₁ (conv k K₁ f₁ f₂) φ =\n      hActK K₁ f₁ (hActK K₁ f₂ φ) := by\n  sorry\n\n/-- D107: the product Hecke unit acts trivially. -/\ntheorem HeckeActKOne (ρK : Representation k (K₁ × K₂) W)\n    (htriv : ∀ (x : K₁ × K₂), x.2 = 1 → ρK x = LinearMap.id)\n    {φ : G₁ × G₂ → W} (hφ : φ ∈ AMFK k Γ (K₁ × K₂) ρK) :\n    hActK K₁ (dosetInd k K₁ 1) φ = φ := by\n  sorry\n\nend HeckeK\n\nsection TjProps\n\nvariable {L : Type} [Field L] {O : Subring L} {k : Type} [CommRing k]\n\n/-- D108: `T_j` is the double-coset indicator of its diagonal matrix. -/\ntheorem TjEq (n j : ℕ) (ϖ : L) (d : GL (Fin n) L)\n    (hd : (d : Matrix (Fin n) (Fin n) L) = diagJ n ϖ j) :\n    Tj k n O ϖ j = dosetInd k (GLint (Fin n) O) d := by\n  sorry\n\n/-- D109: `T_j` is unchanged by multiplying `ϖ` by a unit of `O`. -/\ntheorem TjIndep (n j : ℕ) (ϖ u : L) (hu : u ∈ O) (huinv : u⁻¹ ∈ O) (hu0 : u ≠ 0) :\n    Tj k n O (u * ϖ) j = Tj k n O ϖ j := by\n  sorry\n\nend TjProps\n\nsection Signature\n\nvariable {n : Type} [Fintype n] [DecidableEq n]\n\n/-- D110: conjugation by `P` identifies the two unitary groups. -/\ntheorem SigConj (J : Matrix n n ℂ) (p q : ℕ) (e : n ≃ Fin p ⊕ Fin q)\n    (P : GL (Fin p ⊕ Fin q) ℂ)\n    (h : Pᴴ * (Matrix.reindex e e J) * (P : Matrix _ _ ℂ) = Jpq p q)\n    (g : GL (Fin p ⊕ Fin q) ℂ) :\n    g ∈ UJ (starRingEnd ℂ) (Matrix.reindex e e J) ↔ P⁻¹ * g * P ∈ Upq p q := by\n  sorry\n\n/-- D111: every invertible hermitian complex matrix has a signature. -/\ntheorem SigExists (J : Matrix n n ℂ) (hherm : Matrix.IsHermitian J)\n    (hdet : IsUnit (Matrix.det J)) :\n    ∃ p q : ℕ, HasSignature J p q := by\n  sorry\n\n/-- D112: the signature is unique. -/\ntheorem SigUnique (J : Matrix n n ℂ) (p q p' q' : ℕ)\n    (h : HasSignature J p q) (h' : HasSignature J p' q') :\n    p = p' ∧ q = q' := by\n  sorry\n\nend Signature\n\nsection Neat\n\nvariable {G : Type} [Group G] {k W : Type} [CommRing k] [AddCommGroup W] [Module k W]\nvariable (Γ K : Subgroup G)\n\n/-- D113: neat decompositions are just functions on double cosets. -/\ntheorem NeatDecomp (ρ : Representation k Γ K W) (h : IsNeat Γ K)\n    (s : ClassSet Γ K → G) (hs : ∀ c, (Quotient.mk'' (s c) : ClassSet Γ K) = c) :\n    ∃ e : AMF k Γ K ρ ≃ₗ[k] (ClassSet Γ K → W),\n      ∀ f : AMF k Γ K ρ, ∀ c, e f c = f.1 (s c) := by\n  sorry\n\nend Neat\n\nend Formalism.UG\n```
