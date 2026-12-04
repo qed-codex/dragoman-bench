@@ -9,7 +9,7 @@ Two runs calibrate cross-family round-trip scoring, synthetic trap detection, an
    - **Real archive slices (`M02`, `M03`, `M07`):**
      - `M02` (`27` targets): controls `3.7%` / `0.0%`; `claude-opus-5-5 -> gpt-6.2-astra` `37.0%` statement / `40.7%` kernel / `37.0%` full (`0` wrong); `gpt-6.2-astra -> claude-opus-5-5` `33.3%` statement / `96.3%` kernel / `33.3%` full (`0` wrong).
      - `M03` (`113` targets): controls `0.0%` / `0.9%` statement; `claude-opus-5-5 -> gpt-6.2-astra` `23.0%` statement / `59.3%` kernel / `23.0%` full; `gpt-6.2-astra -> claude-opus-5-5` `69.9%` statement / `99.1%` kernel / `69.9%` full (`79 / 113` correct, `0` wrong).
-     - `M07` (`18` targets): `claude-opus-5-5` self-trial exhausted its `128,000`-token output budget on internal reasoning (`E1`), motivating single-shot empty-truncation scoring without paid retry turns.
+     - `M07` (`18` targets): frontier control (`claude-opus-5-5`) reached `27.8%` statement (`5 / 18`, `13` undecided, `0` wrong) / `22.2%` full (`header_mismatch: true`); `claude-opus-5-5` self-trial exhausted its `128,000`-token output budget on internal reasoning (`E1`), motivating single-shot empty-truncation scoring without paid retry turns.
 
 2. **`shootout-lowcost/` (`48` calls, `$3.89350` USD; `$1.58113` across all `45` Mistral and DeepSeek calls, reusing `option-a` frontier accounts via `--accounts-from`):**
    - Graded with `rtelab` (`includeInit := false`, `header_mismatch: false` on all admitted candidates) and unified `rtcheck` proof-cache keys.
