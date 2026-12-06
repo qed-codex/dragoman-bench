@@ -1,0 +1,3030 @@
+{
+  "aggregates": {
+    "conditions": {
+      "A": {
+        "completed": 50,
+        "decl_correct": 363,
+        "decl_correct_pct": 44.54,
+        "decl_total": 815,
+        "mean_full_pct": 32.3,
+        "mean_kernel_pct": 38.66,
+        "mean_statement_pct": 56.43,
+        "median_full_pct": 29.91,
+        "median_kernel_pct": 33.33,
+        "median_statement_pct": 52.78,
+        "verified_count": 3,
+        "verified_rate_pct": 6.0
+      },
+      "B": {
+        "completed": 50,
+        "decl_correct": 103,
+        "decl_correct_pct": 12.64,
+        "decl_total": 815,
+        "mean_full_pct": 8.34,
+        "mean_kernel_pct": 8.55,
+        "mean_statement_pct": 18.49,
+        "median_full_pct": 0.0,
+        "median_kernel_pct": 0.0,
+        "median_statement_pct": 0.0,
+        "verified_count": 1,
+        "verified_rate_pct": 2.0
+      },
+      "C": {
+        "completed": 50,
+        "decl_correct": 86,
+        "decl_correct_pct": 10.55,
+        "decl_total": 815,
+        "mean_full_pct": 6.69,
+        "mean_kernel_pct": 6.69,
+        "mean_statement_pct": 15.7,
+        "median_full_pct": 0.0,
+        "median_kernel_pct": 0.0,
+        "median_statement_pct": 0.0,
+        "verified_count": 1,
+        "verified_rate_pct": 2.0
+      }
+    },
+    "gap_A_minus_B": {
+      "decl_correct_pct": 31.9,
+      "mean_full_pct": 23.96,
+      "mean_kernel_pct": 30.11,
+      "mean_statement_pct": 37.94,
+      "median_full_pct": 29.91,
+      "median_kernel_pct": 33.33,
+      "median_statement_pct": 52.78,
+      "verified_rate_pct": 4.0
+    },
+    "gap_A_minus_C": {
+      "decl_correct_pct": 33.99,
+      "mean_full_pct": 25.61,
+      "mean_kernel_pct": 31.97,
+      "mean_statement_pct": 40.73,
+      "median_full_pct": 29.91,
+      "median_kernel_pct": 33.33,
+      "median_statement_pct": 52.78,
+      "verified_rate_pct": 4.0
+    }
+  },
+  "meta": {
+    "cap_usd": "3.00",
+    "grader_revision": "4193f440a716e6c6",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "project_commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "reserved_usd": "0",
+    "spent_usd": "1.54673524264",
+    "status": "completed"
+  },
+  "results": {
+    "Development.AbelianVarietyTheory.Definitions.AdelicHermitianForms.SqSubLeNormSub": {
+      "A": {
+        "account_sha256": "9ffbcf4ae3c5dd23f720fbb5609a3669387232ee807d28e8c13582f3cfdd9d09",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 44.44,
+        "judgment_key": "b695d578279ea035241ad214cd90c607",
+        "kernel_pct": 61.11,
+        "outcomes": {
+          "correct": 14,
+          "not_decided": 4,
+          "wrong": 0
+        },
+        "prompt_sha256": "891f7118fd766872",
+        "rebuild_sha256": "365c3a00ff6b8b46c28767c6bdfbbac5d7ad9f52bc1d874647ab3be77b3dd1d2",
+        "statement_pct": 77.78,
+        "targets_total": 18,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "631c6691f6de33e84876bbfb1883ddae",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 18,
+          "wrong": 0
+        },
+        "prompt_sha256": "da54e0aac07cd8e4",
+        "rebuild_sha256": "eba3d868a651b53f36ee17983c8e843f46d4b17561b7ee1af6c68cd0144cc795",
+        "statement_pct": 0.0,
+        "targets_total": 18,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "5393ab05b0949a4f0e91814bc2d53ed71743f4e555eb491ac9758fd787e814ce",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "825325fc33e4535823340e4f300e2906",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 18
+        },
+        "prompt_sha256": "6f1bd4de6006681d",
+        "rebuild_sha256": "7067771f5f7f89506375672345d9ae473f640a892556d59561622e627be69f6c",
+        "statement_pct": 0.0,
+        "targets_total": 18,
+        "verified": false
+      }
+    },
+    "Development.AbelianVarietyTheory.Definitions.Foundations.MatrixMeasurableSpace": {
+      "A": {
+        "account_sha256": "45c53678169ece3463c4283c980ddfa29d99dfb95e091b41fc1be5fa8cb740ab",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 12.5,
+        "judgment_key": "a185fea62bce57dfd38890889b137c2b",
+        "kernel_pct": 12.5,
+        "outcomes": {
+          "correct": 3,
+          "not_decided": 0,
+          "wrong": 13
+        },
+        "prompt_sha256": "f6fa1336e5193c3e",
+        "rebuild_sha256": "bce2f71a117d591155c104d78a36f512a83025509ec5df2dbe9b37e80bbfd77b",
+        "statement_pct": 18.75,
+        "targets_total": 16,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "0da79d13989b3a7c1de42e793caa7e63",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 14,
+          "wrong": 2
+        },
+        "prompt_sha256": "f86fc3cd5040146a",
+        "rebuild_sha256": "9946a766f115c3e77d058bbbd994f0770b56191900a60d09a4ed1dbb688a3cb1",
+        "statement_pct": 0.0,
+        "targets_total": 16,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "0bb98029a006a96d6e43c3698e0967fa097021a90eab0fc90a6729af51541b58",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "bac431ea725467b6b0f23bb4985fd9d4",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 16
+        },
+        "prompt_sha256": "f9a34b8251ba7f71",
+        "rebuild_sha256": "e4330c39d5b5e74c5bc83f3d011182d819ab58465346e73b5e7579c6f9b06123",
+        "statement_pct": 0.0,
+        "targets_total": 16,
+        "verified": false
+      }
+    },
+    "Development.AbelianVarietyTheory.Proofs.CharacterTheory.CharacterEqInducedOfImprimitivitySystem": {
+      "A": {
+        "account_sha256": "0d2078b526e86233be467fde7f50cbff016754ed27f8c2e4660c54f9f4a48642",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "c35af415bf676d8b5ef27d4f10b8e4b1",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "cd2cd363a44f01c6",
+        "rebuild_sha256": "2483f8f364f77f7ccd549f213dbc77b9f3c3fb5f7273ae029c7caa1b1c12f7b4",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "28f6b12e75975999a24a7a6ad088fc01",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 1,
+          "wrong": 0
+        },
+        "prompt_sha256": "d4e6fdb33791b77f",
+        "rebuild_sha256": "05b56c2c1fcb3627dc903fb0de2f2097efe555baf8ac423d4eab2e701fe3d997",
+        "statement_pct": 0.0,
+        "targets_total": 1,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "8fd9f5a59ee2b13268321b1ae7e9b2bcdbe09995082fe21aa507fe6e87cf2f47",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "edaf04e2394b3da7bb12c2d47ef4cb32",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 1,
+          "wrong": 0
+        },
+        "prompt_sha256": "bf0c544b1affd77e",
+        "rebuild_sha256": "d9753cd140378e251ebb6d035c4a0151f00550c8f8e8056b3c784e97c12faa66",
+        "statement_pct": 0.0,
+        "targets_total": 1,
+        "verified": false
+      }
+    },
+    "Development.AbelianVarietyTheory.Proofs.CharacterTheory.MemVirtualCharactersIffSubCharacters": {
+      "A": {
+        "account_sha256": "4de9871f1504f00ed5747727d9ef6ad8aa9f5b9dfb179531bff3860b8a6af13b",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "2c087a13c7ff958453a27237c12bb888",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "cc170a7864c29d8d",
+        "rebuild_sha256": "a33e7582cf2b6d12b0685921fff687056cce1b29ab850713ac84c56b497af778",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "8e051dfbb27651c0d79cbe41d7ad77e2",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "e53a5473a838a484",
+        "rebuild_sha256": "085aaedcceb09bef2fbe2fc14ea8869f025ee710e1f9b4082028e6cab2e58c36",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "50391c81545b1b8ba0fa0a7a129ebf54f67293cebba4dbafb1656603f6a03b26",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "c05396be75058fe20d24095869a65c05",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "140c3a928af00b69",
+        "rebuild_sha256": "6f1ce97f728151db8c44abac2b49c6e61b0977a02e8aa6fbb7b4404cf0836208",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": false
+      }
+    },
+    "Development.AbelianVarietyTheory.Proofs.CharacterTheory.OneMemOfMulMemOfForallPrimeNotDvdStatement": {
+      "A": {
+        "account_sha256": "a282ac49e5b3cbdbe5d074b32e815f86ce26f1729b65bcdc532c3004a8fe7988",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": null,
+        "full_pct": 100.0,
+        "judgment_key": "6d5a37e9fd3073eca544c7d400859c13",
+        "kernel_pct": 100.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "0b61667dd0667427",
+        "rebuild_sha256": "6152e9299b7008c0a3f96f4a69ed8a9e2bc5a8e4218c4e1a664ef622ed7153c5",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": true
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": null,
+        "full_pct": 100.0,
+        "judgment_key": "649010f795e835866852a99f14055040",
+        "kernel_pct": 100.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "bd1f96432886a24e",
+        "rebuild_sha256": "e2da02c255c4660f4e4f9de702b2da2b8baa9b024c5ca8d218b0bbc4c959d5d7",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": true
+      },
+      "C": {
+        "account_sha256": "36bd3d49cde7ea85e530d662b83ef7b113cbfeb8478c6dcf3c036512e85d3ea4",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": null,
+        "full_pct": 100.0,
+        "judgment_key": "5f7eb1390abd97aedc8461c9721560b6",
+        "kernel_pct": 100.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "900b392b3624c17c",
+        "rebuild_sha256": "bfddc4744c7d7409cde6d2f83ba645b87d351530e8b484a6613ee4f9f2daad6f",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": true
+      }
+    },
+    "Formalism.CorankShare.CorankShareProofs.SumNormSqLeHilbertSchmidt": {
+      "A": {
+        "account_sha256": "764b24f9adafc9c4751734c8a0fe6a55dd9a585b4dbdd608ea971b6b36ce1a82",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "c838a6f6f9b18627707da444606094fc",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 6,
+          "not_decided": 2,
+          "wrong": 7
+        },
+        "prompt_sha256": "dcd582cade11b7fa",
+        "rebuild_sha256": "53093c2aabd1d6485ddc30c2d32b281ac006b05c9de0bfcf2c0c3a15a819dabb",
+        "statement_pct": 40.0,
+        "targets_total": 15,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "09a1bad6ee6f77c2d1d771bdbac654da",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 14,
+          "wrong": 1
+        },
+        "prompt_sha256": "d341d0f06b19b076",
+        "rebuild_sha256": "b524cfe1a3c6fb421524fa850adf8a31fba6a122671c1a0e4112c30b070704b0",
+        "statement_pct": 0.0,
+        "targets_total": 15,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "8ba5f94521c33432a5860393662727b2e766303143800ed4092e6667c19ef3c5",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "47414a03fefae5e31e42da79d546c3b8",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 15
+        },
+        "prompt_sha256": "110e9c8eb3aa8e5b",
+        "rebuild_sha256": "1afbf44503218d0607b40261e5222e98e1f878ec3135c12cd389d0d0172f3611",
+        "statement_pct": 0.0,
+        "targets_total": 15,
+        "verified": false
+      }
+    },
+    "Formalism.FockGram.FockGramProofs.CovolGram": {
+      "A": {
+        "account_sha256": "a704a365f0c3f48fbedfbf1c50e67b9ed654cab89d883813df0611bc813308e6",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "238c4510461820b8404d0dfd911e889b",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "266e4ee6fd5918c0",
+        "rebuild_sha256": "dfe987321af7a5b12a5d6ba50631dc16e870dcca4f19cdf9155062142a3e814e",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "1a7cbf24569b1e5d22c1ee4b07f1ad77",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "a5aca12bae17b705",
+        "rebuild_sha256": "73dcb3a2197666f49c78ab8731dea0461b1a71af441338c0361f94fc81ffe652",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "8742130b8d1841f182cfdba30f5c0fc16bf635c512433cca973b487d769d5f92",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "d2f7808437645226ed377dd3e4c45d7f",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 1
+        },
+        "prompt_sha256": "9501125f6bfa4006",
+        "rebuild_sha256": "f3cce27708dd0b5a5b09b4244cb142da7c11f34c9aacb756ebbdf516ca716f9e",
+        "statement_pct": 0.0,
+        "targets_total": 1,
+        "verified": false
+      }
+    },
+    "Formalism.FockGram.FockGramProofs.HermitianTensorMulHermitian": {
+      "A": {
+        "account_sha256": "1c932545fb645a0cb9ac0079edb4aac437f60bb4c78ed325942acd2c4a4e0a28",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 66.67,
+        "judgment_key": "0add9099b7893731817e3d814ba90a8d",
+        "kernel_pct": 66.67,
+        "outcomes": {
+          "correct": 3,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "210dc1fc782dfa05",
+        "rebuild_sha256": "0f0f00d232d12dfd56dd25788caf8a5a363de19e3ad8fbfe4c2118e1082494b8",
+        "statement_pct": 100.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E7",
+        "full_pct": 33.33,
+        "judgment_key": "f9f9c026c57e31ddca82b7a39107545c",
+        "kernel_pct": 33.33,
+        "outcomes": {
+          "correct": 3,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "7d42e5b6f4d16f39",
+        "rebuild_sha256": "09a0c0bfc678e414395a4503530ccbcef2aa6c68ded06a17557464521319c12d",
+        "statement_pct": 100.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "1bb40af247c1043fa7709623e1dd69a86fa968edd3e406557afb5ff9ae726030",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E7",
+        "full_pct": 33.33,
+        "judgment_key": "897da9837f6e931eab802daa0eaeb1c8",
+        "kernel_pct": 33.33,
+        "outcomes": {
+          "correct": 3,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "42718cc3c92e717b",
+        "rebuild_sha256": "50f50eeb14789261964405594ccdbfd278c150b5c9dc67e57359cdd53b4f3abd",
+        "statement_pct": 100.0,
+        "targets_total": 3,
+        "verified": false
+      }
+    },
+    "Formalism.GL3MeanSquares.FourierTransformKernelSurjective": {
+      "A": {
+        "account_sha256": "4e6f881c121bed19e712d6285f13288ea9c1bc6b21ebb727fc7768c1b2848506",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 18.75,
+        "judgment_key": "1c546adea62878a44c8caa7b35ea657b",
+        "kernel_pct": 25.0,
+        "outcomes": {
+          "correct": 6,
+          "not_decided": 18,
+          "wrong": 8
+        },
+        "prompt_sha256": "e84f4f3628375e75",
+        "rebuild_sha256": "9913ede92a87ff312ef2b1a6191721e0bfd61fbcadda59bab7c141abd953251e",
+        "statement_pct": 18.75,
+        "targets_total": 32,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "3e8ae8c5da5cb62ba0537bf9855713d5",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 32,
+          "wrong": 0
+        },
+        "prompt_sha256": "175cbd7400481fd9",
+        "rebuild_sha256": "ef8181a34f9fa4690533c8eccefdba25c8d3406e4a84b6e7e734f3da0b4602da",
+        "statement_pct": 0.0,
+        "targets_total": 32,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "ea672d00be0fcb55abb0bb0a75b3a21f4f985bc24c4e574afdc9c6061824a2e6",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "e239513c8ac0dfadc64a0370ca994dda",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 32,
+          "wrong": 0
+        },
+        "prompt_sha256": "13ddac0d31f6b9da",
+        "rebuild_sha256": "7619bdb57f4fb8c37834b6532d9207bbe6a66621526f2e681ae28e0643e256c8",
+        "statement_pct": 0.0,
+        "targets_total": 32,
+        "verified": false
+      }
+    },
+    "Formalism.GaloisIrreducibility.Statement": {
+      "A": {
+        "account_sha256": "b3ed523cffb9aa3b5b32a45f4c6d4fc1778978534b6e18dcdfc3f509221adc35",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 40.0,
+        "judgment_key": "339b3810c661c47af8e82ddc26eb28f1",
+        "kernel_pct": 60.0,
+        "outcomes": {
+          "correct": 12,
+          "not_decided": 16,
+          "wrong": 2
+        },
+        "prompt_sha256": "c4dd2560509823a4",
+        "rebuild_sha256": "7ccb1fe07ba552ef18b0f703876ba2b6ed38cc47200f41e05d28724fc1ed8690",
+        "statement_pct": 40.0,
+        "targets_total": 30,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "0e1ff62d3f289955dd647999180bf217",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 30,
+          "wrong": 0
+        },
+        "prompt_sha256": "c3e5dad91ffbfdfe",
+        "rebuild_sha256": "b032d5bcb68923cfbd4db76577de4e918432ad2668e39d53349a7ec82772041f",
+        "statement_pct": 0.0,
+        "targets_total": 30,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "6eaefa121a9bc06d5215dbe7bc70634efba11df62a28d51acdc5dab85b99006b",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "481999785758703574845fea249579fc",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 30
+        },
+        "prompt_sha256": "65f9c721399884ba",
+        "rebuild_sha256": "3ca4c54a8350dc5a700cffde439c93b63f310626378991d663473ec4ad1d5523",
+        "statement_pct": 0.0,
+        "targets_total": 30,
+        "verified": false
+      }
+    },
+    "Formalism.HarderNarasimhan.HarderNarasimhanProofs.PiSumForallInsertOnly": {
+      "A": {
+        "account_sha256": "0c476133a69a057a2fa9422f0ce982e51e27df6fa152832954b667b0539d5a0b",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E4",
+        "full_pct": 15.79,
+        "judgment_key": "f2d6495e9f26c577d0e73fc7d4d41a8f",
+        "kernel_pct": 15.79,
+        "outcomes": {
+          "correct": 5,
+          "not_decided": 3,
+          "wrong": 11
+        },
+        "prompt_sha256": "743c8a7bb6f66b5a",
+        "rebuild_sha256": "92b97c3a20f7d60c75b5cd967797100aa86ba0dad3f5e8f314b5eda2d9474372",
+        "statement_pct": 26.32,
+        "targets_total": 19,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "409c94f7d556d25858f31a95cebe8aaa",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 15,
+          "wrong": 3
+        },
+        "prompt_sha256": "a8fc14480e4a75d0",
+        "rebuild_sha256": "de2ce5c7b650c702492c11a2db2148881f584e765dd68dc49cbc0ffc735852ca",
+        "statement_pct": 5.26,
+        "targets_total": 19,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "4dce64fcc121f58172fbacfcafbea7c82beeef2d5fbcc4a859e1bf7c128895e5",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "586c8962f4c7782d2153424690d3469e",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 19,
+          "wrong": 0
+        },
+        "prompt_sha256": "62f0f05c9873d5f8",
+        "rebuild_sha256": "7455710e1066595028dbfe314959e3f73a6c5a2e4939d1883634959494ba91ec",
+        "statement_pct": 0.0,
+        "targets_total": 19,
+        "verified": false
+      }
+    },
+    "Formalism.HarderNarasimhan.HarderNarasimhanProofs.SatBasic": {
+      "A": {
+        "account_sha256": "e5530b5b39087f93d26e7bf68e02987aa6a8832a10b561ab7ea470f059332745",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 66.67,
+        "judgment_key": "ef6a25ff0b1f72b634b5ac9bbfcf01be",
+        "kernel_pct": 66.67,
+        "outcomes": {
+          "correct": 3,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "941a6fc42e167aeb",
+        "rebuild_sha256": "bc540e3a623721c45b36c3676ccdabf55a74ce230da654c03eac65c0c97c4867",
+        "statement_pct": 100.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "df6c5959d2c0c1ee2e5ba635c040f5d3",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 2,
+          "wrong": 0
+        },
+        "prompt_sha256": "9e039ee466cf97eb",
+        "rebuild_sha256": "082842259cb53ee3f2523ce3a2c2a7b36bf1983cf30b7b090e39be15256ade78",
+        "statement_pct": 33.33,
+        "targets_total": 3,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "5365bddf9ee0bb0aa1eca73c0cf4de967c2407c27300284f80595cce555fe976",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 33.33,
+        "judgment_key": "423135bf229063b498eed9689d6a6590",
+        "kernel_pct": 33.33,
+        "outcomes": {
+          "correct": 2,
+          "not_decided": 1,
+          "wrong": 0
+        },
+        "prompt_sha256": "79ffbca90b954253",
+        "rebuild_sha256": "a6c3a5cd3579d23c726576852bfce5e883145859f872941981e8db02d0afbfd3",
+        "statement_pct": 66.67,
+        "targets_total": 3,
+        "verified": false
+      }
+    },
+    "Formalism.HermitianLattices.HermitianLatticesProofs.DualBasic": {
+      "A": {
+        "account_sha256": "cdd420a1bcbd77fc14ad3af0f91144f8716aa775bae46adbf5a9d5d82059c2b9",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 50.0,
+        "judgment_key": "50d6aec0ca4407738290f6870ea81510",
+        "kernel_pct": 50.0,
+        "outcomes": {
+          "correct": 2,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "703b61dd3670b169",
+        "rebuild_sha256": "666c913e863b34ec75708a018d4fcfced1e183848ded2aedbdb513529f4f7b3f",
+        "statement_pct": 100.0,
+        "targets_total": 2,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E2",
+        "full_pct": 0.0,
+        "judgment_key": "c2566c9132a52c79545fc14683e818c6",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "ed72a2f2a97cb28f",
+        "rebuild_sha256": "387edc859d9c8e9ef89af694f362be545bb9e3fdcfb6bd72c926e6d5630333fc",
+        "statement_pct": 0.0,
+        "targets_total": 2,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "b3d0531c0724a0286fead694062928ebd55344ce939d2f9395629a813c71acee",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E7",
+        "full_pct": 50.0,
+        "judgment_key": "a0ceacae1412006508b3a0c10ffd3fa0",
+        "kernel_pct": 50.0,
+        "outcomes": {
+          "correct": 2,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "331e23dcc90d441d",
+        "rebuild_sha256": "2a84fcfdc2d37190aa04ef0ed2f9b08b797a47a669126910f00440c5c8211949",
+        "statement_pct": 100.0,
+        "targets_total": 2,
+        "verified": false
+      }
+    },
+    "Formalism.HermitianLattices.HermitianLatticesProofs.LocBasic": {
+      "A": {
+        "account_sha256": "fee6b114084797daddf66562db7605379cd2821c698c914d610e25730f2d4e6b",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 56.25,
+        "judgment_key": "a2cbe4c0e175dcc7382d37e550119eb2",
+        "kernel_pct": 75.0,
+        "outcomes": {
+          "correct": 13,
+          "not_decided": 3,
+          "wrong": 0
+        },
+        "prompt_sha256": "db058fac6b4619bd",
+        "rebuild_sha256": "171cc803dc8d6bed83c158b69143f726148e682b51b4645d2c645349b2013960",
+        "statement_pct": 81.25,
+        "targets_total": 16,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 43.75,
+        "judgment_key": "e35d67905c5888605d19f79593bc85e6",
+        "kernel_pct": 50.0,
+        "outcomes": {
+          "correct": 8,
+          "not_decided": 8,
+          "wrong": 0
+        },
+        "prompt_sha256": "2a887eb4f1670b2a",
+        "rebuild_sha256": "e42425d6e82b6782a55388dc81c69fc0d9fb8c8fabe0aaa5ca08b3fa6a362e8d",
+        "statement_pct": 50.0,
+        "targets_total": 16,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "b24a5f74566cc544cd2b9faadccb7d23e188da2aeb9087318cd2dadbec9d9663",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "8a7dc1e866231569136aa5e87d4c60b2",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 16,
+          "wrong": 0
+        },
+        "prompt_sha256": "febacab4ba26ea0e",
+        "rebuild_sha256": "e28ac076b78a3cfce710d1658d5193d1ed5b99af15a41af8bab184b93802b65d",
+        "statement_pct": 0.0,
+        "targets_total": 16,
+        "verified": false
+      }
+    },
+    "Formalism.HermitianLattices.NeighbourConstruct": {
+      "A": {
+        "account_sha256": "734abb227ca3fe5d00400c4c06c4f8d9e63bc63800d3298a299f26fc3bd983e9",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 25.0,
+        "judgment_key": "117ddbacc46e08c81571aac5ab539697",
+        "kernel_pct": 25.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 3,
+          "wrong": 0
+        },
+        "prompt_sha256": "1e83bbe71e6de4d3",
+        "rebuild_sha256": "d75e88bb451456165b651960611428130666532462ecf5b9c982207d71fe23dd",
+        "statement_pct": 25.0,
+        "targets_total": 4,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "cb0581b018b9abc96241ceaac98e924f",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 4,
+          "wrong": 0
+        },
+        "prompt_sha256": "5bd9a32cd10f851b",
+        "rebuild_sha256": "3325c6778cdd02dcb8ca561f3531dcdb4165ae3146f020e57e7f8c317f2ff3b2",
+        "statement_pct": 0.0,
+        "targets_total": 4,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "dad15659643c0500497de835d9f2b4dd8f66d9e031c80cee1f9428a7ec0fd8d4",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "3fc34a6721db695fd3f8cce7a2644631",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 4,
+          "wrong": 0
+        },
+        "prompt_sha256": "b0f6458573fd884a",
+        "rebuild_sha256": "a594bf5f4d63e4687dfe592f2c75d4f304cc9af79a1d735945ac760412c3e366",
+        "statement_pct": 0.0,
+        "targets_total": 4,
+        "verified": false
+      }
+    },
+    "Formalism.LatticeSlopes.LatticeSlopesProofs.DegQuot": {
+      "A": {
+        "account_sha256": "b0c31487847916abbc062a81ab01460af5d6f977927c5282de4430a2334a7182",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 25.0,
+        "judgment_key": "214a83113051cbbbe917678d6d12e0e5",
+        "kernel_pct": 25.0,
+        "outcomes": {
+          "correct": 4,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "7dec0a31ce3844c4",
+        "rebuild_sha256": "4c7bd34abfa84bbbe6aa2d20aee2e3b67b88b2c87f787c9de1f1f260f28948ea",
+        "statement_pct": 100.0,
+        "targets_total": 4,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "5afda9a1ce2b8a68c43d2e57628c1334",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 2,
+          "not_decided": 2,
+          "wrong": 0
+        },
+        "prompt_sha256": "1032d3841a3f49ad",
+        "rebuild_sha256": "52aae0dbdbb5116850260bb0f16bf993882701dcb7c13d4739c6dd6139bb6c1b",
+        "statement_pct": 50.0,
+        "targets_total": 4,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "2bf3b0359de597d7883d3da6a2f52fa05f7fed0959dc6f8851994a0b032756a2",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "ec6aca4976de05f1a96f0751798ce9d9",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 1,
+          "wrong": 2
+        },
+        "prompt_sha256": "0b68db4e5767e324",
+        "rebuild_sha256": "aa34e11c21e2fd9284c2b4ef4de8e38490380ab0a131bbbc3489556e6bacbc05",
+        "statement_pct": 25.0,
+        "targets_total": 4,
+        "verified": false
+      }
+    },
+    "Formalism.LatticeSlopes.LatticeSlopesProofs.OrthSum": {
+      "A": {
+        "account_sha256": "a914383c10ad3a6f8fc895641c4ddc4e36aa1a778b539f0f94117ccc1e03372e",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 33.33,
+        "judgment_key": "9fb015f0130b24934dca738b2403f6d4",
+        "kernel_pct": 33.33,
+        "outcomes": {
+          "correct": 5,
+          "not_decided": 1,
+          "wrong": 0
+        },
+        "prompt_sha256": "95e34b51b8cd8574",
+        "rebuild_sha256": "ba1903a41182e28e0e2e056b37329b74edfde3a4f90c4d359372a71c90cdd905",
+        "statement_pct": 83.33,
+        "targets_total": 6,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "f476d8e45f0a9eef83ba14fefae9e1c2",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 2,
+          "not_decided": 4,
+          "wrong": 0
+        },
+        "prompt_sha256": "0ef82de19cee1186",
+        "rebuild_sha256": "3c63ef7250fb1e1a479f1a022664baaa3ba45494d7d4f7463760455c24fb1e96",
+        "statement_pct": 33.33,
+        "targets_total": 6,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "be39af2353f55e54cdb9657b54a8fea060192ee437b2cea5220606551fbe9489",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "519cb4af1676a3257747d516cfd2982e",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 2,
+          "not_decided": 4,
+          "wrong": 0
+        },
+        "prompt_sha256": "b89b6a723e8a0b7c",
+        "rebuild_sha256": "faef20b060289cd5939857a0019fb5b576739baf3a7011be58fe92180cd0ca90",
+        "statement_pct": 33.33,
+        "targets_total": 6,
+        "verified": false
+      }
+    },
+    "Formalism.LatticeSlopes.LatticeSlopesProofs.ShortVector": {
+      "A": {
+        "account_sha256": "e151b25efa9a2e1e83f0630605a1f9e8a6d4c0a73b80380acd93d8f4cd52ad3c",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "87857e76dad982457b04f458acb4071b",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 3
+        },
+        "prompt_sha256": "cf70643eddb481ba",
+        "rebuild_sha256": "052bf7b92488b5bc949e485904fde9cd5fc5893353c778cbd4dad0097f110ff2",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "f7fb3b88ecd030d45167ef8bbcd4f587",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 2,
+          "wrong": 1
+        },
+        "prompt_sha256": "fc49343c00d3cec1",
+        "rebuild_sha256": "842e75f71022274fe33e44b064397a5101f5db871485c3663b3697d19d699b6d",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "364cab6d8fb18e549941b2baa39c03d996900bda3b12c65d0a95d9b8c01446ae",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "ddcb03240ce607db99a9f1f9180d8ee7",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 3,
+          "wrong": 0
+        },
+        "prompt_sha256": "05ef79629590fb6b",
+        "rebuild_sha256": "f61cefd1bfa9cd3a91ef8d2c975f5179727744c95c6f474c0eabf153b7f42732",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      }
+    },
+    "Formalism.LatticeTheta.LatticeThetaProofs.Assembly": {
+      "A": {
+        "account_sha256": "2a333380c2afb066805148f6060226a96138cf4311051c923f86bcb8849b4d22",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 14.29,
+        "judgment_key": "0b2313b55c0c934b62ac5cbba4f5d0c2",
+        "kernel_pct": 14.29,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 6,
+          "wrong": 0
+        },
+        "prompt_sha256": "fea2770ceb70a8f1",
+        "rebuild_sha256": "fe700b10c3cec4ca4b92e32227eb1809462a7943864c1cdceebd02ebf7838be3",
+        "statement_pct": 14.29,
+        "targets_total": 7,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E4",
+        "full_pct": 14.29,
+        "judgment_key": "dcc7e5fb50f9f46244cfce77a18ac51c",
+        "kernel_pct": 14.29,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 6
+        },
+        "prompt_sha256": "fa7d9a4c0f42b518",
+        "rebuild_sha256": "d3f13cd7494f1a236632bdc2e81e1a3d6d081ef611220b5c62576e83d08e3e6b",
+        "statement_pct": 14.29,
+        "targets_total": 7,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "98c6240fe5fa5fa849067a99621498b672ebd7c2008756c48dd4d9ce8ac3082c",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "c4ef966698581facf4683950c2fbc328",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 7
+        },
+        "prompt_sha256": "d0313d8fccd52bfd",
+        "rebuild_sha256": "5f197f362d42ef2983118afddd15b9907fd84111956bdde003d390cb886e3b67",
+        "statement_pct": 0.0,
+        "targets_total": 7,
+        "verified": false
+      }
+    },
+    "Formalism.LatticeTheta.LatticeThetaProofs.CovolumeDual": {
+      "A": {
+        "account_sha256": "c99c9667b176554a64f457636e670840e99809bc653b9dedc50e8ca87e0e75f8",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 33.33,
+        "judgment_key": "1ec9545333bda3ba73e4726c4c6d9ce7",
+        "kernel_pct": 33.33,
+        "outcomes": {
+          "correct": 3,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "e76f9711fa062523",
+        "rebuild_sha256": "c1fd05b9d586b6b1ee0c35e3f823aba9a7b58264e5e750e70e4d2b48bbd3a018",
+        "statement_pct": 100.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "68a2f442c0c985a94671b5b84ba3ca36",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 3
+        },
+        "prompt_sha256": "cc98e23ba8025a8e",
+        "rebuild_sha256": "4841e8180a38a8998ff4ed44186c72b2e20e43e0c3c21cede8c8f317d00d2264",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "c68583957cc8cc7ba072fe2865aafe432e3410d1a28be693d08ef815e857182c",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "cf76000bb0530093127f88d593322137",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 3,
+          "wrong": 0
+        },
+        "prompt_sha256": "553aefd69ad6fa66",
+        "rebuild_sha256": "6b95f68b27bfd059b2de46abd5d11443122d75d52edd8e956e28a09c56dbe6a0",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      }
+    },
+    "Formalism.LocalRingCardinality.DataTies": {
+      "A": {
+        "account_sha256": "f86a55a66684f051376b10eec43cf6dd748b1ed5982c0413c38bb73e3596aefd",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E4",
+        "full_pct": 50.0,
+        "judgment_key": "9879b5e43bee2608b43f0a84f58461d3",
+        "kernel_pct": 50.0,
+        "outcomes": {
+          "correct": 3,
+          "not_decided": 2,
+          "wrong": 1
+        },
+        "prompt_sha256": "530f4f3fba21f479",
+        "rebuild_sha256": "ac9a1729fa383830abfe91c338582895aae44efb088dacb6abcee1a974d00b1e",
+        "statement_pct": 50.0,
+        "targets_total": 6,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 16.67,
+        "judgment_key": "caa5c30872be71f1113dcf6567c16d7f",
+        "kernel_pct": 16.67,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 5,
+          "wrong": 0
+        },
+        "prompt_sha256": "eaca9b32157e3f1c",
+        "rebuild_sha256": "34b02ecb20a79f363bd59def94b5f72b787b703282e1ce0aabd244904986df57",
+        "statement_pct": 16.67,
+        "targets_total": 6,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "f88cb9041daa098b040271acf95b157f22420ba82a2f2d194b1ca3091dc281e1",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 16.67,
+        "judgment_key": "4ebcf7c6aa0994d25d75405a59914cc9",
+        "kernel_pct": 16.67,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 4,
+          "wrong": 1
+        },
+        "prompt_sha256": "7d76ab64d5f89f78",
+        "rebuild_sha256": "cb6172acb1f2b67591e5168020daad3b52e7a3ee280909db4f53ff6d49c87211",
+        "statement_pct": 16.67,
+        "targets_total": 6,
+        "verified": false
+      }
+    },
+    "Formalism.LocalToGlobal.Divisibility.ClassSumLemmas": {
+      "A": {
+        "account_sha256": "d876c18740f23c4984aacf6b7322c48975e740746cc2732ae2149ea855bfe833",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 83.33,
+        "judgment_key": "79d1420bc83df832f95a731b5471c5de",
+        "kernel_pct": 83.33,
+        "outcomes": {
+          "correct": 12,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "98d9dfbc2a508250",
+        "rebuild_sha256": "2e61c9bc4031644fc678d87a02de0a642c421811694d3f55cda632904c67ce7f",
+        "statement_pct": 100.0,
+        "targets_total": 12,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 75.0,
+        "judgment_key": "81b9d9fa97e66827c38985de5eb552a5",
+        "kernel_pct": 75.0,
+        "outcomes": {
+          "correct": 9,
+          "not_decided": 2,
+          "wrong": 1
+        },
+        "prompt_sha256": "71be4a83aea300b2",
+        "rebuild_sha256": "36d1f16be312b6ce36af9e33185fc4c96dc43fe84beb1c89eaff8442c8fd78e7",
+        "statement_pct": 75.0,
+        "targets_total": 12,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "fc531f209189240b8ddb5d93357c32a74c0fffe96a4c321f808487906b5c9d55",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "b0487afee26febb916e121b5ac7d740d",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 12
+        },
+        "prompt_sha256": "7c995a0862d89a73",
+        "rebuild_sha256": "7313ed1b46c33622eb66f1eb2bd06c7a8b611a6b1e1d48020d1905620db42086",
+        "statement_pct": 0.0,
+        "targets_total": 12,
+        "verified": false
+      }
+    },
+    "Formalism.LogFactorialBounds.LocalFactorSplitDv": {
+      "A": {
+        "account_sha256": "0121a5211b5892caba92de6c24610bd1f0b6139bd06e4081b02889bb2b1fed71",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E4",
+        "full_pct": 33.33,
+        "judgment_key": "3affbb5841bb23ef9f6887175fd08ad5",
+        "kernel_pct": 50.0,
+        "outcomes": {
+          "correct": 2,
+          "not_decided": 2,
+          "wrong": 2
+        },
+        "prompt_sha256": "53cb760276ad0fc0",
+        "rebuild_sha256": "cb7acdbee0838e0c63d9f135757bc6795edc1085f987552a02ec13b4caa6b762",
+        "statement_pct": 33.33,
+        "targets_total": 6,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "82007621857539d8c76bd39501718201",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 4,
+          "wrong": 2
+        },
+        "prompt_sha256": "3745f2b823cfb3e1",
+        "rebuild_sha256": "19963cd9e47a1adde1c8cf09d2768b719332188a02a76cfd78afcf7bcec04753",
+        "statement_pct": 0.0,
+        "targets_total": 6,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "0422b547550f94a828a6c93358ddf84653c0c0799e8bdd88c6ac0e1490b7afb6",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "52a4762b0d23d5125e3e3adfa2a3669e",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 6,
+          "wrong": 0
+        },
+        "prompt_sha256": "f225a46392ff1d93",
+        "rebuild_sha256": "4f0c8d838a671f0845c269712ac10fb2a954c99d4898dabf2cce1ecfba614ee9",
+        "statement_pct": 0.0,
+        "targets_total": 6,
+        "verified": false
+      }
+    },
+    "Formalism.LogFactorialIndices.StatementNorm": {
+      "A": {
+        "account_sha256": "9313dbb0e2587ee7bbb4943512202f1f53fe8323f8bafcfa388a329f2efa0d2a",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 20.0,
+        "judgment_key": "edc97e6a6ecf1fb463befcf30fcd99f1",
+        "kernel_pct": 60.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 4,
+          "wrong": 0
+        },
+        "prompt_sha256": "0565b0d149f1a502",
+        "rebuild_sha256": "b8f145927d24b2b5a281f07e6930823377ff5267e8f9580e4b8406d42af32db7",
+        "statement_pct": 20.0,
+        "targets_total": 5,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "f1ebcc8594395f48b433bed38e2d262e",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 5,
+          "wrong": 0
+        },
+        "prompt_sha256": "04b36bb4297a22a8",
+        "rebuild_sha256": "fd51468104028459aab8ec0fb349e122a2cbe88106149425b52b6a93a3d3b1fd",
+        "statement_pct": 0.0,
+        "targets_total": 5,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "e2b68f05ee4fbdb309f9ad64acc38550ec5f47136ad6b9381cd33937143fb00f",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "b7dbfe9c16cf47bbe4117384ab9cedde",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 5
+        },
+        "prompt_sha256": "889dd42be3b76b1c",
+        "rebuild_sha256": "cc844d800868c32f8badfd1fb222e47aacab80631c00c6b1ffe71d209499dbc1",
+        "statement_pct": 0.0,
+        "targets_total": 5,
+        "verified": false
+      }
+    },
+    "Formalism.LogVandermondeBounds.LogRatioLowerBound": {
+      "A": {
+        "account_sha256": "aec7882ddac01fdeaf2f2cdd44ab16f6ae5ad075b375af85b8882c1bf22fc83f",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "7b1a19ca5813f752b4ae95269362e618",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 6
+        },
+        "prompt_sha256": "c581276535adca8e",
+        "rebuild_sha256": "8d1932ddf52ea34024881423590ee2443674c05bfded0e66d8ba5ff93eb240ae",
+        "statement_pct": 0.0,
+        "targets_total": 6,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "ff9c9d5cdbd2b176fc0e14ebb527a1b4",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 6,
+          "wrong": 0
+        },
+        "prompt_sha256": "5c901f99dc028bc0",
+        "rebuild_sha256": "d922e1e12dcf04ba89bb9e23dbbbad9c143c7f3cd298faa2e1132b79f7dc1c13",
+        "statement_pct": 0.0,
+        "targets_total": 6,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "a4b7cec61383d63f7bbeb6e620fab32188037a22e705dac1119f175427d16ec7",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "28b30323f5d984e583660ae643c06309",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 6,
+          "wrong": 0
+        },
+        "prompt_sha256": "e417679986c13bc2",
+        "rebuild_sha256": "a338610d835253a80d2429d6006431f2c946eabcac074e04a96c0a86f889700b",
+        "statement_pct": 0.0,
+        "targets_total": 6,
+        "verified": false
+      }
+    },
+    "Formalism.MirabolicMackeyTheory.MirabolicMackeyProofs.Mirabolic": {
+      "A": {
+        "account_sha256": "0bb98029a006a96d6e43c3698e0967fa097021a90eab0fc90a6729af51541b58",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 35.29,
+        "judgment_key": "a9995f93e9c0b45be1ee5a1a545f3e48",
+        "kernel_pct": 35.29,
+        "outcomes": {
+          "correct": 15,
+          "not_decided": 2,
+          "wrong": 0
+        },
+        "prompt_sha256": "d77176f7c9918908",
+        "rebuild_sha256": "0c766d5d84b196968512c5f282e01bc72dac8a5a8cab85db38160742d965e091",
+        "statement_pct": 88.24,
+        "targets_total": 17,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 11.76,
+        "judgment_key": "77b23b6907d4bcb5f0aa4eabf601f0d8",
+        "kernel_pct": 11.76,
+        "outcomes": {
+          "correct": 7,
+          "not_decided": 8,
+          "wrong": 2
+        },
+        "prompt_sha256": "0cc0e88b7a240609",
+        "rebuild_sha256": "53fc1ee45c509593efe0795e621aeb467231558067ad9760b481fd8256e4148a",
+        "statement_pct": 41.18,
+        "targets_total": 17,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "45c53678169ece3463c4283c980ddfa29d99dfb95e091b41fc1be5fa8cb740ab",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E7",
+        "full_pct": 5.88,
+        "judgment_key": "618412c99253ccf1d91f413effde82b1",
+        "kernel_pct": 5.88,
+        "outcomes": {
+          "correct": 7,
+          "not_decided": 10,
+          "wrong": 0
+        },
+        "prompt_sha256": "3071592cf2161406",
+        "rebuild_sha256": "3ae4333b3be473b6f7b4a71719765c9349b745c799b3a09c10861034f947dceb",
+        "statement_pct": 41.18,
+        "targets_total": 17,
+        "verified": false
+      }
+    },
+    "Formalism.PeriodIntegrals.CharIdem": {
+      "A": {
+        "account_sha256": "36bd3d49cde7ea85e530d662b83ef7b113cbfeb8478c6dcf3c036512e85d3ea4",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "db56d0ae6a47a0aea9c2a56efd619bda",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 2,
+          "wrong": 1
+        },
+        "prompt_sha256": "ce3032daaa840eb0",
+        "rebuild_sha256": "9efe8a64bdded79742b5bf1eabe0086784736ef3a4297e53ea1a7527a0d7f108",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "2a093cbf6bc490b464a2217ce7ba75b9",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 3,
+          "wrong": 0
+        },
+        "prompt_sha256": "23b4c84ac651063b",
+        "rebuild_sha256": "6b009a2d887b34a78ba415ff8001db847a68469dcf2fbba153144840b2b44a39",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "a282ac49e5b3cbdbe5d074b32e815f86ce26f1729b65bcdc532c3004a8fe7988",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "2853cd4fa9e0a7740029787171475a46",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 3
+        },
+        "prompt_sha256": "74eefdcac856ce74",
+        "rebuild_sha256": "8c872e11cd6369ac54c832a492f356d6e069548ee318604de33495a1687a3a58",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      }
+    },
+    "Formalism.PeriodIntegrals.UnitaryGroupMassFormula.MertensLogSum.PrimeLogOverPWork": {
+      "A": {
+        "account_sha256": "8fd9f5a59ee2b13268321b1ae7e9b2bcdbe09995082fe21aa507fe6e87cf2f47",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 8.33,
+        "judgment_key": "35ae4ccb5d9ebd3af547d1ae6e6de644",
+        "kernel_pct": 8.33,
+        "outcomes": {
+          "correct": 10,
+          "not_decided": 2,
+          "wrong": 0
+        },
+        "prompt_sha256": "58a8b3242e0bbc52",
+        "rebuild_sha256": "9abdaa9f264db3e9b4cc4c7c1be5d1ac67e81aae6592def93c95a9e47e648a10",
+        "statement_pct": 83.33,
+        "targets_total": 12,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "208158db600fc0e428465c79e4463267",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 6,
+          "not_decided": 6,
+          "wrong": 0
+        },
+        "prompt_sha256": "ec35f9b715f10a3b",
+        "rebuild_sha256": "e57a17bd208a7f2a1f98e0e100259702e75de855b1fd2cd443494050eb59cde8",
+        "statement_pct": 50.0,
+        "targets_total": 12,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "0d2078b526e86233be467fde7f50cbff016754ed27f8c2e4660c54f9f4a48642",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E2",
+        "full_pct": 0.0,
+        "judgment_key": "10eca24c8ed14d724fd5e20a8768f00c",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "de0ec546af566062",
+        "rebuild_sha256": "5c6d40d2dd391fed61100e68c555f3b4ea91fc0f51e4de04888ba4f3cb4723ed",
+        "statement_pct": 0.0,
+        "targets_total": 12,
+        "verified": false
+      }
+    },
+    "Formalism.PeriodIntegrals.UnitaryGroupMassFormula.MertensLogSum.SLeOfBlock": {
+      "A": {
+        "account_sha256": "50391c81545b1b8ba0fa0a7a129ebf54f67293cebba4dbafb1656603f6a03b26",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 62.86,
+        "judgment_key": "110aafa5bb90fa45ba76dbf7c953b22f",
+        "kernel_pct": 62.86,
+        "outcomes": {
+          "correct": 35,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "b4e376b3fdcbd791",
+        "rebuild_sha256": "0b327e6e452f85b4f2912dd6aa020dfdff55ec0ee1f480dbd530cc9c47f3d9de",
+        "statement_pct": 100.0,
+        "targets_total": 35,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 17.14,
+        "judgment_key": "df4a9f25d8c4a855ed3babedc9750863",
+        "kernel_pct": 17.14,
+        "outcomes": {
+          "correct": 6,
+          "not_decided": 29,
+          "wrong": 0
+        },
+        "prompt_sha256": "59a93b796e42fe44",
+        "rebuild_sha256": "04764bb16bbde0ddc7b159f17c9e522c9bdf1ca5b10d68eabd4c3ccee0bfc49e",
+        "statement_pct": 17.14,
+        "targets_total": 35,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "4de9871f1504f00ed5747727d9ef6ad8aa9f5b9dfb179531bff3860b8a6af13b",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "706113aa8c0c231653265b05ac88f3c1",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 35
+        },
+        "prompt_sha256": "b50ebcc61f7206a5",
+        "rebuild_sha256": "bf9b7aee61339f1b1aa834a83809ef5a8655d2a85c47ba55db898f2560a59652",
+        "statement_pct": 0.0,
+        "targets_total": 35,
+        "verified": false
+      }
+    },
+    "Formalism.PeriodIntegrals.UnitaryGroupMassFormula.MirabolicIndex.RowMulOfMirab": {
+      "A": {
+        "account_sha256": "5393ab05b0949a4f0e91814bc2d53ed71743f4e555eb491ac9758fd787e814ce",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E4",
+        "full_pct": 16.0,
+        "judgment_key": "8b30ddaf060c7eefef420c81f00cdbbb",
+        "kernel_pct": 16.0,
+        "outcomes": {
+          "correct": 8,
+          "not_decided": 15,
+          "wrong": 2
+        },
+        "prompt_sha256": "c5717baee4dc4ea4",
+        "rebuild_sha256": "e7e100d7922810d6e389f2cebcf7e399cbd5d2f3a0df20b1645b50b64fc891e5",
+        "statement_pct": 32.0,
+        "targets_total": 25,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 4.0,
+        "judgment_key": "af71cd3ca19e47337043e10ea04c1e9b",
+        "kernel_pct": 8.0,
+        "outcomes": {
+          "correct": 2,
+          "not_decided": 23,
+          "wrong": 0
+        },
+        "prompt_sha256": "ccb71eb34477625f",
+        "rebuild_sha256": "e6b4a16cddfebaf207e4e8dfbe5bf540e61e4c078cc87d2488cda449cec2670f",
+        "statement_pct": 8.0,
+        "targets_total": 25,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "9ffbcf4ae3c5dd23f720fbb5609a3669387232ee807d28e8c13582f3cfdd9d09",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 16.0,
+        "judgment_key": "9f70cca4990a32fa3cfd845b4764d36c",
+        "kernel_pct": 16.0,
+        "outcomes": {
+          "correct": 13,
+          "not_decided": 10,
+          "wrong": 2
+        },
+        "prompt_sha256": "fb02e518e24a2358",
+        "rebuild_sha256": "fd8386219cacf8a3e3b34d9fafb80f140a918d7b602b8ca58d20aaa011ddf4f8",
+        "statement_pct": 52.0,
+        "targets_total": 25,
+        "verified": false
+      }
+    },
+    "Formalism.QuotientMetricDivisors.DivIntoDualShift": {
+      "A": {
+        "account_sha256": "1bb40af247c1043fa7709623e1dd69a86fa968edd3e406557afb5ff9ae726030",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 5.88,
+        "judgment_key": "4d56ee31bad920cb43eb47f577d4f1b7",
+        "kernel_pct": 64.71,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 15,
+          "wrong": 1
+        },
+        "prompt_sha256": "4ba784caea82e604",
+        "rebuild_sha256": "276facbd0eddececf60f552725945eccc64b6f447aa7b6b8c35859def96fb51b",
+        "statement_pct": 5.88,
+        "targets_total": 17,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "251645dbe68eba0461ed9fea15b4c9b3",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 7,
+          "wrong": 10
+        },
+        "prompt_sha256": "c4112a47c94a6c61",
+        "rebuild_sha256": "d47d89e11f455bd26258bcf7bfc429f726eae1d553bdb83b9147ba80f179cb6b",
+        "statement_pct": 0.0,
+        "targets_total": 17,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "1c932545fb645a0cb9ac0079edb4aac437f60bb4c78ed325942acd2c4a4e0a28",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "3f8bcd96f7afe4c994593039d3fab303",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 17,
+          "wrong": 0
+        },
+        "prompt_sha256": "29c60fa0479638b8",
+        "rebuild_sha256": "9d0d340efcc0fb291047c3e10857711db56e1da0483d13e9cce9bf0a5543e4a9",
+        "statement_pct": 0.0,
+        "targets_total": 17,
+        "verified": false
+      }
+    },
+    "Formalism.QuotientMetricDivisors.HeightBoundExactNorms": {
+      "A": {
+        "account_sha256": "8ba5f94521c33432a5860393662727b2e766303143800ed4092e6667c19ef3c5",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 18.18,
+        "judgment_key": "c74bebb78bb6c617ca8f8d798491419e",
+        "kernel_pct": 45.45,
+        "outcomes": {
+          "correct": 4,
+          "not_decided": 16,
+          "wrong": 2
+        },
+        "prompt_sha256": "dddfdf58a941cee5",
+        "rebuild_sha256": "75f8e0dcd5751ad61b5954c22048f799e33b1e944e4428a66190e61a544054d9",
+        "statement_pct": 18.18,
+        "targets_total": 22,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "8c4ce4b2e4673399801d52a52ba0fe53",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 22,
+          "wrong": 0
+        },
+        "prompt_sha256": "edc3fc3cc7c56e05",
+        "rebuild_sha256": "d9b010ed4d2027fe00777da6899abf5f9463cbe3479319264bb15826a015e73a",
+        "statement_pct": 0.0,
+        "targets_total": 22,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "764b24f9adafc9c4751734c8a0fe6a55dd9a585b4dbdd608ea971b6b36ce1a82",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "68552853b6c816d250a13d6f92bff6fe",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 22,
+          "wrong": 0
+        },
+        "prompt_sha256": "69b9f12773bd4c86",
+        "rebuild_sha256": "094f94f6f14b8d1ed87a6a2d774abd127f5f4c9c782e27d1f5be65756cc96c95",
+        "statement_pct": 0.0,
+        "targets_total": 22,
+        "verified": false
+      }
+    },
+    "Formalism.QuotientMetricDivisors.HermitianTwistDivisors.IdxChange": {
+      "A": {
+        "account_sha256": "8742130b8d1841f182cfdba30f5c0fc16bf635c512433cca973b487d769d5f92",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 18.18,
+        "judgment_key": "e08950be274c6f10604716772fcb7d78",
+        "kernel_pct": 18.18,
+        "outcomes": {
+          "correct": 38,
+          "not_decided": 3,
+          "wrong": 3
+        },
+        "prompt_sha256": "0caaef4d471b8aec",
+        "rebuild_sha256": "fbffef5da3363beda8685e32acd588e8198eb6eb679ed4d7f91742a50a133873",
+        "statement_pct": 86.36,
+        "targets_total": 44,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "76116db84f795d19111cf2763c39135f",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 44,
+          "wrong": 0
+        },
+        "prompt_sha256": "4153a49ef099024b",
+        "rebuild_sha256": "59acde47658131d51049d09c8e054b974a979b282686debe933607c5d0fffef8",
+        "statement_pct": 0.0,
+        "targets_total": 44,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "a704a365f0c3f48fbedfbf1c50e67b9ed654cab89d883813df0611bc813308e6",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "dc64e6d354f3da9b956910527fbc6f9a",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 44,
+          "wrong": 0
+        },
+        "prompt_sha256": "ef736abdf084bf55",
+        "rebuild_sha256": "f71130f3c10996a72be900a79d612051b3b112a137acee4de48d1b7aed7e7e4e",
+        "statement_pct": 0.0,
+        "targets_total": 44,
+        "verified": false
+      }
+    },
+    "Formalism.QuotientMetricDivisors.HermitianTwistDivisors.ProdFormula": {
+      "A": {
+        "account_sha256": "ea672d00be0fcb55abb0bb0a75b3a21f4f985bc24c4e574afdc9c6061824a2e6",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 0.0,
+        "judgment_key": "9a803df4bd4df63b03267a154aa69448",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 3,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "77342ecb4c1795f4",
+        "rebuild_sha256": "58b2475817cb9909ba3ee6afddabd8c642ea6f5b29d7fd4b9af38e7aef40cf60",
+        "statement_pct": 100.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "55c809e02d8449287a92a2cf7940b32b",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 2,
+          "wrong": 1
+        },
+        "prompt_sha256": "38e7094a761c0869",
+        "rebuild_sha256": "2603bc4598168cfd2a0700ca529f3851ab6d26e4b231baaf5cfbd657511ff8f7",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "4e6f881c121bed19e712d6285f13288ea9c1bc6b21ebb727fc7768c1b2848506",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "f699c375cf3d2a6da78c6ce2cb6eb0d9",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 2
+        },
+        "prompt_sha256": "03bb300e1d0ea648",
+        "rebuild_sha256": "49cc1f0137a63dd873151fff296c167a692b5014e8bc4ef91a57fed5d380ca0a",
+        "statement_pct": 33.33,
+        "targets_total": 3,
+        "verified": false
+      }
+    },
+    "Formalism.RankGapBounds.RankGapProofs.WeightedMeanData": {
+      "A": {
+        "account_sha256": "6eaefa121a9bc06d5215dbe7bc70634efba11df62a28d51acdc5dab85b99006b",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E2",
+        "full_pct": 0.0,
+        "judgment_key": "f68fdd401701e39de65647325a16555f",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "d5535f99e609b8d9",
+        "rebuild_sha256": "bb99cef8561d264cf3f849c97f2d1247ca91b889426a4919089c91c1512f811a",
+        "statement_pct": 0.0,
+        "targets_total": 24,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 4.17,
+        "judgment_key": "c51108510bea41ccd100cb811ee2afaa",
+        "kernel_pct": 4.17,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 22,
+          "wrong": 1
+        },
+        "prompt_sha256": "fc352477d59d13b5",
+        "rebuild_sha256": "966e4e027323aa1dba141a30696648bb422c66e36e6fcd9687b287e468307d6f",
+        "statement_pct": 4.17,
+        "targets_total": 24,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "b3ed523cffb9aa3b5b32a45f4c6d4fc1778978534b6e18dcdfc3f509221adc35",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E7",
+        "full_pct": 8.33,
+        "judgment_key": "a336fd6a736e2936717374eadb957267",
+        "kernel_pct": 8.33,
+        "outcomes": {
+          "correct": 4,
+          "not_decided": 19,
+          "wrong": 1
+        },
+        "prompt_sha256": "4bbd0aa58b2bc821",
+        "rebuild_sha256": "4e048f1699322df65adbe00abd1318a78d069cc75516313ff1e2d34400e1124b",
+        "statement_pct": 16.67,
+        "targets_total": 24,
+        "verified": false
+      }
+    },
+    "Formalism.SatakeDualWeyl.KpqSubgroupCompact": {
+      "A": {
+        "account_sha256": "5365bddf9ee0bb0aa1eca73c0cf4de967c2407c27300284f80595cce555fe976",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 68.75,
+        "judgment_key": "fc1ceb4a8b11ab339d962b05e3862e44",
+        "kernel_pct": 68.75,
+        "outcomes": {
+          "correct": 48,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "e9a0da02b051113d",
+        "rebuild_sha256": "ef53bf70c43db1e28faf2e4972aa88222b72433ed88cb8b980f6b2254cda9bfa",
+        "statement_pct": 100.0,
+        "targets_total": 48,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E7",
+        "full_pct": 70.83,
+        "judgment_key": "77b3298de350202aa8df14281e07131e",
+        "kernel_pct": 70.83,
+        "outcomes": {
+          "correct": 48,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "8cbb4d358f0fca45",
+        "rebuild_sha256": "cc6a318cbd71d6a89f31bfe3e798ff1afbf3913cd445a89fffb79e6e125cb570",
+        "statement_pct": 100.0,
+        "targets_total": 48,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "e5530b5b39087f93d26e7bf68e02987aa6a8832a10b561ab7ea470f059332745",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E7",
+        "full_pct": 70.83,
+        "judgment_key": "a82f4f80465b1a955d4432b55fbc498c",
+        "kernel_pct": 70.83,
+        "outcomes": {
+          "correct": 48,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "4ef14cf72e086838",
+        "rebuild_sha256": "af473f58cf6c63089be3b14f1467051288e6ee48c5f01e6db9167997d21d2d9d",
+        "statement_pct": 100.0,
+        "targets_total": 48,
+        "verified": false
+      }
+    },
+    "Formalism.SatakeDualWeyl.Statement": {
+      "A": {
+        "account_sha256": "4dce64fcc121f58172fbacfcafbea7c82beeef2d5fbcc4a859e1bf7c128895e5",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 0.88,
+        "judgment_key": "b648336cdabe9844443976299d0db027",
+        "kernel_pct": 16.81,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 97,
+          "wrong": 15
+        },
+        "prompt_sha256": "7752b373ff8f08b6",
+        "rebuild_sha256": "fc2c3cc6dc242238db197420d3f73d1bd372dbab134d6f890129afa51a18ff34",
+        "statement_pct": 0.88,
+        "targets_total": 113,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "bcda8a52bad1f4659bdabbd6e3fded29",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 113,
+          "wrong": 0
+        },
+        "prompt_sha256": "8cc1e42bfed87c32",
+        "rebuild_sha256": "74fe601b2fe867bf73e0ff7f4a73e872bf72862b6842f9f44af2a97d13b6c448",
+        "statement_pct": 0.0,
+        "targets_total": 113,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "0c476133a69a057a2fa9422f0ce982e51e27df6fa152832954b667b0539d5a0b",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "43f9a9c2e9f6f2b420c90f4611b3d201",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 113
+        },
+        "prompt_sha256": "1aeb606a9729ad7e",
+        "rebuild_sha256": "d99dfbdd1f332b86f1a2c41da697fc319b38c09b599bfa35b377e0fb206d8b9c",
+        "statement_pct": 0.0,
+        "targets_total": 113,
+        "verified": false
+      }
+    },
+    "Formalism.SharpRestriction.Divisibility.SchurIrreducible": {
+      "A": {
+        "account_sha256": "b24a5f74566cc544cd2b9faadccb7d23e188da2aeb9087318cd2dadbec9d9663",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 38.1,
+        "judgment_key": "6c86090eb466f08aac64fa92b284c8f8",
+        "kernel_pct": 51.43,
+        "outcomes": {
+          "correct": 40,
+          "not_decided": 22,
+          "wrong": 43
+        },
+        "prompt_sha256": "efee857ec46bb569",
+        "rebuild_sha256": "ce2e7ccbd0de18d97ba22c2518e9ac226e7fd3e8ac00ddf86b8e9bac5d89f60f",
+        "statement_pct": 38.1,
+        "targets_total": 105,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "0db51f3e562ba7174038db5a7f1edd13",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 105,
+          "wrong": 0
+        },
+        "prompt_sha256": "cfd0da8428a248d5",
+        "rebuild_sha256": "7e3708695b1808cd01c7b7c67ceeacb7c66f0a00567561c512e09834a40a893a",
+        "statement_pct": 0.0,
+        "targets_total": 105,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "fee6b114084797daddf66562db7605379cd2821c698c914d610e25730f2d4e6b",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "864cb4338fe21e179fd3319088c6ddef",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 105
+        },
+        "prompt_sha256": "969bff6c391e75fa",
+        "rebuild_sha256": "977fb2318a3695255a55a5d69f40705cbd1ce4523922098057bb99d65e9b5155",
+        "statement_pct": 0.0,
+        "targets_total": 105,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.IsCompletedStrictHens": {
+      "A": {
+        "account_sha256": "fc531f209189240b8ddb5d93357c32a74c0fffe96a4c321f808487906b5c9d55",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "8c0aa86a8b9f3d24520807cf017ef196",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 8
+        },
+        "prompt_sha256": "20b69ceb978d8d72",
+        "rebuild_sha256": "e21ae34427925eac7aab10e62e5cd8b862be3faa217401d52c04c92f02b9b300",
+        "statement_pct": 0.0,
+        "targets_total": 8,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "c8678120e917140c79bad991426d3282",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 8,
+          "wrong": 0
+        },
+        "prompt_sha256": "92c6ad3be8aa0d7b",
+        "rebuild_sha256": "73a635d509e3918b60c5ab98e1541c8731932242d57fece20dc253ba0fc6fe91",
+        "statement_pct": 0.0,
+        "targets_total": 8,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "d876c18740f23c4984aacf6b7322c48975e740746cc2732ae2149ea855bfe833",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "51d80e773c4363388a17c33bf48804c8",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 8,
+          "wrong": 0
+        },
+        "prompt_sha256": "0c2ec850f6183f41",
+        "rebuild_sha256": "e9dc888104588274f633b803ecf72fe5b003620da90d0a637ef711f678433564",
+        "statement_pct": 0.0,
+        "targets_total": 8,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.IsGrpPullback": {
+      "A": {
+        "account_sha256": "c68583957cc8cc7ba072fe2865aafe432e3410d1a28be693d08ef815e857182c",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": null,
+        "full_pct": 100.0,
+        "judgment_key": "94b5c4f4200f581cc323379c28323e8f",
+        "kernel_pct": 100.0,
+        "outcomes": {
+          "correct": 6,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "bd0ed0111b1490fb",
+        "rebuild_sha256": "6a9e99c43dfd20991b5962169f95671f57db08c040f4875e6dc52553c798eb09",
+        "statement_pct": 100.0,
+        "targets_total": 6,
+        "verified": true
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "0f5b71f37eee58fcabff745232ac0d79",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 6,
+          "wrong": 0
+        },
+        "prompt_sha256": "e59117775ddab47b",
+        "rebuild_sha256": "4c98187602536acdea5ad428fadd57fc7036e25d84852965e2f8b8e335106cd5",
+        "statement_pct": 0.0,
+        "targets_total": 6,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "c99c9667b176554a64f457636e670840e99809bc653b9dedc50e8ca87e0e75f8",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E2",
+        "full_pct": 0.0,
+        "judgment_key": "d119f99b029156c0170287a8a84864b9",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "fc25ce0ab95d20c2",
+        "rebuild_sha256": "ba4c70a76e21c59e3d484d8b4462d6f73a9c0119ba2c4583d4c8237fffaf592c",
+        "statement_pct": 0.0,
+        "targets_total": 6,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.IsHolPeriods": {
+      "A": {
+        "account_sha256": "364cab6d8fb18e549941b2baa39c03d996900bda3b12c65d0a95d9b8c01446ae",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 37.5,
+        "judgment_key": "241e866921cd36f0e8d88b12c6dbe2bb",
+        "kernel_pct": 62.5,
+        "outcomes": {
+          "correct": 3,
+          "not_decided": 4,
+          "wrong": 1
+        },
+        "prompt_sha256": "c1fa5feacf902334",
+        "rebuild_sha256": "d9d114761c96b460372d3f4642733916fc5f8850cbf144ecab6cb01b7bf42ae8",
+        "statement_pct": 37.5,
+        "targets_total": 8,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E2",
+        "full_pct": 0.0,
+        "judgment_key": "cb071d9b007f9687895f2b64e1cff35a",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "3caef5e6d49d20ce",
+        "rebuild_sha256": "0abfd4eb01cd0c11efc47329f31e67ded3851e6277e9f80c1c305dc54576c543",
+        "statement_pct": 0.0,
+        "targets_total": 8,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "e151b25efa9a2e1e83f0630605a1f9e8a6d4c0a73b80380acd93d8f4cd52ad3c",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "adfa0d778aac38427955dfa1c3d31235",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 8,
+          "wrong": 0
+        },
+        "prompt_sha256": "6c9c3b999f21ec70",
+        "rebuild_sha256": "b5229de6bc0a37b34a294faa1d7b33b9f528a09ce20783097ec6c450fd7239f8",
+        "statement_pct": 0.0,
+        "targets_total": 8,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.PushInvertible": {
+      "A": {
+        "account_sha256": "2bf3b0359de597d7883d3da6a2f52fa05f7fed0959dc6f8851994a0b032756a2",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 31.25,
+        "judgment_key": "9c896b556dcf49cea7ef376d09299c66",
+        "kernel_pct": 37.5,
+        "outcomes": {
+          "correct": 7,
+          "not_decided": 1,
+          "wrong": 8
+        },
+        "prompt_sha256": "026d4c6abfda6cee",
+        "rebuild_sha256": "db0816d163c17d81663212fc1f86a78de92e3193882eafab70b91c637dcc2760",
+        "statement_pct": 43.75,
+        "targets_total": 16,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 6.25,
+        "judgment_key": "305336351ce186246bdcfe9c5743a677",
+        "kernel_pct": 6.25,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 2,
+          "wrong": 13
+        },
+        "prompt_sha256": "25af0b2e29871da8",
+        "rebuild_sha256": "d88bf5ad810c3276fb6ba6f07b6419682882bd9724513cec973be95d035d0468",
+        "statement_pct": 6.25,
+        "targets_total": 16,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "b0c31487847916abbc062a81ab01460af5d6f977927c5282de4430a2334a7182",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "d1f590a1d653b1ad8b9f7753eb3acc33",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 16,
+          "wrong": 0
+        },
+        "prompt_sha256": "f7c1510ad44e194c",
+        "rebuild_sha256": "8935078447cd358a54a45cbabc3b01e3058c8238661e13e056d3a4944e52c99b",
+        "statement_pct": 0.0,
+        "targets_total": 16,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.SabPull": {
+      "A": {
+        "account_sha256": "f88cb9041daa098b040271acf95b157f22420ba82a2f2d194b1ca3091dc281e1",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 28.57,
+        "judgment_key": "baea0937ceb1e6cba6314b8f0f0ed4a0",
+        "kernel_pct": 28.57,
+        "outcomes": {
+          "correct": 10,
+          "not_decided": 3,
+          "wrong": 1
+        },
+        "prompt_sha256": "36d0ad52dd1d98fc",
+        "rebuild_sha256": "ece1a60d148c2a45879defb3e7d08c871e0452b08bdc2efcacc92a0a02d12f4d",
+        "statement_pct": 71.43,
+        "targets_total": 14,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "d1937922ac9a2ad98f0d4c4204abbfa4",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 8,
+          "wrong": 6
+        },
+        "prompt_sha256": "c052a9d9cb69381d",
+        "rebuild_sha256": "794a0c7df6ff88ff616c708007141f8555e7d781284d7279a282dc02b2ccb8a6",
+        "statement_pct": 0.0,
+        "targets_total": 14,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "f86a55a66684f051376b10eec43cf6dd748b1ed5982c0413c38bb73e3596aefd",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "3e5884dc6a51715cba08167a59e00715",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 6,
+          "wrong": 8
+        },
+        "prompt_sha256": "abaaf6ae5ab7c6ad",
+        "rebuild_sha256": "ce594485e90d912a4ed57fba8bd36244425cfecff3f7463fd786e6b370b037ff",
+        "statement_pct": 0.0,
+        "targets_total": 14,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.ThetaUnifAV": {
+      "A": {
+        "account_sha256": "98c6240fe5fa5fa849067a99621498b672ebd7c2008756c48dd4d9ce8ac3082c",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 80.0,
+        "judgment_key": "57714a66e4e87ae06a2407a0b8a92f62",
+        "kernel_pct": 100.0,
+        "outcomes": {
+          "correct": 4,
+          "not_decided": 1,
+          "wrong": 0
+        },
+        "prompt_sha256": "65643d4fd7658353",
+        "rebuild_sha256": "bc4198c59147eaca39719a3bbc65f509b91c4402941ff70d1aeb198e17c090b7",
+        "statement_pct": 80.0,
+        "targets_total": 5,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 20.0,
+        "judgment_key": "4aea08005500a64d31d595050d00a048",
+        "kernel_pct": 20.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 4,
+          "wrong": 0
+        },
+        "prompt_sha256": "7e0b04f83f7beb2b",
+        "rebuild_sha256": "5c73ac0780121c363c5c661c13092ec33d54bb80d92acdbf22eae9346b12e3d6",
+        "statement_pct": 20.0,
+        "targets_total": 5,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "2a333380c2afb066805148f6060226a96138cf4311051c923f86bcb8849b4d22",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E2",
+        "full_pct": 0.0,
+        "judgment_key": "6c066c2429ebb79c08a4ad2e1d4f122c",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "bb4e91fa15ac4a72",
+        "rebuild_sha256": "c09b88f471c754fb5250d289411238a9e72f98af7293a0598bcc802ac4513dda",
+        "statement_pct": 0.0,
+        "targets_total": 5,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.UniformisationConclusion": {
+      "A": {
+        "account_sha256": "dad15659643c0500497de835d9f2b4dd8f66d9e031c80cee1f9428a7ec0fd8d4",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 13.64,
+        "judgment_key": "182dd5b6b096b78ffc1ff5a58fdcf70e",
+        "kernel_pct": 22.73,
+        "outcomes": {
+          "correct": 4,
+          "not_decided": 14,
+          "wrong": 4
+        },
+        "prompt_sha256": "fa803d0f937baf12",
+        "rebuild_sha256": "5672a2a7068add072ccc2f17cea48fe31bc342c311f61942355109625f4f970e",
+        "statement_pct": 18.18,
+        "targets_total": 22,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "10e5fe2c273e67ffeccf83c075c769bb",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 22,
+          "wrong": 0
+        },
+        "prompt_sha256": "75c658a1d65d1dbc",
+        "rebuild_sha256": "2ab7937db889966e14d34dbdb45e9c28b560e54fcff9f0384512cc91e1237a1b",
+        "statement_pct": 0.0,
+        "targets_total": 22,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "734abb227ca3fe5d00400c4c06c4f8d9e63bc63800d3298a299f26fc3bd983e9",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E2",
+        "full_pct": 0.0,
+        "judgment_key": "24b68e4421657eb013cb9b513ae2b41c",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "b02858a757eec0e8",
+        "rebuild_sha256": "6fa0fd1949cee24af24789ad4ddf738594abcbaf5269771955970ba7f24c3668",
+        "statement_pct": 0.0,
+        "targets_total": 22,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.ExtensionDescent.ConstGen": {
+      "A": {
+        "account_sha256": "0422b547550f94a828a6c93358ddf84653c0c0799e8bdd88c6ac0e1490b7afb6",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 60.0,
+        "judgment_key": "2b7da973b1bff7d67ff64ff74fdf7ad1",
+        "kernel_pct": 80.0,
+        "outcomes": {
+          "correct": 6,
+          "not_decided": 4,
+          "wrong": 0
+        },
+        "prompt_sha256": "0a2188ce482803be",
+        "rebuild_sha256": "1ae6d12c71b6058044ecb2fede26d0df71a615f61b54f0f0b40de38ae45562c9",
+        "statement_pct": 60.0,
+        "targets_total": 10,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "fab57454de98cafc7a884277f831c580",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 10
+        },
+        "prompt_sha256": "c6d0b50c7187b550",
+        "rebuild_sha256": "7e3516b92c86074f4a30f99d413cd0b719b529391ea71105616c042f4fb0abf8",
+        "statement_pct": 0.0,
+        "targets_total": 10,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "0121a5211b5892caba92de6c24610bd1f0b6139bd06e4081b02889bb2b1fed71",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "85777c15c8bd84c0f909094242b88960",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 10,
+          "wrong": 0
+        },
+        "prompt_sha256": "fad1c7c407ccb86f",
+        "rebuild_sha256": "e61cd5a1f8b7ec4d6b7fd21e6a036d65925afcee47eff8a88e2223489b9e095b",
+        "statement_pct": 0.0,
+        "targets_total": 10,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.ExtensionDescent.GlobalSectionsRankAlgClosed": {
+      "A": {
+        "account_sha256": "b3d0531c0724a0286fead694062928ebd55344ce939d2f9395629a813c71acee",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E6",
+        "full_pct": 36.0,
+        "judgment_key": "fbcd1c5b2332f15a0cf036d755b53728",
+        "kernel_pct": 40.0,
+        "outcomes": {
+          "correct": 10,
+          "not_decided": 11,
+          "wrong": 4
+        },
+        "prompt_sha256": "7dd15d3d391c8815",
+        "rebuild_sha256": "2efd8ddfb923c72559f9a9f1e09fca7124d3e781ff32bde52e0c3491776f7f4b",
+        "statement_pct": 40.0,
+        "targets_total": 25,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "d93189228b4a88a4de9cccd6defb61c4",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 22,
+          "wrong": 3
+        },
+        "prompt_sha256": "0633b38cb9889f89",
+        "rebuild_sha256": "e1829e404abeb931bfe47d2b535d75753a1c4ed9b607d26f2b01e6c2cd2da773",
+        "statement_pct": 0.0,
+        "targets_total": 25,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "cdd420a1bcbd77fc14ad3af0f91144f8716aa775bae46adbf5a9d5d82059c2b9",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "6a80adce5c9a611d2d59aad3c4cd3c06",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 25,
+          "wrong": 0
+        },
+        "prompt_sha256": "a6e8fbada5c8d638",
+        "rebuild_sha256": "b0d0c4350e97b5fd1b3c6ac9b941de0d19f1fd48aedb16e21bbe4d0d2412d746",
+        "statement_pct": 0.0,
+        "targets_total": 25,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.ExtensionDescent.QkToAkU": {
+      "A": {
+        "account_sha256": "a4b7cec61383d63f7bbeb6e620fab32188037a22e705dac1119f175427d16ec7",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": null,
+        "full_pct": 100.0,
+        "judgment_key": "31174c9c3718079b2b66fe30f5fc9988",
+        "kernel_pct": 100.0,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "c8e6269a8171a5e9",
+        "rebuild_sha256": "f5ebb4af4399dd3b41d2cc6f5caad6a37e740fe385664fb07e3e45b51c218990",
+        "statement_pct": 100.0,
+        "targets_total": 1,
+        "verified": true
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "d44abc1ef077317dcdc09b148233b8b1",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 1,
+          "wrong": 0
+        },
+        "prompt_sha256": "749add92c5baa5aa",
+        "rebuild_sha256": "fc1139c6d7665826cbeb681c89f3201098dac1a6933c6862b7687cc92529a100",
+        "statement_pct": 0.0,
+        "targets_total": 1,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "aec7882ddac01fdeaf2f2cdd44ab16f6ae5ad075b375af85b8882c1bf22fc83f",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E4",
+        "full_pct": 0.0,
+        "judgment_key": "2c413e0a53c55dd7c7d69bccaa136b71",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 1
+        },
+        "prompt_sha256": "d50418bae49e3f9a",
+        "rebuild_sha256": "58234df2f5ac7986929aacce6d2232df85461498fb81c7acf3cd68e0692fd64c",
+        "statement_pct": 0.0,
+        "targets_total": 1,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.ExtensionDescent.SecBaseChangeAnySt": {
+      "A": {
+        "account_sha256": "be39af2353f55e54cdb9657b54a8fea060192ee437b2cea5220606551fbe9489",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E7",
+        "full_pct": 33.33,
+        "judgment_key": "e5292471bab2b8e661f0edff00b5b162",
+        "kernel_pct": 33.33,
+        "outcomes": {
+          "correct": 5,
+          "not_decided": 4,
+          "wrong": 0
+        },
+        "prompt_sha256": "fae5c6f9706c25d7",
+        "rebuild_sha256": "c8ab3ebb2fe88f67be4830a6405dbadf6a824851564256964b26f90faeddafcf",
+        "statement_pct": 55.56,
+        "targets_total": 9,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "aa8f275c7388210029faa988a4af7e31",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 7,
+          "wrong": 2
+        },
+        "prompt_sha256": "edab181683df8346",
+        "rebuild_sha256": "9d9e35ffe016a11c8058386f8092f09818bd6527e0a470f6e9e1522e1dcaee0d",
+        "statement_pct": 0.0,
+        "targets_total": 9,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "a914383c10ad3a6f8fc895641c4ddc4e36aa1a778b539f0f94117ccc1e03372e",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E2",
+        "full_pct": 0.0,
+        "judgment_key": "3422faa52e17ee599a64827861088fa5",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 0,
+          "wrong": 0
+        },
+        "prompt_sha256": "1da61aacd1c5b86f",
+        "rebuild_sha256": "98d0608e312ad410b8b6d9de966afa46549ebd2748b6ef796bc0a2ad44aacc3d",
+        "statement_pct": 0.0,
+        "targets_total": 9,
+        "verified": false
+      }
+    },
+    "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.SemiabelianSchemes.AbelianSchemeQuotients.IsAbelianScheme": {
+      "A": {
+        "account_sha256": "e2b68f05ee4fbdb309f9ad64acc38550ec5f47136ad6b9381cd33937143fb00f",
+        "condition": "A",
+        "condition_label": "real",
+        "failure_code": "E4",
+        "full_pct": 33.33,
+        "judgment_key": "92545e73dbe15aec3c2494413aec50f4",
+        "kernel_pct": 33.33,
+        "outcomes": {
+          "correct": 1,
+          "not_decided": 0,
+          "wrong": 2
+        },
+        "prompt_sha256": "bc846ba2b5642863",
+        "rebuild_sha256": "dea39e71566344f698d23b5bd343bd1d8924b4e0965bce86f5cce0caeca53cd2",
+        "statement_pct": 33.33,
+        "targets_total": 3,
+        "verified": false
+      },
+      "B": {
+        "account_sha256": "5295b58fb6f0b526baccea98a121f664ab05b9b3a1f351acc70b7492e12f7827",
+        "condition": "B",
+        "condition_label": "no_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "335674de9445e6cae34e1128b912895e",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 3,
+          "wrong": 0
+        },
+        "prompt_sha256": "bc1a15b3cc40f288",
+        "rebuild_sha256": "ed7c3d3c477a95c08587bd8edb653820d8fef2c75e171cf4cb6f1da558e0e1d9",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      },
+      "C": {
+        "account_sha256": "9313dbb0e2587ee7bbb4943512202f1f53fe8323f8bafcfa388a329f2efa0d2a",
+        "condition": "C",
+        "condition_label": "wrong_account",
+        "failure_code": "E6",
+        "full_pct": 0.0,
+        "judgment_key": "0bf319ad8289295cc32c67f9bc27b961",
+        "kernel_pct": 0.0,
+        "outcomes": {
+          "correct": 0,
+          "not_decided": 3,
+          "wrong": 0
+        },
+        "prompt_sha256": "382e59f17442513c",
+        "rebuild_sha256": "1c2c361de8d4021ea1f44540a8de0dbbfd4ac4b264ed2188bacb238bf813a82e",
+        "statement_pct": 0.0,
+        "targets_total": 3,
+        "verified": false
+      }
+    }
+  },
+  "updated_utc": "2026-12-06T04:46:49Z"
+}
